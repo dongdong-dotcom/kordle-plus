@@ -196,6 +196,14 @@ td small{display:block;color:var(--mut);font-size:12px;font-weight:400}
 .opt .stt{font-size:13px;font-weight:700}
 .opt.done{border-style:dashed}
 .today{display:flex;gap:10px;flex-wrap:wrap}
+#rankBtn{justify-self:start;height:48px;font-size:15px}
+.rk{list-style:none;margin:8px 0 12px;padding:0;display:grid;gap:6px}
+.rk li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto 5.6em;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+.rk li.me{border-color:var(--g);background:color-mix(in srgb,var(--g) 10%,transparent)}
+.rk-i{font-weight:700;text-align:center;font-size:17px}.rk-n{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-v{font-weight:700;font-variant-numeric:tabular-nums}.rk-v small{color:var(--mut);font-weight:500}
+.rk-s{color:var(--mut);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.rk-nav{display:flex;align-items:center;gap:6px;margin:4px 0}.rk-nav b{min-width:5em;text-align:center}.rk-nav .ib:disabled{opacity:.3}
 .tdh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:12px}
 .mask{display:inline-block;background:var(--line);color:transparent;border-radius:5px;min-width:3.2em;user-select:none}
 .hidn{color:var(--mut);font-size:13px}
@@ -271,6 +279,7 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
     <p class="sub2" id="hi"></p>
     <div class="opts" id="opts"></div>
     <button class="btn sec" type="button" id="resume" hidden></button>
+    <button class="btn sec" type="button" id="rankBtn" hidden>🏆 오늘의 실전 랭킹</button>
     <p class="note" id="pnote">하던 판이 있을 때 다른 길이를 고르면 그 판은 포기로 기록돼.</p>
   </div>
 </section>
@@ -99770,7 +99779,7 @@ function setMode(m){MODE=m;ls.set('kd_mode',m)}
 function renderPick(){const c=getSt('kd_cur');const ex={5:'사과',6:'연필',7:'고양이'};
   const D=MODE==='d',day=dayNum();
   $('hi').innerHTML=D?`<b>실전</b> · ${dayLabel(day)} 오늘의 문제 · 다음 문제까지 <span class="cd" data-cd></span>`:'<b>연습</b> · 단어가 매번 랜덤으로 나와';
-  $('pnote').hidden=D;
+  $('pnote').hidden=D;$('rankBtn').hidden=!D;
   const st=n=>{if(!D)return '';const s=dailyState(n,day);return s.done?`<span class="stt ${s.won?'ok':'no'}">${s.won?`완료 · ${s.tries}번 만에 성공`:'완료 · 실패'}</span>`:s.going?`<span class="stt">하는 중 · ${s.tries}번 시도함</span>`:'<span class="stt">아직 안 풀었어</span>'};
   $('opts').innerHTML=[5,6,7].map(n=>`<button type="button" class="opt${D&&dailyState(n,day).done?' done':''}" data-pick="${n}"><span class="ot">${Array.from({length:n},(_,i)=>`<i></i>`).join('')}</span><b class="disp">자모 ${n}개</b>${st(n)}<span>기회 ${D&&dailyState(n,day).max?dailyState(n,day).max:maxOf(n)}번 · 예: ${ex[n]}</span></button>`).join('');
   const can=!D&&c&&c.a&&!c.over&&c.who===uid&&c.gs&&c.gs.length;$('resume').hidden=!can;if(can)$('resume').textContent=`하던 판 이어하기 · 자모 ${c.len}개, ${c.gs.length}번 시도함`;tick()}
@@ -99826,8 +99835,12 @@ function push(){if(!window.FB||!uid)return;const me=uid;
     const g=Array.isArray(m.games)?m.games:[];const del=Array.isArray(m.del)?m.del:[];const ds=new Set(del);
     for(const r of pend){if(!ds.has(r.id)&&!g.some(x=>x.id===r.id))g.push(r)}
     g.sort((a,b)=>a.t1-b.t1);const out={...m,games:g.slice(-MAXREC),del,name:name||m.name||'',email:email||m.email||'',updated:Date.now()};
-    await withTimeout(FB.set(ref,out));ls.set(pk,[]);if(me===uid)myDoc=out}).catch(()=>toast('기록을 서버에 못 올렸어. 다음 접속 때 다시 올릴게'))}
+    await withTimeout(FB.set(ref,out));ls.set(pk,[]);if(me===uid)myDoc=out}).catch(()=>toast('기록을 서버에 못 올렸어. 다음 접속 때 다시 올릴게'));syncRank()}
 
+/* 실전 랭킹: ranks/{uid} 에 단어 없이 결과만 올림 */
+function rankRes(games){const r={};(games||[]).forEach(g=>{if(modeOf(g)==='d'&&g.day&&g.answer)r[g.day+'-'+g.len]={d:g.day,n:g.len,w:!!g.won,tr:g.tries,mx:g.max,s:Math.max(0,Math.round(((g.t1||0)-(g.t0||0))/1000)),t:g.t1||0}});return r}
+function syncRank(){if(!window.FB||!uid||!name)return;const me=uid,res=rankRes(myGames());
+  writing=writing.then(()=>withTimeout(FB.set('ranks/'+me,{name,res,updated:Date.now()}))).catch(()=>{})}
 function stats(n,m=MODE){const gs=myGames().filter(g=>modeOf(g)===m&&(!n||g.len===n));const win=gs.filter(g=>g.won);let cur=0,best=0;gs.forEach(g=>{if(g.won){cur++;best=Math.max(best,cur)}else cur=0});
   return {gs,n:gs.length,rate:gs.length?Math.round(win.length/gs.length*100):0,cur,best,win}}
 function statsHTML(n,hl,m=MODE){const s=stats(n,m),mx=n?(+tries[n]||DEF[n]):Math.max(...s.gs.map(g=>g.max),7);const cnt=Array.from({length:mx},(_,i)=>s.win.filter(g=>g.tries===i+1).length);const fail=s.n-s.win.length;const top=Math.max(1,...cnt,fail);
@@ -99838,11 +99851,38 @@ function showResult(){const a=S.a.map(j=>`<div class="t ${S.won?'g':'b'}">${j}</
   openDlg(`<h2 class="disp">${S.won?(S.gs.length<=2?'말도 안 돼!':S.gs.length<=4?'잘했어!':'아슬아슬 성공'):'아깝다'}</h2><p>정답은 <b>${esc(S.answer)}</b>${S.won?` · ${S.gs.length}번 만에`:''}</p><div class="ans">${a}</div>
   ${S.mode==='d'?`<div class="cdbox">다음 문제까지<span class="cd" data-cd></span></div>`:''}
   <h3 class="h3s">${S.mode==='d'?'실전':'연습'} · 자모 ${S.len}개 내 기록</h3>${statsHTML(S.len,S.won?S.gs.length:0,S.mode==='d'?'d':'p')}
-  <div class="acts"><button class="btn sec" type="button" id="cp">결과 복사</button><button class="btn sec" type="button" id="chg">${S.mode==='d'?'다른 길이':'길이 고르기'}</button><button class="btn" type="button" id="again">${S.mode==='d'?'연습하기':'한 판 더'}</button></div>`);tick();
+  <div class="acts"><button class="btn sec" type="button" id="cp">결과 복사</button>${S.mode==='d'?'<button class="btn sec" type="button" id="rkb">🏆 랭킹</button>':''}<button class="btn sec" type="button" id="chg">${S.mode==='d'?'다른 길이':'길이 고르기'}</button><button class="btn" type="button" id="again">${S.mode==='d'?'연습하기':'한 판 더'}</button></div>`);tick();
   $('chg').onclick=()=>{closeDlg();showPick()};
   $('again').onclick=()=>{closeDlg();if(S.mode==='d'){setMode('p');showPick()}else newGame(S.len)};$('again').focus();
+  if($('rkb'))$('rkb').onclick=()=>showRank({n:S.len,day:S.day});
   $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(shareText());toast('복사했어')}catch(e){toast('복사가 막혀 있어')}}}
-function showStats(){let n=S?S.len:0,m=S?(S.mode==='d'?'d':'p'):MODE;const draw=()=>{openDlg(`<h2 class="disp">${esc(name)}의 기록</h2><div class="chips seg" style="display:inline-flex">${[['d','실전'],['p','연습']].map(([k,l])=>`<button type="button" data-sm="${k}" aria-pressed="${k===m}">${l}</button>`).join('')}</div><div class="chips seg" style="display:inline-flex">${[0,5,6,7].map(k=>`<button type="button" data-sn="${k}" aria-pressed="${k===n}">${k?k+'개':'전체'}</button>`).join('')}</div>${statsHTML(n,0,m)}`);
+let rankDocs=null,unsubRank=null;
+const medal=i=>i<3?['🥇','🥈','🥉'][i]:(i+1);
+function rankRowsToday(day,n){return (rankDocs||[]).map(d=>({id:d.id,name:d.name||'이름 없음',r:(d.res||{})[day+'-'+n]})).filter(x=>x.r)
+  .sort((a,b)=>(b.r.w-a.r.w)||(a.r.w?(a.r.tr-b.r.tr):0)||(a.r.s-b.r.s)||(a.r.t-b.r.t))}
+function rankRowsAll(n){return (rankDocs||[]).map(d=>{const rs=Object.values(d.res||{}).filter(r=>!n||r.n===n);const w=rs.filter(r=>r.w);
+  return {id:d.id,name:d.name||'이름 없음',p:rs.length,w:w.length,avg:w.length?w.reduce((s,r)=>s+r.tr,0)/w.length:99}}).filter(x=>x.p)
+  .sort((a,b)=>(b.w-a.w)||(a.avg-b.avg)||(b.p-a.p))}
+function showRank(opt={}){let tab=opt.tab||'today',day=opt.day||dayNum(),n=opt.n||(S&&S.mode==='d'?S.len:5),an=0;
+  const draw=()=>{const today=dayNum();let body='';
+    if(rankDocs===null)body='<p class="empty">불러오는 중…</p>';
+    else if(tab==='today'){const rows=rankRowsToday(day,n);
+      body=`<div class="rk-nav"><button type="button" class="ib" id="rkPrev" aria-label="전날"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b>${dayLabel(day)}${day===today?' 오늘':''}</b><button type="button" class="ib" id="rkNext" aria-label="다음 날" ${day>=today?'disabled':''}><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      <div class="chips seg" style="display:inline-flex">${[5,6,7].map(k=>`<button type="button" data-rn="${k}" aria-pressed="${k===n}">자모 ${k}개</button>`).join('')}</div>
+      ${rows.length?`<ol class="rk">${rows.map((x,i)=>`<li class="${x.id===uid?'me':''}"><span class="rk-i">${x.r.w?medal(rows.filter(y=>y.r.w).indexOf(x)):'–'}</span><span class="rk-n">${esc(x.name)}</span><span class="rk-v ${x.r.w?'ok':'no'}">${x.r.w?`${x.r.tr}/${x.r.mx}`:`X/${x.r.mx}`}</span><span class="rk-s">${fmtD(x.r.s*1000)}</span></li>`).join('')}</ol>`:`<p class="empty">${day===today?'아직 아무도 안 풀었어. 1등 해 봐!':'이날은 푼 사람이 없어.'}</p>`}
+      <p class="note">시도 횟수가 적은 순, 같으면 빨리 푼 순이야.</p>`}
+    else{const rows=rankRowsAll(an);
+      body=`<div class="chips seg" style="display:inline-flex">${[0,5,6,7].map(k=>`<button type="button" data-ra="${k}" aria-pressed="${k===an}">${k?'자모 '+k+'개':'전체'}</button>`).join('')}</div>
+      ${rows.length?`<ol class="rk">${rows.map((x,i)=>`<li class="${x.id===uid?'me':''}"><span class="rk-i">${medal(i)}</span><span class="rk-n">${esc(x.name)}</span><span class="rk-v">${x.w}승 <small>/ ${x.p}판</small></span><span class="rk-s">${x.w?'평균 '+x.avg.toFixed(1)+'번':'–'}</span></li>`).join('')}</ol>`:'<p class="empty">아직 기록이 없어.</p>'}
+      <p class="note">성공한 판 수가 많은 순, 같으면 평균 시도가 적은 순이야.</p>`}
+    openDlg(`<h2 class="disp">실전 랭킹</h2><div class="chips seg" style="display:inline-flex">${[['today','날짜별'],['all','누적']].map(([k,l])=>`<button type="button" data-rt="${k}" aria-pressed="${k===tab}">${l}</button>`).join('')}</div>${body}`);
+    const q=s=>$('dlg').querySelectorAll(s);
+    q('[data-rt]').forEach(b=>b.onclick=()=>{tab=b.dataset.rt;draw()});q('[data-rn]').forEach(b=>b.onclick=()=>{n=+b.dataset.rn;draw()});q('[data-ra]').forEach(b=>b.onclick=()=>{an=+b.dataset.ra;draw()});
+    const p=$('rkPrev'),x=$('rkNext');if(p)p.onclick=()=>{day--;draw()};if(x)x.onclick=()=>{if(day<today){day++;draw()}}};
+  rankDraw=draw;draw();
+  if(!unsubRank&&window.FB){try{unsubRank=FB.listen('ranks',docs=>{rankDocs=docs;if(!$('ov').hidden&&rankDraw===draw&&$('dlg').querySelector('[data-rt]'))draw()},()=>{rankDocs=rankDocs||[];if($('dlg').querySelector('[data-rt]'))draw()})}catch(e){rankDocs=[]}}}
+let rankDraw=null;
+function showStats(){let n=S?S.len:0,m=S?(S.mode==='d'?'d':'p'):MODE;const draw=()=>{openDlg(`<h2 class="disp">${esc(name)}의 기록</h2><div class="chips seg" style="display:inline-flex">${[['d','실전'],['p','연습']].map(([k,l])=>`<button type="button" data-sm="${k}" aria-pressed="${k===m}">${l}</button>`).join('')}</div><div class="chips seg" style="display:inline-flex">${[0,5,6,7].map(k=>`<button type="button" data-sn="${k}" aria-pressed="${k===n}">${k?k+'개':'전체'}</button>`).join('')}</div>${statsHTML(n,0,m)}<div class="acts"><button class="btn sec" type="button" id="toRank">🏆 실전 랭킹 보기</button></div>`);$('toRank').onclick=()=>showRank();
   $('dlg').querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{n=+b.dataset.sn;draw()});$('dlg').querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>{m=b.dataset.sm;draw()})};draw()}
 function showHelp(){const ex=decomp('사과'),ea=decomp('과자'),er=evalG(ex,ea);
   openDlg(`<h2 class="disp">이렇게 해</h2><p>명사를 자모 단위로 풀어서 맞히는 게임이야. 칸 수만큼 자모를 넣고 <b>입력</b>을 누르면 색으로 알려 줘.</p>
@@ -99865,7 +99905,7 @@ function showSettings(){const t=ls.get('kd_theme','system');
   <div class="set"><span class="lb">계정</span><p class="acct"></p><button class="btn sec" type="button" id="lo">로그아웃</button></div>`);
   $('sn').value=name;$('dlg').querySelector('.acct').textContent=email||'';
   $('thm').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;applyTheme(b.dataset.t);$('thm').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))};
-  $('sf').onsubmit=async e=>{e.preventDefault();const r=await setUsername($('sn').value,$('snerr'));if(r){closeDlg();toast('이름을 바꿨어');if(!$('pick').hidden)renderPick();if(!$('mode').hidden)renderMode()}};
+  $('sf').onsubmit=async e=>{e.preventDefault();const r=await setUsername($('sn').value,$('snerr'));if(r){syncRank();closeDlg();toast('이름을 바꿨어');if(!$('pick').hidden)renderPick();if(!$('mode').hidden)renderMode()}};
   $('lo').onclick=()=>{closeDlg();giveUpThen(async()=>{S=null;try{await FB.signOut()}catch(e){}})}}
 document.querySelectorAll('[data-set]').forEach(b=>b.onclick=showSettings);
 
@@ -99897,6 +99937,7 @@ $('resume').onclick=()=>{const c=getSt('kd_cur');if(c)startLen(c.len)};
 $('logoBtn').onclick=$('logoBtn2').onclick=()=>showPick();
 $('logoBtn3').onclick=()=>{};
 $('toMode').onclick=()=>showMode();
+$('rankBtn').onclick=()=>showRank();
 $('mpill').addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(!b||!S)return;const m=b.dataset.sw;if((S.mode==='d'?'d':'p')===m)return;
   if(busy)return;save();setMode(m);
   if(m==='d')startDaily(S.len);else{const c=getSt('kd_cur');if(c&&c.a&&!c.over&&c.who===uid&&((c.gs&&c.gs.length)||(c.cur&&c.cur.length))){S=c;renderAll()}else newGame(S.len)}
@@ -99928,7 +99969,8 @@ function allGames(){const m=new Map();allDocs.forEach(d=>(d.games||[]).forEach(g
 async function delGames(ids){const set=new Set(ids);const docs=allDocs.filter(d=>(d.games||[]).some(g=>set.has(g.id)));
   for(const d of docs){const ref='plays/'+d.id;const m=(await withTimeout(FB.get(ref)))||{};const gs=Array.isArray(m.games)?m.games:[];
     const rm=gs.filter(g=>set.has(g.id)).map(g=>g.id);if(!rm.length)continue;const out={...m,games:gs.filter(g=>!set.has(g.id)),del:[...(Array.isArray(m.del)?m.del:[]),...rm].slice(-3000),updated:Date.now()};
-    await withTimeout(FB.set(ref,out));d.games=out.games;if(d.id===uid)myDoc=out}
+    await withTimeout(FB.set(ref,out));d.games=out.games;if(d.id===uid)myDoc=out;
+    try{const rk=(await withTimeout(FB.get('ranks/'+d.id)))||{};await withTimeout(FB.set('ranks/'+d.id,{name:rk.name||docName(d),res:rankRes(out.games),updated:Date.now()}))}catch(e){}}
   renderAdmin()}
 function askDel(title,body,ids){openDlg(`<h2 class="disp"></h2><p class="db"></p><p class="note" style="margin-bottom:14px">지우면 되돌릴 수 없어.</p><div class="acts"><button class="btn sec" type="button" data-close>취소</button><button class="btn danger" type="button" id="dok">삭제</button></div>`);
   $('dlg').querySelector('h2').textContent=title;$('dlg').querySelector('.db').textContent=body;
@@ -99966,14 +100008,14 @@ function applyTries(t){tries={...DEF,...t};
   if(!$('pick').hidden)renderPick()}
 /* 계정 상태 */
 async function onUser(u){NAV='replace';try{await onUser0(u)}finally{NAV='push'}}
-async function onUser0(u){if(unsubAll){try{unsubAll()}catch(e){}unsubAll=null}if(unsubCfg){try{unsubCfg()}catch(e){}unsubCfg=null}$('admin').hidden=true;closeDlg();
+async function onUser0(u){if(unsubRank){try{unsubRank()}catch(e){}unsubRank=null;rankDocs=null}if(unsubAll){try{unsubAll()}catch(e){}unsubAll=null}if(unsubCfg){try{unsubCfg()}catch(e){}unsubCfg=null}$('admin').hidden=true;closeDlg();
   if(!u){uid=null;name='';email='';owner=false;myDoc=null;S=null;showScreen('login');$('gbtn').disabled=false;$('gbtn').querySelector('span').textContent='Google로 시작하기';return}
   uid=u.uid;email=u.email||'';owner=FB.isAdmin();document.querySelectorAll('[data-adm]').forEach(b=>b.hidden=!owner);
   $('gbtn').disabled=true;$('gbtn').querySelector('span').textContent='불러오는 중…';
   try{const c=await withTimeout(FB.get('config/main'));if(c&&c.tries)tries={...DEF,...c.tries}}catch(e){}
   if(unsubCfg){try{unsubCfg()}catch(e){}}try{unsubCfg=FB.listenDoc('config/main',c=>{if(c&&c.tries)applyTries(c.tries)})}catch(e){unsubCfg=null}
   try{const m=await withTimeout(FB.get('plays/'+uid));myDoc={games:[],del:[],...(m||{})};if(!Array.isArray(myDoc.games))myDoc.games=[]}catch(e){myDoc={games:[],del:[]}}
-  name=myDoc.name||'';if(ls.get('kd_pend_'+uid,[]).length)push();
+  name=myDoc.name||'';if(ls.get('kd_pend_'+uid,[]).length)push();else syncRank();
   if(!name){showScreen('setname');$('un').value='';$('un').focus()}else showMode()}
 let booted=false;
 const unsplash=()=>{const sp=$('splash');if(sp)sp.hidden=true};
