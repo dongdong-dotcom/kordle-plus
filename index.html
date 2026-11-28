@@ -22,6 +22,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--g) 60%,transparent);outline-offset:2px}
 .disp{font-family:"IBM Plex Sans KR",system-ui,sans-serif;font-weight:700;letter-spacing:-.035em}
 [hidden]{display:none!important}
+#splash{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:40}
+#splash .mark i{width:16px;height:16px;border-radius:4px;animation:bl 1.2s ease-in-out infinite}
+#splash .mark i:nth-child(2){animation-delay:.15s}#splash .mark i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,100%{opacity:.35}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#splash .mark i{animation:none}}
 .scr{height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
 /* login */
 #login{overflow-y:auto}
@@ -168,6 +173,7 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div id="splash" aria-label="불러오는 중"><span class="mark"><i></i><i></i><i></i></span></div>
 <section id="login" class="scr">
   <button class="ib tg" type="button" data-theme-tg aria-label="밝게/어둡게"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
   <div class="lg">
@@ -99027,10 +99033,11 @@ async function onUser(u){if(unsubAll){try{unsubAll()}catch(e){}unsubAll=null}$('
   name=myDoc.name||'';if(ls.get('kd_pend_'+uid,[]).length)push();
   if(!name){showScreen('setname');$('un').value='';$('un').focus()}else showPick()}
 let booted=false;
-window.__onUser=u=>{booted=true;onUser(u)};
-window.__fbFail=()=>{$('gbtn').disabled=true;$('gbtn').querySelector('span').textContent='연결 실패';$('lerr').textContent='서버에 연결하지 못했어. 새로고침해 줘'};
+const unsplash=()=>{const sp=$('splash');if(sp)sp.hidden=true};
+window.__onUser=async u=>{booted=true;await onUser(u);unsplash()};
+window.__fbFail=()=>{unsplash();$('gbtn').disabled=true;$('gbtn').querySelector('span').textContent='연결 실패';$('lerr').textContent='서버에 연결하지 못했어. 새로고침해 줘'};
 showScreen('login');$('gbtn').disabled=true;$('gbtn').querySelector('span').textContent='불러오는 중…';
-setTimeout(()=>{if(!booted&&!window.FB)window.__fbFail()},12000);
+setTimeout(()=>{if(!booted&&!window.FB)window.__fbFail()},12000);setTimeout(()=>{if(!booted)unsplash()},8000);
 }
 </script>
 <script type="module">
