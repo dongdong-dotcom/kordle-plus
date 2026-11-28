@@ -3,12 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>꼬들 플러스 · 매일 새로 나오는 한글 자모 단어 게임</title>
-<meta name="description" content="꼬들 플러스: 한글을 자모 하나하나로 풀어서 맞히는 단어 게임. 매일 자정 모두에게 같은 단어가 나오는 실전과 무제한 연습 게임.">
-<meta property="og:title" content="꼬들 플러스">
-<meta property="og:description" content="매일 자정 새 단어. 자모 5·6·7개 실전과 무제한 연습.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://dongdong-dotcom.github.io/kordle-plus/">
+<title>꼬들</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
@@ -139,6 +134,8 @@ select.inp{flex:0 0 auto;width:auto}
 .cfg .inp{width:88px;height:44px;font-size:16px}
 .empty{color:var(--mut);padding:18px 4px}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.lnk{justify-self:center;min-height:44px;font-size:15px;font-weight:600;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:var(--ink)}
 .gbtn svg{width:20px;height:20px;flex:none}
 .inapp{background:color-mix(in srgb,var(--y) 16%,var(--bg));border:1px solid color-mix(in srgb,var(--y) 45%,transparent);border-radius:12px;padding:12px 14px;font-size:14px}
 .inapp p{margin:0 0 8px}
@@ -170,47 +167,6 @@ td small{display:block;color:var(--mut);font-size:12px;font-weight:400}
 .btn.danger{background:var(--red);color:#fff}
 .btn:disabled{opacity:.6}
 .pv .nw{color:var(--red)}
-.plus{font-size:.42em;letter-spacing:0;margin-left:.3em;vertical-align:.95em;color:var(--g);font-weight:700}
-.mpill{display:flex;gap:2px;border-radius:999px;overflow:hidden;flex:none}
-.mpill button{height:32px;padding:0 13px;font-size:13px;font-weight:700;color:#fff;background:light-dark(#80868f,#4b5059);transition:background .15s}
-.mpill button:first-child{padding-left:15px}.mpill button:last-child{padding-right:15px}
-.mpill button:hover{background:light-dark(#6c727b,#5a5f68)}
-.mpill button[aria-pressed=true]{background:light-dark(#358068,#3d8b72)}
-.mtag{height:30px;border-radius:999px;padding:0 11px;font-size:13px;font-weight:700;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
-.mtag.d{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.mo{display:grid;gap:10px;align-content:start;justify-items:start;text-align:left;border:2px solid var(--line);border-radius:16px;padding:22px 20px;background:var(--bg)}
-.mo:hover{border-color:var(--ink)}
-.mo b{font-size:28px;line-height:1.1}
-.mo .ds{font-size:15px;color:var(--mut)}
-.mo .st{font-size:14px;font-weight:600;display:flex;gap:6px;flex-wrap:wrap}
-.mo .st span{border:1px solid var(--line);border-radius:999px;padding:2px 10px}
-.mo .st span.ok{border-color:transparent;background:color-mix(in srgb,var(--g) 18%,transparent);color:var(--ink)}
-.mo .st span.no{border-color:transparent;background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--ink)}
-.cd{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
-.cdbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
-.cdbox .cd{font-size:22px;display:block}
-.pkh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.back{font-size:15px;font-weight:600;color:var(--mut);min-height:44px;padding:0 2px}
-.back:hover{color:var(--ink)}
-.opt .stt{font-size:13px;font-weight:700}
-.opt.done{border-style:dashed}
-.today{display:flex;gap:10px;flex-wrap:wrap}
-#rankBtn{justify-self:start;height:48px;font-size:15px}
-.rk{list-style:none;margin:8px 0 12px;padding:0;display:grid;gap:6px}
-.rk li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto 5.6em;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px}
-.rk li.me{border-color:var(--g);background:color-mix(in srgb,var(--g) 10%,transparent)}
-.rk-i{font-weight:700;text-align:center;font-size:17px}.rk-n{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rk-v{font-weight:700;font-variant-numeric:tabular-nums}.rk-v small{color:var(--mut);font-weight:500}
-.rk-s{color:var(--mut);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
-.rk-nav{display:flex;align-items:center;gap:6px;margin:4px 0}.rk-nav b{min-width:5em;text-align:center}.rk-nav .ib:disabled{opacity:.3}
-.tdh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:12px}
-.mask{display:inline-block;background:var(--line);color:transparent;border-radius:5px;min-width:3.2em;user-select:none}
-.hidn{color:var(--mut);font-size:13px}
-.today div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
-.today b{font-size:18px;margin-left:6px}
-@media(max-width:600px){.modes{grid-template-columns:minmax(0,1fr)}.mpill button{height:30px;padding:0 9px;font-size:12px}.mpill button:first-child{padding-left:11px}.mpill button:last-child{padding-right:11px}#game .bar .ib{width:34px}#game .seg button{min-width:32px;padding:0 6px}#game .bar{gap:4px}#game .bar .logo{margin-right:auto;padding:0}.opt .ot{grid-row:span 3}}
-@media(max-width:370px){#game .bar .logo .mark{display:none}}
 @media(max-width:860px){.ag{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.lg{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px}.lc{display:contents}.lg h1{font-size:72px}.lg .sub{margin-bottom:0}.demo{order:2}.form{order:3;max-width:none}.lg header{order:1}}
 @media(max-width:600px){.bar .ib{width:40px}.bar .lt{display:none}.opts{grid-template-columns:minmax(0,1fr)}.opt{grid-template-columns:auto 1fr;align-items:center;column-gap:14px}.opt .ot{grid-row:span 2}.opt b{font-size:22px}.bar{gap:6px;padding:8px 10px}.bar .logo{font-size:24px}.who{display:none}.seg button{min-width:40px;padding:0 9px;font-size:14px}.k{height:52px;font-size:18px}.k.w{font-size:13px}.kr{gap:5px}
@@ -226,12 +182,13 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
     <div class="lc">
     <header>
       <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <h1 class="disp">꼬들<span class="plus">플러스</span></h1>
-      <p class="sub">한글을 자모 하나하나로 풀어서 맞히는 단어 게임. 매일 자정 모두에게 같은 단어가 나오는 실전에서부터, 언제든지 마음껏 할 수 있는 연습까지.</p>
+      <h1 class="disp">꼬들</h1>
+      <p class="sub">한글을 자모 하나하나로 풀어서 맞히는 단어 게임. 자모 5개부터 7개까지, 길이를 골라서 도전해 봐.</p>
     </header>
     <div class="form">
       <div class="inapp" id="inapp" hidden><p>카톡이나 인스타 같은 앱 안의 브라우저에서는 구글 로그인이 막혀. 크롬이나 사파리로 열어 줘.</p><button class="btn sec" type="button" id="cplink" style="height:44px;font-size:15px">주소 복사</button></div>
       <button class="btn gbtn" type="button" id="gbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.2-4.8 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg><span>Google로 시작하기</span></button>
+      <button class="lnk" type="button" id="other" hidden>다른 Google 계정으로 로그인</button>
       <p class="err" id="lerr"></p>
       <p class="note">처음 들어오면 게임에서 쓸 이름을 정하게 돼. 이름은 나중에 설정에서 바꿀 수 있어.</p>
     </div>
@@ -252,42 +209,24 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
   </form>
 </section>
 
-<section id="mode" class="scr" hidden>
-  <div class="bar">
-    <button class="logo disp" type="button" id="logoBtn3"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="lt">꼬들 플러스</span></button>
-    <button class="ib" type="button" data-adm aria-label="관리자 기록" hidden><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg></button>
-    <button class="ib" type="button" data-set aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-  </div>
-  <div class="pk">
-    <h2 class="disp">모드 선택</h2>
-    <div class="modes">
-      <button type="button" class="mo" data-mode="d"><b class="disp">실전</b><span class="ds">매일 자정마다 모든 사람에게 같은 단어가 나와. 자모 5·6·7개 길이마다 하루 한 번씩.</span><span class="ds">다음 문제까지 <span class="cd" data-cd></span></span></button>
-      <button type="button" class="mo" data-mode="p"><b class="disp">연습</b><span class="ds">단어가 랜덤으로 나와. 몇 판이든 마음껏 해도 돼.</span></button>
-    </div>
-  </div>
-</section>
-
 <section id="pick" class="scr" hidden>
   <div class="bar">
-    <button class="logo disp" type="button" id="logoBtn2"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="lt">꼬들 플러스</span></button>
+    <button class="logo disp" type="button" id="logoBtn2"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="lt">꼬들</span></button>
     <button class="ib" type="button" data-adm aria-label="관리자 기록" hidden><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg></button>
     <button class="ib" type="button" data-set aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
   <div class="pk">
-    <div class="pkh"><button type="button" class="back" id="toMode">← 모드 선택으로</button></div>
     <h2 class="disp">자모 몇 개로 할래?</h2>
     <p class="sub2" id="hi"></p>
     <div class="opts" id="opts"></div>
     <button class="btn sec" type="button" id="resume" hidden></button>
-    <button class="btn sec" type="button" id="rankBtn" hidden>🏆 오늘의 실전 랭킹</button>
-    <p class="note" id="pnote">하던 판이 있을 때 다른 길이를 고르면 그 판은 포기로 기록돼.</p>
+    <p class="note">하던 판이 있을 때 다른 길이를 고르면 그 판은 포기로 기록돼.</p>
   </div>
 </section>
 
 <section id="game" class="scr" hidden>
   <div class="bar">
-    <button class="logo disp" type="button" id="logoBtn" aria-label="길이 고르기로"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="lt">꼬들 플러스</span></button>
-    <div class="mpill" id="mpill" role="group" aria-label="모드"><button type="button" data-sw="d" aria-pressed="false">실전</button><button type="button" data-sw="p" aria-pressed="false">연습</button></div>
+    <button class="logo disp" type="button" id="logoBtn" aria-label="길이 고르기로"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="lt">꼬들</span></button>
     <div class="seg" role="group" aria-label="자모 개수" id="seg">
       <button type="button" data-n="5" aria-pressed="false">5</button>
       <button type="button" data-n="6" aria-pressed="false">6</button>
@@ -308,11 +247,9 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
   <div class="aw">
     <div class="ah">
       <h2 class="disp" id="aTitle">전체 플레이 기록</h2>
-      <div class="seg" id="amode" role="group" aria-label="기록 종류"><button type="button" data-am="d" aria-pressed="true">실전 기록</button><button type="button" data-am="p" aria-pressed="false">연습 기록</button></div>
       <button class="btn sec" type="button" id="aClose">게임으로 돌아가기</button>
     </div>
     <div class="kp" id="kp"></div>
-    <div class="box" id="todayBox"><div class="tdh"><h3 style="margin:0">오늘의 정답 <span class="note" style="font-weight:400">· 다음 문제까지 <span class="cd" data-cd></span></span></h3><button type="button" class="btn sec" id="revealBtn" style="height:40px;font-size:14px">답 보이기</button></div><div class="today" id="todayW"></div></div>
     <div class="ag">
       <div>
         <h3>사람별</h3>
@@ -343,7 +280,7 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
 
 <div id="toast" role="status" aria-live="polite"></div>
 <div class="ov" id="ov" hidden><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
-<script type="text/plain" id="wl">~EK1crZaW0n3JHk82QN07HoqPzJY4RUMBdZ49PTt2gRMnE6XqKt5jrGRyWEoeVu5Bjj1sQe9NVfyx2lCmjTkVYxyHgfaM6AKxrK/BOIZShi14tUnzK5v9z/iu/Z7R+bCf9Jzy7GESF8fRAKqHxok0NmU/H7fuO114ezXdNd7iwPNCiQ5oQms/VQRJdCcKawMAchGLoXpct1MjOTprnpiqkiVWlsLL/qhIqExDQ2fhFb2b8Razh7C051q1nrCx6p0ACOnPKsCNsKPZCQ/VAarp7XATWd/73/et+xJCbDAGZIc0GiM6RskgDSMTXQlKoxx6WXPAB1BIvYJAtFhPaeO53FJmUmYaWJy1y6exmw12pa28wXxTgK6ZhbrqFpPlzP5xrsXowzHzK8u3w24oFsGRwey83AguSto8Dr/vDF8QOfPeN18wGyVqWQYQQ27pBU5UaqR+XnEVRh6Gi3QcdJ8zN7yV2EmvvS1ttsyOo2ZJqsN/utfJzbWD9hRiRf+F+dvpzeaP6YMePeuP6wuIhycZbPzaMNLu+nHSNpX02XfDFUV/UygOZYfY32QjYE4UQGwGETBUkB46HrPKHdakt3NFp0FdZOFvlQhnTOJPgM6D/l+5mDIYXhCZvv2H9x+Vt6LGHo2ljSZaqFv2Pubw2vOt7GvqFb+Sw2r943kxTdIkD721wYQ/OnAyao3MJipHbwDQANPiL8hIkBVjSXkTVh5YazIddh54WuOGjEFXgikYZAqDmee9mTNAvd/68LdDt15RWnroOIju/O+u4o3e/qGI5Yuw3JcFG/TCMdy9j7jjLBooDKfmGUsYZCrOKsnF4eVPTz8Zc5QxBTMDRdQ7GDEPaAK/umtNpEA0IitRk4lbg1NAQ/ak41l5WXQJZJDx6rKE5gC1vaCw+Eumj6GHyo3vIZ742/ZeidDjzjzGNt7f42EzfszkzOGVwwMCfSE3FbLWB1QgO/7RAio9BjhwjA1rTnvoCEZ+WLNxpU8NReu3hUMXQ5U4ZomB4FSiiD1hltmHnm1csdlPqavB14CW/e5Mn8vz8Cb82POy1Z4IMPaC9h2FiTknR8stP67lAUnGPeDPJEr0EFBqZjcBcJrb638AX1VvT2AENw10u2UNZYgTOaWYsn5YslxDdPV+lBd6W/R9t8b19KqM5wNzeeq52siawhWmgrXHApi4mDt7mlcxJe3LIcHw42fhJIrlzmbtL0wwTNk/Grer4JIzCX8FcZouKSd1mQ8rD6DbBsVDoGB2VHEjbhV0SzkQfRNJWfmY+0yqiSMhVwe9pfKw5Ah+rNXi0IJWglBcpU3xE5fhy/uP0Jv40ayD8J6M3G04FsPVPKmQwrM2N2EjG7zqMl56RzHBMd3I+fhQogpsfmgZWA8SWCMOZw48TxKcuHZAs1kVBT5kn5SujiBSfsmc06RMpE9SX2zY9bmf7RqWl7yI91a5mrSd0oYxDOXzJsSfnKn9CgvZPdHI6XQyedv/2/2x1xFwcCwKYIIrDyYsUsUkCSYOVTVHkxh+VXDFK1RDTL5EsFxWdeGTyE5qTmUhUYGk26O1lzF4idGVkXhXvNKOlL7iHo/pyOJqosfSyi33J8iT75IcD/2V/RCZ4AsVUtYgCqXUOVwpDO/CM1ryIy59QAIUf23OBXIrSqBiWn0YThqMlnAAcIMKGrmn+UVTuS5AT89dtmJNps5BqtT3/7GH8h93cPqC1dftyeWXqYjqFOez5wi7lioyPfjeLN7iyn3uDpH41X3QMUFybyQyYYvK+24VTEoYfJAJMDp6jBo+GrnREdSNg29Jo0NvXeJDoQRrSOdNhPOs3lu9lDAHehu/qvmL8wORlqbFB4mpiSNhhEDBOuL01ve4xJfc9buW/5Hez30QXc4oC6CwxYYPFmw2ZonDGlZ6QjzUPNbU0/NLgBFnRWMxQwJbYi4Bch0pf+6pqH1bviovUDF1heOhlTlmld3f9bNHs0JJfn/MBYSS+O2Soo6ix12M4Y6r6ZwLO/DGLd6YnrrEOBYsCKX61E8nSCbyJs3exelJczsdb5kePDkxRdA/FD0SVAaUqmdxoEodJi94p4Vfv1d0bvqy81V9VXgxRJTk+66I4gtoiKS4/Eeqi6WRkrbTPZr81/V7hd3x1jjKMsT032UGRsjoyOu/zgAEVd07EbbCJ1AXI/rVPlckBjxrhQlvSmfhAEVQXa91oUw+YRetvX8bf5YuIrSZ9FCmhCFQlsOTqmlArcNinajx37ya+RNFe/ec/CLg1PiwzIU/HPKG8gG5mToyf8fRO6zF5UrdDZzzIEnCLF1ERjMFbJn68mMBV1ETS2sHAghCr2ExYYwbFK+8hnpcrl9reP5buBN+V/hjr8Xm1aaw4w4NYe6n5sSe/haFnrnKEpS8lDlHs1skLenP3cqgxm3UK4bpymPf1nAyXNUjFrOd5JkMLXsJbYcyGSNkoQsvC6rHFsBOkBx6UHMCYxBsSjUUeRFyXeOt70iuhSA2VwOWkO604At6jNbf7L5avlVPeHbaJ5Plx+C5xYDW8aiH7IWK8W4EJv/ZONKuq7HJMx0nF7jtCkRzRy3FLcf9wPppqgYQepIUPQoPTN8yYw0lTxmVqHJEr1s4GSN7lpBSiipsTs2Y7qBwoHVyY2jA/bWD6R6qq7mY/1K9lrib7oUKIOH3Is9Zua3bHQfdOdXjzXgufdfj1/iDxhx6XCgOHI/FEioZbsEoBSoGJTZhhxRiUXzCI195RLpIrEBkYOuF/EpuSm8UYYWv51+5kzRnudK1vXRbuNC2sKL7BovtxOFQjszx7yn7I/OBx5YWKvmZ+ROSlDAwdtIkBqDsEUAhLOvGL0bKFyp/cT4Ye5Hn1XEaXlxmVn4udwapsmwEbIcEN6KO3EFXtVJBVvN7sx5xostDrtjEyK2L7htmTOaI/dORxem9vYzmDeO34zNlrikvJPTCKN3p7n/5P4380X//DUwaQyA2HY+d52oZdEYceJQOPD9vjRYiFr3sMN6uk2tNX0g0ee9qqABvROpIaPaS21ehkDwBZh+Jj/WP7weBs6vdFoWthS5WtETqDp740vuZwZXH4Lea+5XHw2EFRcosB6WlxYoDDmg6YrL9DlV2ZzjYONvG2vdAkQ1rQWELUwdmVyoFbgcUVuuVkHlfulc6CDJck5+lkT1/scfVya9Lr0ZcXmTiNICW9BGAhrSK41mwnbSbwJ8DP+zKKcS/q6DlCBLQBK/Y3HQddCL2IvG62epnXzcBa5wvLToNVcwjEDkyfAxMlmN1XEjEGlN9t4FDu1tXQ/mly1FhUXw7YZ/P7qqMnglDkKiL0UOuh6+ik7LdOZbg0/lIldjh+jTOLsbA8m4tXsTsxO+GwgsUXdk/DbzdM1w7MvbZOlUfKiBvnQUTRmT3NElNdKt5XXErRRSprXsfe5ouIrek+EyqgCVYssGkomVEqcdDqdTn1rie9RdPS/O2xd7k0P2kyIcjLO6K7gWCtSEFYsOkOR5iW6csv1ZMTnP/EJDmxOGy/oLPzqmA7YOL2Gg3D/zaOdSrn7bNPGIgFL/vDER+aDLGMsH3zfpfpwcRe2wGGAsLcNwzYA44SR2punNFrF4HEiRAj5FTiytKc8iI4qFxoU1NcGjg9rqc7h+ym7iowFO+l7+Q84IhFebwI850ianDIwTePtbrxn4hUtT81P+s4BtdSCkPHYr6AywRX8YpCiMYPjdYqBVjVnP5LFlIXLtJrUd2ZeOr7UtvS2s+XoGA5Fy6kDRkotGnunVUudeRiaTqFojuxeFWj8L6zS70IMqIwZA/BP6a/hOqoTEza9MlB6DzOUYtFujHLELtECl9Uj8ZeJLM1ncpSF1nV38+TwS2t20FbYc/OLqs2kZQulNlYMtrhR9yo8xui9jf5LKE7xpAXeWWydCSyu2tvorABeCw4DODqyg9BPXDKd7q/3/mP5L91nn1FkNweCE3Yoi46GogXY+J61u9jz9/tdiDpXBftN2woKfu7oeRwOxYts/OyiX/3/C81pw7B/Wd9RmMrDQmfs4oAqvrDEQZOOfKK0L/DlZZcTocd5Xz/X0Eb1hqUmIWegWCrmgIaI07HqeJ0H1bsVFDZ/BWs9P2xD7EMNv41WACVM7qzuKuxQcMT+q/mX5Yu1YnKDZejpymljhStsbaxmTQPongzWTUOU8cV9w6GbWJ25ADZUIAdJgIDCJkmRImEqfdMdtIi6768YKU/+pQuPSI3iDi2vydzpoXLvCA8AWpszgvbMXTOa7S40jxI+LNJkn6GlJpbDEHcpjQ1X0DUVdtSWURMQ5MvWczZ44jIqyhlHherF5ZSvxIphF4VftTtcfa56Sy4QtUUu+02MqY/BekpLztDFMQIPfaO1IKKyBjocPmyatPq0pPR2HcCbya8BWaq7esxlW0mbCA9IMkH+jOJceDiqXnNA7UAKzNyXEAZN763vOKyBFpZjMFZ4Y3HycXXcgnDCI6VwhKnh95WHXXJlBeZ3TNOZHnxeSV64PLw2cLfFIQRG8TPDRqoKy9wH9Sg62ah7/aNZLkz/xzqcXZ0zDyKsyM52oSFsCQwBO29wgHYRyEo3BGrV8YNztDkFgnKurM3s+98G/VHIPux2/jxnUBfdYgE7m1wZk1Grqg4EiuvC9ossqdnmFIpc1DjdDc6rSC8R1pT/izyNrozOC65Y3KFOqO6gmYrSMtN//ZM9TJ4HLKHZT72Hb/BUJYcisNZIbOxmo8X0kbQ5UvAzZzvxk5GbLILdCop3JEpkZeROdBkQtmT+BWisygwV64mzEXSBaGpvyG9h6toqHuLoykjCd5skP9KOH31fKs75Tz+r6RwmzRzng7eM0rDr2y1IEQHXMxZY/OLCpoeQPXA9LbOs5tmRRiSHwqUh5aYy0ccR4ndeubikBWvSgZSgyDkOa8mDN6qd/53bZCtlxHdXn/H4vt/++e7IizzaCP5IyF3JAiPvfBMNqHsr/2IxUvD6f+7ko6fiXNJcjQ8eVXdj4YcpsEGDQ6eNc6GzIWTwaItGpMp0UINSpekkHZGJz60PWI9pfY6rWU+ZDx9WIyR8guBaawz4UPGW40YIzwDVdzZD7aPtXezPFJkhNlR2AFcQFQaCgHbAIkYe+Pr39ZuFUoFzZphp2nlz9+usTzxq1FrUBGbXvXP4aQ+hWghYykxV+y44yuypkGNfLEL9qYgKXjEhDSCqztz0wscyDwIPX2x+hAfTUDaZ4XNzgPY9I9Fjk9ZgKzvWF3ok7KEC1FmYdduVNmbfin8VdjV3gBa5rwxaiOnA5av6yQx0Goha2gnLbmO5Ti0ftRk9jJ0DrILMHR1GoKXcruyumx5AUxe985E7TqIVUPEfTbOFEEHSVBjgttRGHON0tLaql7o3UEZhaRtnkZeZQpFbaY01KkhidgicChuWtGr8Zyl6r41b6Y+xFJafa439zm1v+/8oAGIuyE7AebmyQrXcHXNdLK33LjE57xIkzxLl5/VC0LbpzS8WccUFMRRWgHJgxwhWM3Y7X4LqmihHRCqFt9WvlArg18Uf9Gsc2M36C2nQ46V+qW+Mac+BKnrL/KIZailj1XhV4MAOvN38ig5WnbNIDvxGvO5HYsa9chELqH/p4CEnUPb4c0NypArwUtBaj4EMNYph54UnsyTBRZZTcaexRYQ+eS+EqshyILcA2rlui64jVFg9TD+7hYuFtGXnDoFI3rweGux4f3xqqF7oe37msTAPnfOteknLTxHR8lEbrFOUdkYS/LL8bs9OJRpAAWdJE1OjQLfhC6k/2H9xiHsqTeO42ljSdbkVzNIubw2vKi6GriCL+Sw2rB938VQdIkD7yo2YI5FnAyao34Fy1MewDQANP0K8hJnRVjSX8mch9QRzIddhhISuO+pEFXgi8KdQ2lpee9mTRlsdjZ9X7qLZD/1HrQMEFjQicxYIvZ8m85S0Uff5cXDzpyuxU9Fb/mKdSGnm5Iokw9fuRplAdqS+JmQ/aS0Fq8lzIDfBqRn/iK8gWNhqLHKkErEuXEKUf8PFJUcjgedZfA2nQnTF5kUHwcXwC1oG4KboUOHKaa5kNVt1BWVfZ8udH90jzGNtn6wWEBTszkzOe52gMbcCE3FbX0NVMHH/7RAisGEDhyqA1rTn34HUFKUbNxpU4JXeuanUMXQ5ItaYmm0FSiiD1/st6Rvm1csd97jazd24CW/e9Zu8vx1Cb82PO92ZgABPaC9hyHrD4Nc8stP6juIUjqPODPJEzBIFdHdzcBcJ38zn4hTlVvT2c+MwprpmUNZYg3HKSIn35YslpWYPVngRd6W/VXk8bp2aqM5wVjbeqy38iawhSjn7ToApi4mDxSslAnGe3LIcHlw2b8H4rlzmDeDks6TBC/jH4afpIRFbC73lOlhyFxvcGnrGhHrMJ+hK7E07+Z+BV0QvGMz93n1/+v54UqF+2F7QC5qzsQRsbQOtTY5U3jNJ/yI0rKG1hUfTIEb53A0WUDalASSmwnOg1nu2AwYLMeBq6WrXVDqV5UT/91pBJ9Vvh3tsTg2KG34g8tVe280ced+RWZgr/aGZejlz9ln1ohEOjO3M6x4mzSCoHoxW3j/Xcrax2on3UddZgnFbSS1k6ogitJsMK7gGdKq8Vis9DD+Lqc9xVOQfuvz9jq0uKk/YMxNeiI6AyhpicTXP3bMdfH33fxKpr13nbYGlx5YCkPaoHf9GQydU8VQWwaMTBwqB87H7fuAtKCnHBGpEZNYuVEsglgTeNAhs+m21y6mTMjZxCAzMKA9B+/rKTNCZKmkiZElF3NF+fx28yf3G3fIbyTwGj92XoqatMlDLm9yoQwO3Eza4z7CC5HSwHRAavtBMl8shp8Tn8tcR59RzMedxlJQOKusUZQgykARAi7luS+njZ/pt7t+rRctFh9env0HYnv/euJ2I3x46aJ6oWx3ZckHfXDNtOht779MRspDabWDkRnfyvPK8z36uFxiPW92lu9lDYyVhunmzABfc0rAabTA0A1M+rFLkfINipodPeU2F56XnI2XZHp4rOF5wC0kqG52UinjKKS5I7kAp/52PRNs9Dwwz3HN9/d9mUjW83lzeedyBwMSiYwGrXHGCwRXf/SAyoqOzldpRJkT33SMUJHbrByqksmZuq4vkAQQJQHZ4+k/VWjiT5yq9iii7zvBBYsCKT83E8lcOhurANuR+52YPWz+Vagkz4iexmjk/SO7gGuoqjHDoSshClXt0rwCJn/zfqs45vx9raZ+pL332AUfcXTBqOFwYk2FGs5HbHUIFNgaTvfO93kzvZqmAxqQGQvfgZYSyUEaQAHYRS+h3gvu5mimeKiPlY7BzxZgQlvSmfMJUJFaWb/L4OV9xetrrGpzZE4FnwGdp8JOyZVugwkDKfdCsN4pGF3VXIWThNCbz4RQupxdf+f2U2rjjwpWAGFiPOx5Q9AmqzG84NXg1Vztk7JGFx+djMFbJj/0mQjT5iZ7aWzmQ9smK+f90KthqmGvbPJF5Hn0v5elNrM5P5Yjwttf2gBdQk1SemawsSe/haZlr7wLlwoBvHYNVwqOSd2e82Yz6VNpUhibGXJ576Y8h2/m7OA1Fe6m7Wn/4YiKSNDrQsvC63TA8ZskNXw3rud9BdMQvymyhdaRS0LYYY/MyAkdwOvgO604ApLtNfF6XDrKJv233fZBl1cYeCDyU9rT2YzaoKd8W4MAv/ZONSrnrDvLtOdgXFHpUR2d+Vco8fr3DLwJM+tyJUtAAsDZN8yYwoiUhmFsbvOIZOnkyVWllnvMCxmSgMVfGnvE3NVZ2jp1bWD6Rm8r7+62pwMAHYMaIQePC9FkM9YiGNOp8lWm9Lx7HgxZdfj1/+m4htOYOGEkkdRgCoiagijry0kPfnfLd3p7nvkE1hyeLpIrEBCQeuKwITl6KeK64Klw5ELFPrcN9OgmbrBDtaYlWxKoEVCe+BUnwVkSedcnfWP25YrL/mZ+ROvtDYbchqwlGlPqkcFJSJDuY9VgSpMcPCJ8F97X3YmXpPc/bCG5AGdj6Kg1ocEN203Z4jLF1Rme/Ratx5xosxglt/8za2L7htCdOaN7B0aZycxG4zwBS07XTVGpuCimj1hk93w9nnDKo380X7KKUwXY+mRt0ERQWsuXYizx1q8jj9vsNiNqXNet9iUsqXi4IaQw+9vgc/b3upQUDgebJ4+Mjsobh+Wm/WP7wCBh6zpO0wFA+bJKkXiF1dnRTUDdpXE8XkyaFtpTWcSeQOmiaW4yUSriKaS5LXWCpv91PFlitz43/d8kQ1rQWE2cwd3RioFbgc8auySkLDTEJ66njViuVEuMzp3kw5oS2DyOUZ2emL9BICW9BGyurKi7pEsI30Hd5g4NiJ9mw0lDabeJdxntmZwWnMpTOtVmfGOySPh1fmz2ZwoKTsaYcwjED45SAtrgq3r3oBQgFN5n0ncOJXjyf+w7p/T37Kd9pj+5mIQLMHXAqmF+IoyDGc9GbXGAVhSVDfDN97D5vxavAhufG8rZg1zZiEIZQs0WRGgh3RCsVwaGjh3rJqojCF5mcq88apOqklmY2XI87+Z8xObm7Wu1VS7mLe/yIIFI+vNJMCyjqvICgnbA9Xj63YQUtn52fS+7xdkTjIEZoATAycWWcsmDycnQwpKhB54W3DtEVZDWnXMOJDmxOGi6oT7zmEUf00XR2gJEzVqqx01HbHgDKyPq3ZAqkJaXPxJrQ9iU/xIqsmo3Ws+EcOXwxSvwgkJUBqIj3NFrF4ZNiVGkl/iHeXz2ciP62jHHoLtxmjk8nIATB+soXYCdpo1Ar6ux0utvy9Xpc5sia7+MgTePtDhzn4BZhpbVjEYdR1zfuCit0RSgSwkfw+jhCIkIv7YMtvuxXPjCF5wVbtJrUd1YeS1+YP74aSL6ICH0JU6CjNCthg4GLr0C9eBvaTBL4juxeZgh8PC5OBSpgIUdpA0MDcrYBScmf+F8R2ElafDLY+rjyFgokXcCChiRj8ZeJLjynYvd5LPxbGH5QK0hqOvw4Y1AHIwZI/aNFR9VMxBiB9yo8tVp9nq6XoYUdPn0+KSxhgNQOqDjkNVvCkTSTSzlyk3CfXDKd7p03/vP1xNcLZMqERXaOmj8I6LyKOO546505IiGT9xrRcjF7nlN9y3gWhOXEk+f+1MugFoRetNbfGL/5oQFvWd9R6lpDMmVgeijGVzpkMwMi9biotZvVZaaPOA5Ft/W3opeZHE6GUKdsstBKGoyowKM6C79X1bsVZiT/B3g9P1yD7EMNzo4GAhUAdqWCsGbwYKZ+2HpbfSNZ+7nzZmnlMfLD5ing9pSGL0LkdIXmPBNYGX9RWxs7SLypAfbEIAdJ8DLCJ+mNytsG9Cs91+uqnAxYKU/+1djfWi3uh8dDQCaJs8PjgfbgOUr/Gz6wx5m67Hy075E+LNJk7AClNSdPiH5FZiVnoCZZ7D82INCcbQA66v4YkBPq2+iHherFlYdv1Cktjf7zXPL8fV6202ewxKfyYJagMifxCKvnVDtlQeMDlovJupjSddscTwzWX0JITryGHxCHI+chWTmngYeJ0nO7CV3U2rgSBfhMG3p2pFrsB6jqzu7HELaN763vKy1RFESjMFZ4c3HSEGfQC7suy25ghNrtbzxnLmDpnw3XTdHVl2ZCwKaYPS+2YVWVIQRG4sODRWgKuJ8X9Sg62Tp7nzLFp4bTPHM8XA5f5AmM2Y9qO1nA4kThWQwwgAYdUjCb/9B1grHztstJasiCNIRMidzG/DJIPux2n2+3Q9bBiRhXcDd5kcMr2D/YYfKufxIMqGtqjYDgXfP9fO230IVxpAazYZehJxQuaR7Iz0DOqO6g6LjiUQN//ZM9LjxHX2EZT72HDRKEVYeuS1wkhoSGwYX4C98ZMwO/jeNdGhlrTkKB4kELv6M0FzbC7KLsXp0eF5h82nxV64mzcGaRGWqjQSZNAmBKD8EkQ4P+nALUL0NShrRjwaeZXk/HA2QKJgVH8gSAOxuLya+E+ik72B747RLSxoVQPXA9LpFs54rNvN/7OF7BlPe+OB19HilA==</script>
+<script type="application/json" id="wl">{"5":{"e":["가게","가격","가난","가능","가뭄","가방","가슴","가위","가을","가입","가장","가재","가정","가족","가죽","가짜","각오","각자","간호","갈비","갈치","감기","감사","감소","감시","감자","강도","강사","강요","강조","개미","거대","거래","거북","거실","거울","거위","거의","거인","거절","거짓","거품","건너","건조","검도","검사","검토","게시","겨울","격려","경고","경기","경비","경우","경지","경치","계기","고개","고국","고궁","고급","고대","고독","고등","고래","고명","고민","고속","고장","고전","고정","고집","고층","고통","고향","곤지","골무","골프","공기","공부","공사","공주","공지","공포","과거","과로","과자","교내","교대","교복","교실","교양","교외","교육","교장","교재","교체","교통","교회","교훈","구경","구름","구매","구멍","구별","구분","구석","구성","구속","구슬","구역","구입","국가","국기","국수","국어","국자","군사","귀가","귀하","규정","규칙","그날","그네","그늘","그룹","그릇","그림","그제","그중","근거","근교","근무","근처","글자","금지","기간","기계","기념","기능","기대","기둥","기록","기름","기린","기반","기본","기분","기술","기압","기억","기업","기온","기운","기적","기존","기준","기침","기혼","기회","길가","길이","김치","깊이","까치","꼬리","나물","나방","나중","나팔","나흘","낙지","낙타","난로","난리","남녀","남미","남부","남자","낭비","내부","네모","노동","노랑","노래","노력","노선","노을","노인","녹차","논리","놀이","농구","농부","농사","높이","뇌우","누님","눈가","눈치","다락","다방","다음","다정","다짐","단기","단소","단어","단오","단지","단추","달러","담요","당시","대가","대구","대기","대로","대리","대비","대사","대조","대처","대추","대파","대표","더덕","더위","도난","도둑","도령","도망","도심","도움","도입","도장","도전","도중","도착","독서","독자","동기","동료","동부","동시","동요","동지","동포","두뇌","두통","둥지","드럼","듣기","등기","라면","로봇","리듬","리본","마늘","마당","마약","마을","마음","마중","마찰","막차","만두","말기","말투","망고","망치","매미","매주","머슴","먹이","먼저","먼지","멀미","메기","메뉴","메모","메주","며칠","면도","면허","멸치","모금","모래","모레","모범","모습","모양","모임","모집","모험","목사","목수","목표","무게","무늬","무대","무덤","무릎","무상","무역","무용","문서","문어","문자","물가","물기","물리","미래","미련","미만","미술","미안","미움","미인","미팅","미혼","민요","바늘","바닥","바둑","바람","바위","바퀴","바탕","박사","박수","박스","박자","반어","반지","발표","방지","배구","배려","배우","배추","배치","버릇","버선","버섯","버튼","번지","번호","벼랑","벽지","변비","별도","보급","보람","보름","보물","보상","보석","보안","보장","보전","보존","보충","보통","보험","복도","복사","복수","본부","봄비","봉사","봉지","봉투","부근","부담","부대","부문","부분","부산","부상","부엌","부위","부인","부장","부정","부족","부채","부친","부탁","부품","북미","북부","분노","분류","분리","분수","분야","분포","불가","불교","불리","불어","붕어","비결","비극","비난","비닐","비만","비명","비밀","비법","비상","비용","비율","비중","비판","빌미","빙하","뿌리","사건","사과","사내","사냥","사람","사랑","사례","사립","사막","사망","사물","사발","사방","사상","사설","사슴","사실","사업","사연","사용","사위","사인","사장","사적","사전","사정","사진","사촌","사탕","사태","사항","사회","사흘","살구","상가","상류","상사","상어","상자","상처","상추","상하","새우","샤워","샴푸","서랍","서명","서양","서울","서적","서점","서정","석유","선거","선비","선수","선호","설치","섭리","성묘","세기","세로","세모","세수","세차","세트","소감","소개","소금","소년","소독","소득","소매","소문","소설","소식","소용","소음","소재","소풍","소형","소화","속도","손녀","손자","송이","쇼핑","수건","수국","수년","수단","수달","수량","수면","수명","수박","수상","수선","수속","수술","수업","수영","수용","수육","수입","수정","수준","수집","수첩","수출","수학","숙녀","숙소","순리","순서","숫자","스님","습기","습도","승리","승차","시각","시간","시계","시골","시내","시늉","시대","시력","시민","시선","시설","시외","시인","시일","시작","시장","시절","시점","시중","시집","시청","시합","시험","식구","식기","식비","식사","식초","식후","신고","신부","신비","신사","신호","실수","실시","심리","심사","쓰기","아까","아내","아동","아들","아래","아빠","아씨","아침","아픔","악기","악보","악수","악어","안부","안주","암기","애기","야간","야경","야근","야단","야식","야외","야채","약도","약사","양보","양파","얘기","어둠","어른","어묵","어제","어휘","억지","언니","언어","얼마","엄마","업무","업보","여건","여럿","여름","여성","여운","여인","역사","연고","연구","연기","연도","연어","연주","연지","연휴","열기","열차","염소","염치","엽서","영어","영하","예고","예보","예비","오늘","오락","오빠","오염","오전","오해","온도","옹기","외교","외모","외부","외투","요금","요새","요약","요인","요일","요정","요즘","요청","용기","용도","용서","용어","우동","우물","우박","우산","우선","우승","우엉","우연","우울","우정","우측","우편","위기","위로","위치","유럽","유명","유물","유산","유예","유일","유적","유통","유학","유형","유혹","육교","육지","은유","은하","음료","음주","음표","응시","의도","의류","의리","의무","의미","의사","의자","의지","이날","이내","이념","이달","이동","이론","이름","이민","이발","이번","이별","이불","이상","이성","이슬","이외","이용","이웃","이익","이전","이제","이틀","이해","이혼","인구","인기","인도","인류","인사","인하","일기","일부","일시","일어","일치","임무","임시","입구","입사","입시","잉어","자갈","자격","자극","자동","자랑","자막","자매","자본","자석","자세","자식","자신","자연","자정","작가","잔치","잠시","잡지","장가","장구","장르","장마","장모","장미","장사","장소","장수","재료","재미","재수","재주","저금","저급","저녁","저번","저울","저장","저축","저항","적자","전구","전기","전류","전부","전시","전자","전후","절구","절차","점수","점차","점퍼","접수","접시","정기","정도","정리","정보","정부","정오","정지","정치","제거","제기","제도","제비","제사","제시","제자","조각","조개","조건","조금","조깅","조끼","조림","조명","조상","조심","조언","조작","조절","조정","조화","종교","종류","종이","종지","좌우","주간","주름","주말","주먹","주목","주문","주민","주방","주변","주식","주위","주의","주인","주일","주장","주제","준비","줄기","중고","중부","중요","즉시","증가","증거","지각","지갑","지게","지금","지급","지능","지름","지방","지불","지붕","지식","지역","지옥","지위","지적","지정","지진","지출","지폐","지혜","직유","직후","진로","진리","질서","질투","차량","차례","차별","차선","차창","찰나","참가","참고","참여","참조","참치","창가","창고","창구","창조","창피","채소","처방","처벌","처음","천사","철도","철사","첨부","청소","체리","체조","초급","초대","초록","초반","초밥","초봄","초점","초청","총리","최고","최소","최저","최초","최후","추석","추억","추위","추진","추천","추측","축구","축소","축하","출구","충고","취미","취소","치과","치약","치킨","친구","카레","카페","커튼","콘도","콜라","크림","키위","키질","타인","탁구","탁자","태도","터널","토끼","토론","토의","퇴비","투정","트럭","특기","특수","파괴","파랑","파일","파전","판사","편리","편지","평가","평소","폐지","포장","포함","폭우","폭포","표면","표범","표정","표준","표현","풍자","피곤","피해","필기","필수","필요","하늘","하숙","하양","하품","학교","학기","학비","학자","한자","할부","항구","해소","향기","향수","허락","허세","허용","허풍","협조","호감","호박","호실","호흡","혼자","홀수","홍보","홍수","홍차","화가","회로","회비","회사","효과","효율","후반","후배","후식","후회","휴대","휴식","휴일","휴학","흐름","흡수","흥미"],"h":["가계","가곡","가공","가늠","가닥","가담","가동","가면","가문","가발","가상","가설","가세","가속","가열","가옥","가운","가중","가축","가출","가훈","각기","각도","각지","각하","간부","간수","간이","간주","갈피","감수","감지","강자","개가","개그","개수","개시","개요","개조","개표","거금","거동","거론","거만","거물","건기","건수","걷기","검거","검소","겨냥","격리","격주","격차","결여","겸허","경로","경사","경시","경유","경이","경주","고갈","고난","고담","고령","고립","고발","고심","고안","고온","고용","고위","고의","고인","고작","고찰","고체","고충","고함","골수","골치","공고","공로","공모","공유","공터","과다","과부","과시","교감","교과","교란","교섭","교신","교열","교전","교정","교제","교직","구간","구걸","구독","구박","구상","구식","구실","구애","구인","구절","구제","구직","구청","구축","구출","구형","국고","국도","국보","국비","국토","굴지","궁리","규범","규율","규제","그간","그릴","그물","극도","근로","금고","금기","금리","급류","급여","긍지","기금","기내","기량","기력","기립","기만","기말","기밀","기법","기상","기세","기습","기약","기일","기절","기점","기증","기질","기체","기틀","기품","기한","깁스","꼬마","끼니","나날","나선","나열","낙서","낙하","낙후","남아","납부","납치","내기","내야","내지","너와","넘버","노년","노령","노출","노화","녹지","녹초","농가","농도","뇌사","누전","누출","능사","다량","다발","다운","다중","단가","단서","담보","답사","당구","당부","대거","대두","대여","대우","대지","대포","대피","더블","덩치","데모","도끼","도넛","도달","도덕","도래","도립","도매","도박","도약","도청","도태","독사","돌파","동거","동무","동사","동이","두각","드릴","등교","라인","레저","롤러","링크","마감","마님","마담","마법","마술","마취","만사","맏이","말로","망토","매기","매사","매트","먹지","멀리","메스","면모","명도","명사","명소","모발","모방","모순","모욕","모음","모친","모형","몰아","무단","무력","무례","무명","무선","무술","무식","무언","무인","무장","무전","무한","무형","문구","물자","미각","미군","미남","미달","미덕","미역","미용","미적","미정","민주","밀고","밀도","밀어","밀지","반도","반사","반주","발로","발사","발포","발효","방도","방수","방어","방치","배가","배지","배트","배포","배후","벌이","범주","법규","법도","벼락","변기","변모","변수","변호","별거","별수","병사","보건","보답","보배","보복","보신","보약","보육","보증","복구","복리","복부","복지","본드","본사","볼트","부각","부과","부당","부설","부실","부양","부응","부임","부재","부진","부착","부축","부패","분기","분유","분자","불우","비례","비방","비염","비위","비전","비평","비품","빈도","빈부","빈소","빙수","사격","사공","사극","사면","사법","사복","사슬","사양","사의","사제","사퇴","산모","산사","산소","산타","산하","살기","상여","상주","상표","상호","서론","서면","서민","서방","서술","서신","서열","서예","서재","서클","서평","서향","석사","선고","선교","선두","선로","선조","설교","설비","섬유","성비","성사","성자","세부","세포","소동","소란","소량","소련","소령","소름","소멸","소속","소송","소신","소실","소양","소외","소위","소인","소장","소질","소통","소품","속보","속어","솔로","수갑","수강","수긍","수당","수동","수록","수립","수목","수발","수배","수법","수분","수산","수석","수송","수신","수염","수의","수익","수작","수중","수직","수질","수칙","수컷","수평","수필","수해","수험","수혈","숙모","순수","스승","스틱","승려","승마","승부","승자","시동","시련","시름","시립","시발","시방","시범","시상","시속","시신","시위","시적","시정","시즌","식도","식수","신규","신도","신라","신자","신조","신하","실무","실비","실크","심야","아웃","안도","알라","암시","암호","압도","애교","애도","애비","애초","야당","야영","약자","약효","양가","양도","양자","양초","양치","양호","어간","어감","어뢰","어민","어순","어업","어학","억수","엄두","엄지","업소","업자","에미","여당","여론","여정","역도","연료","연비","연수","연초","연하","열거","염두","염려","영리","영주","영토","예시","오만","오역","오진","온수","외무","요건","요괴","요란","요령","요양","요점","욕구","욕조","용모","용지","우뇌","우대","우량","우성","우세","우열","우위","웹","위조","위주","유감","유골","유동","유래","유령","유례","유망","유발","유세","유언","유용","유의","유익","유입","유전","유죄","유출","유해","유희","육로","육류","육아","윤리","은사","음모","음치","응모","의료","이견","이득","이랑","이레","이력","이륙","이면","이병","이식","이윤","이의","이점","이중","이직","이탈","인가","인자","인지","인파","일로","일루","일류","일리","일보","일자","일주","일터","임기","임자","입가","입고","입자","입지","자각","자국","자궁","자금","자립","자만","자문","자산","자선","자손","자율","자음","자의","자재","자제","자질","자체","자취","자태","작고","잔고","잔디","잡기","잡초","장교","장기","장려","장비","장치","재가","재고","재기","재무","재즈","재치","저승","저의","저해","적도","전사","전차","전투","전파","전하","절도","점포","점프","정규","정비","정서","제로","제어","제조","조국","조립","조문","조선","조성","조세","조연","조의","조장","조종","조준","조직","조짐","조퇴","조합","조회","졸지","종료","좌파","좌표","죄수","주님","주당","주력","주례","주범","주선","주역","주연","주전","주체","주최","죽기","죽지","준수","중도","중사","중소","중시","중지","증오","지대","지랄","지망","지면","지명","지문","지배","지상","지성","지속","지연","지인","지장","지점","지침","지향","지형","지휘","직무","진료","진보","진지","집도","차단","차렷","차림","차장","차질","착오","찬사","척추","천지","철거","철수","철저","첨가","첩보","첫차","청구","청자","체류","체스","체크","체포","초과","초등","초래","초면","초상","초순","총기","추격","추락","추세","추신","추적","추정","추첨","출마","출시","출처","충치","취사","취지","치매","치안","치욕","치중","치통","친교","친지","침수","커플","퀴즈","타격","타워","타임","타입","타협","탈모","탐구","탐사","탐지","태교","태아","터득","터전","테러","테마","토대","토막","토양","통로","통보","통치","투명","투병","투입","트림","트집","특유","특이","특허","파격","파견","파급","파란","파멸","파문","파악","파업","파워","파장","판다","팔자","패기","패스","패자","퍼즐","펑크","평야","평지","폐가","폐수","폐하","폐허","포옹","포용","포착","폭로","폭파","표명","표방","표본","표적","표출","푸념","풍요","풍조","풍토","피력","피살","피의","피클","필자","핑크","하락","하순","하위","하인","하천","하체","하향","한도","한우","한지","한파","합류","합리","항로","해고","해저","해커","향후","허공","허망","허위","허점","허탈","현지","혐오","형부","형사","호응","호의","호전","호출","호칭","호평","호화","화두","화자","화초","회수","회피","효능","효력","효용","후각","후대","후면","후속","후손","후일","후임","후진","후퇴","휴전","휴직","흉부","흉터","흑자","힌트"]},"6":{"e":["가마니","가오리","각각","각국","각종","간격","간섭","간식","간장","간판","간혹","갈등","갈증","갈채","감각","감독","감동","감상","감옥","감정","강물","강의","강정","강제","개념","개발","개방","개별","개선","개성","개울","개인","개최","개혁","걱정","건강","건물","건설","건축","걸레","걸음","검정","겉옷","게임","견학","견해","결과","결국","결근","결론","결석","결승","결심","결정","결제","결합","결혼","겸손","경계","경단","경력","경영","경제","경찰","경첩","경향","경험","계곡","계단","계란","계산","계속","계약","계절","계좌","계층","고객","고구마","고백","고사리","고생","곡선","곡식","곡해","곤란","골목","곰탕","곱창","곳곳","공간","공감","공개","공격","공공","공급","공동","공상","공식","공업","공연","공작","공장","공적","공짜","공통","공항","공해","곶감","과목","과속","과식","과외","과일","과장","과정","과제","과학","관리","광고","광주","괴물","괴짜","교환","구월","국내","국립","국물","국민","국산","국외","국적","국제","국화","국회","군대","군인","권리","권유","궤도","귀감","귀국","귀신","귀족","균형","그때","극복","극장","근대","근래","근본","근심","근육","글씨","금년","금연","금융","급증","기관","기러기","기쁨","기슭","기원","기차표","기획","긴급","긴장","긴팔","길손","김밥","김장","꾸중","나머지","나이프","낙엽","낚시","난방","날개","날씨","날짜","남매","남북","남산","남성","남편","낭만","낭패","낮잠","내과","내년","내달","내외","내용","내일","냄비","냉수","너구리","넉살","넓이","녹음","녹화","논의","농담","농민","농악","농업","농촌","뇌물","눈길","눈물","눈병","눈빛","눈앞","느낌","늑대","능력","능청","늦봄","늦잠","다리미","다행","단계","단골","단독","단맛","단속","단순","단위","단점","단체","단풍","달걀","달력","달빛","달성","담당","담론","담배","담임","담장","답변","답장","닷새","당근","당일","당장","당첨","대강","대개","대게","대금","대낮","대답","대략","대량","대립","대문","대상","대신","대응","대전","대접","대중","대청","대체","대출","대패","대학","대형","대화","대회","댕기","덕담","덕분","덮밥","도라지","도자기","도토리","독감","독립","돌담","동굴","동네","동물","동안","동양","동의","동일","동작","동전","동창","동화","돼지","두께","두루미","둘레","뒤편","드라마","드라이","들판","등대","등록","등산","등잔","등장","따님","딱지","딸기","라디오","레몬","렌즈","마무리","마사지","마우스","마이크","막내","막창","만남","만약","만일","만점","만족","만찬","만화","맛살","망각","매년","매달","매력","매번","매실","매일","매장","매점","매진","매체","매화","맥주","먹물","멍석","멍에","메달","메일","며느리","면담","면적","면접","명단","명령","명예","명절","명찰","명함","모니터","모델","목련","목록","목숨","목욕","목적","몸매","몸살","몸속","몸짓","몸통","몽골","몽상","문명","문법","문병","문의","문장","문제","문학","문화","물감","물건","물결","물레","물론","물속","물약","물음","물질","물회","미나리","미디어","민족","믿음","밀면","밑줄","바가지","바구니","바깥","바나나","박쥐","반납","반달","반대","반말","반면","반발","반복","반성","반영","반응","반장","반죽","반찬","반팔","반품","받침","발견","발급","발길","발달","발등","발명","발목","발음","발전","발톱","밤낮","밤새","밤중","밥맛","밥솥","밧줄","방금","방면","방문","방법","방송","방식","방안","방울","방학","방해","방향","배경","배낭","배달","배송","배웅","배탈","배편","백로","번개","번역","벌금","벌레","벌판","범위","범인","범죄","법률","법적","법칙","베개","베틀","벤치","벨트","변경","변덕","변동","변명","변화","별명","별빛","별일","볏단","볏짚","병실","병풍","보고서","보관","보너스","보리차","보쌈","보완","복습","복용","복통","본능","본래","본인","본질","볼링","볼일","봄날","북채","분단","분량","분석","분식","분실","분필","불만","불법","불빛","불안","불편","불평","뷔페","비디오","비행","빌딩","빗물","뽀뽀","사거리","사나이","사다리","사무소","사우나","사월","사이다","사이즈","사이트","사투리","삭제","산길","산불","산속","산업","산적","살림","삼촌","삿갓","상금","상담","상대","상상","상승","상식","상업","상영","상점","상징","상태","상품","새끼","새벽","새집","새해","생기","서비스","서쪽","선물","선반","선배","선약","선율","선장","선전","선정","선진","설날","설득","설립","설명","설문","설정","설탕","섭씨","성격","성공","성과","성냥","성당","성립","성명","성별","성숙","성실","성인","성장","성적","성질","성함","세계","세금","세대","세력","세배","세상","세일","세제","세탁","센터","소고기","소규모","소나기","소나무","소비자","소시지","소원","소쿠리","속담","속옷","손길","손님","손등","손목","손발","손질","손톱","손해","솜씨","송곳","송편","수리비","수수료","수행","숙박","숙제","순간","순대","순위","순진","술래","술병","술잔","술집","숫돌","숭늉","숯불","스스로","스카프","스커트","스포츠","슬픔","승낙","승진","승패","시댁","시리즈","시부모","시월","시치미","시행","식당","식량","식물","식욕","식탁","식품","식혜","신경","신념","신랑","신맛","신문","신발","신분","신세","신앙","신용","신입","신중","신청","신체","신혼","신화","실감","실내","실력","실례","실망","실습","실업","실장","실제","실종","실천","실체","실패","실험","실현","심술","심장","심정","심판","십상","싸움","써레","씨름","씨앗","아버지","아시아","아파트","악몽","악취","악화","안개","안경","안과","안내","안방","안심","안약","안전","안정","압력","압정","앙탈","앞길","앞날","앞뒤","앞집","애인","애정","액수","액자","앵두","약간","약과","약국","약속","약점","약품","약혼","얌전","양국","양념","양력","양말","양복","양산","양식","양심","양옆","어깨","어머니","억양","언급","언덕","언론","얼굴","얼룩","얼음","엄격","엄살","업계","업적","업체","엉망","여관","여권","여행","역설","역할","연간","연결","연극","연근","연락","연령","연말","연못","연봉","연설","연세","연속","연습","연애","연인","연장","연체","연출","연탄","연필","연합","열매","열반","열쇠","열정","열중","열흘","염전","영겁","영상","영양","영업","영역","영웅","영향","영혼","영화","옆집","예감","예금","예매","예방","예산","예상","예선","예술","예습","예약","예외","예의","예절","예정","예측","오미자","오월","온몸","온천","올림","올해","옷장","와인","왕비","왕자","외계","외과","외국","외면","외박","외식","외출","요리사","욕망","욕실","욕심","용건","용돈","용품","운동","운명","운반","운영","운율","운전","울산","울음","웃음","원리","원서","위반","위성","위층","위험","위협","유월","유자차","유행","육군","육체","윤회","은혜","음력","음반","음성","음식","음악","응답","응석","의견","의논","의뢰","의문","의복","의상","의식","의심","의외","의욕","의존","이때","이미지","이야기","이왕","이월","인간","인격","인공","인과","인력","인물","인삼","인상","인식","인심","인연","인용","인재","인정","인천","인체","인형","일대","일등","일반","일상","일손","일식","일쑤","일정","일종","일체","일출","읽기","임금","임신","입국","입금","입대","입력","입맛","입술","입장","입학","자원","작곡","작년","작동","작문","작성","작업","작용","작전","작품","잔돈","잔상","잘못","잠옷","잡채","장갑","장군","장난","장남","장독","장래","장면","장식","장애","장인","장점","장화","재능","재산","재킷","재판","재학","쟁기","저고리","저마다","적극","적성","적용","적응","전개","전골","전공","전국","전날","전달","전망","전문","전복","전설","전세","전압","전용","전율","전제","전철","전체","전통","전화","절대","절망","절반","절약","점검","점심","접근","접속","접촉","젓갈","정답","정당","정말","정면","정문","정상","정성","정식","정신","정의","정장","정직","정착","제공","제목","제안","제약","제외","제일","제작","제출","제품","제한","조미료","족발","존경","존재","존중","졸업","졸음","종일","종합","좌석","좌측","주머니","주유소","주차료","주택","죽음","중간","중급","중단","중독","중반","중순","중식","중심","중앙","쥐덫","즉석","증명","증상","증세","지도자","지원","지하도","직선","직업","직장","직접","직진","진단","진동","진술","진실","진심","진짜","진찰","진출","진학","질문","질병","짐승","짐작","집단","집세","집안","집중","짚신","짜증","짝수","찌개","차원","착각","찬물","찬성","참새","참석","참외","찻잔","창문","창작","채널","채반","천국","천둥","천만","천문","천장","천재","철학","첫날","첫눈","청년","청춘","청혼","체계","체력","체면","체온","체육","체중","체험","첼로","초보자","초원","촛대","촛불","최근","최대","최선","최신","최종","축제","출국","출근","출발","출산","출석","출신","출연","출입","출장","출판","출현","충격","충돌","취업","취재","취직","취향","측면","친절","친정","친척","칠순","칠판","침대","침묵","침실","칫솔","칭찬","칼날","코미디","콧물","큰길","큰돈","큰일","큰집","탄성","탈출","탈춤","탑승","태양","태풍","택시","텃밭","토마토","통계","통과","통신","통역","통일","통장","통증","통화","퇴근","퇴직","튀김","특성","특정","특징","티셔츠","파트너","판단","판매","팔찌","패션","팬티","팽이","편견","편식","편안","편육","편의","평균","평등","평일","평화","포도주","폭력","폭발","폭설","품질","풍경","풍선","풍속","풍습","피아노","핀잔","필통","핑계","학과","학년","학력","학문","학습","한강","한계","한글","한낮","한눈","한문","한밤","한복","한숨","한식","한옥","한잔","한참","한창","한턱","한편","할인","함성","합격","합계","합의","항공","항의","해결","해금","해당","해물","해방","해변","해석","해설","해안","해외","해적","해탈","해학","행사","행주","향상","헛간","현금","현대","현상","현실","현장","현재","협력","형님","형성","형식","형제","형태","형편","혜성","호떡","호텔","혼례","화면","화분","화산","화음","화장","화재","화제","화폐","화학","화해","확보","환자","환호","활기","회담","회복","회식","회의","회장","회화","횟수","훈련","휘장","흉내","흔적","흥분","희곡","희극","희망"],"h":["가로수","가책","각계","각본","각성","간밤","간접","간첩","갈대","갈래","갈망","감격","감금","감당","감량","감면","감명","감성","감안","감염","감촉","감축","감탄","감회","강국","강당","강력","강산","강세","강압","강연","강점","강좌","강철","강풍","강화","개강","개량","개막","개봉","개설","개업","개입","개작","개장","개정","개척","개체","개통","개편","객지","거액","거주자","건국","건립","건배","건성","건의","건전","걸작","검문","검증","검진","검찰","게재","격식","격언","견과","견문","견본","견제","결단","결말","결별","결산","결선","결성","결속","결실","결의","결재","결점","결핍","결함","경과","경련","경매","경멸","경악","경연","경위","경전","경직","경청","경품","계급","계발","계승","계열","계통","고구려","고원","고지서","곡물","곤경","곤궁","곤욕","곤충","골대","공경","공군","공략","공룡","공립","공문","공방","공세","공약","공예","공익","공정","공존","공중","공직","공학","공헌","과녁","과민","과언","과열","과음","과잉","과찬","관료","관여","광부","교도소","교원","구원","국경","국군","국력","국방","국악","국익","국장","국정","국한","군밤","군중","굴곡","굴레","궁중","권고","권투","귀천","귀향","극성","극적","근간","근력","근면","금발","금속","금전","급등","급락","급변","급성","급속","급식","긍정","기권","기색","기행","깃발","깃털","끈기","나이트","낙방","낙심","낙제","낙태","난간","난청","난폭","남극","남용","남한","남향","납득","낭독","낭송","낱말","내륙","내막","내면","내복","내실","내심","내역","내장","내적","냇가","냉기","노부부","노처녀","논란","논문","논밭","논술","논증","논평","농경","농장","눈발","눈살","눈짓","눈총","능률","단결","단군","단념","단돈","단락","단련","단일","단적","단절","단정","단축","단합","답례","당락","당면","당선","당혹","대결","대꾸","대담","대등","대령","대륙","대목","대박","대본","대북","대안","대양","대외","대위","대인","대장","대폭","대한","대항","대해","댄스","덕목","도우미","독방","독성","독신","독재","독점","동감","동경","동등","동력","동문","동반","동상","동성","동적","동정","동참","동향","득점","들통","등골","등급","등반","등재","또래","라이트","라켓","레인","로켓","리포터","마누라","마스크","막강","막대","만난","만날","만병","만세","만연","맏형","말단","말문","망신","맞춤","매듭","매립","매매","매연","매입","매출","맵시","면역","면제","면회","멸망","멸종","명당","명랑","명목","명문","명복","명분","명상","명성","명의","명중","명칭","명품","모색","모서리","모티브","목격","목돈","목장","목재","몰락","몰입","몸집","무더기","묵념","문과","문단","문상","문신","문안","문항","문헌","문형","물량","물체","물품","미스터","민간","민박","민속","밀림","밀접","밀착","밑창","박탈","반감","반론","반목","반문","반박","반반","반칙","반항","발각","발굴","발단","발령","발병","발상","발언","발휘","방귀","방범","방언","방영","방음","방침","방패","배상","배설","배신","배역","배열","배제","배출","배회","백미","백수","백지","밴드","번성","번식","번영","번창","법안","법정","벤처","벽돌","벽화","변신","변천","변형","별개","별것","병동","병명","병상","병세","병적","보자기","보호자","복귀","복장","복제","복종","복학","복합","본데","본론","본명","본문","본선","본성","본적","본전","봉합","부활","북극","북한","북향","분간","분담","분만","분배","분별","분산","분열","분출","분해","불경","불길","불량","불명","불상","불신","불의","불참","불화","붕괴","붕대","비관","빈곤","빈민","빈약","빈칸","빈틈","빈혈","빙산","사색","사원","산간","산골","산림","산물","산성","살균","살해","상당","상봉","상속","상실","상심","상용","상위","상응","상의","상인","상장","상체","상향","생사","생수","석탄","선박","선발","선불","선언","선의","선출","설계","설움","섭외","섭취","성경","성금","성년","성능","성대","성분","성에","성은","성의","성취","성품","성향","성형","성화","세균","세태","섹스","센서","소유자","속력","속설","속성","손맛","손상","손실","손짓","송금","송년","쇄도","쇠퇴","수색","수완","수확","숙면","숙식","숙청","순응","숭배","스토리","스파이","습득","습성","승인","식단","식성","식용","신곡","신명","신물","신상","신설","신속","신약","신음","신의","신인","신임","신장","신종","신형","실명","실물","실상","실속","실외","실용","실재","실적","실정","실직","실질","실태","실화","심경","심성","심신","심의","심해","심혈","심화","쓸모","아리아","아이디","악당","악성","악역","악용","악의","악한","안건","안녕","안달","안락","안면","안목","안일","알몸","알선","암벽","암살","암컷","암흑","압축","앞장","애국","애용","애착","애칭","야광","야생","약물","약세","약탈","약화","양반","양상","양성","양손","양육","양은","양질","양측","양해","어원","억압","억제","업종","여왕","역경","역대","역량","연계","연금","연대","연방","연상","연예","연일","연재","연중","열대","열량","열망","열성","열의","열풍","염증","엿새","영문","영입","영장","영재","예견","예년","예능","예문","예물","예배","예언","예전","오누이","오디오","옥상","온대","온돌","옷감","옷깃","완료","완주","완치","왕조","외래","외상","외신","외양","외적","외제","외형","외화","요원","욕설","용량","용례","용법","용의","우월","운송","운용","운항","원가","원고","원료","원수","원시","원유","원조","월차","위력","위법","위상","위안","위암","위염","위인","위장","위축","위해","육상","육식","율동","융합","은퇴","음질","음향","응급","응용","의과","의술","의역","의의","의학","의향","의혹","의회","이행","익명","인근","인내","인명","인성","인적","인제","인종","인출","인턴","인해","일감","일과","일념","일단","일련","일례","일몰","일인","일탈","일화","임대","임명","임업","임용","임종","입상","입실","입양","입증","잇몸","자백","작별","작정","잡담","잡음","잡화","장년","장단","장담","장례","장만","장벽","장악","재난","재단","재력","재롱","재물","재배","재벌","재앙","재정","재직","재질","재촉","재해","재현","재혼","적금","적대","적립","적발","적의","적정","적합","전과","전년","전념","전담","전동","전등","전래","전략","전력","전면","전반","전송","전신","전업","전역","전염","전의","전적","전직","전학","전형","절감","절개","절벽","절전","절정","절제","점령","접대","접전","접종","정감","정계","정년","정밀","정복","정세","정열","정작","정적","정전","정점","정체","정통","정화","제과","제대","제의","제재","제정","제패","조리사","조부모","종결","종목","종양","종전","좌뇌","좌절","죄인","주거비","주거지","주관","주권","중개","중계","중년","중대","중략","중력","중립","중매","중병","중복","중상","중성","중세","중위","중의","중인","중점","중증","증대","증발","증정","증진","직속","직위","직전","직종","진급","진상","진열","진영","진입","진작","진전","진정","진화","진흥","질량","질의","질적","집집","집착","집필","집회","징역","쪽지","차관","착륙","착용","찬반","참견","참맛","참배","창업","창출","채식","채용","채팅","책자","천막","천연","철강","철새","첨단","청각","청중","체감","체격","체내","체념","체벌","체제","체증","체질","체형","초월","촉각","촉진","총각","총상","총알","총장","최강","최악","최적","축복","출간","출금","출동","출력","출범","출세","출전","출제","출품","출혈","충동","충실","충전","충족","충혈","취급","취득","취약","취임","취학","측정","친밀","친분","친족","친화","침략","침범","침입","침착","침체","침해","칼럼","캠프","콧날","콧등","큰절","클럽","타이어","탄력","탄식","탄압","탈락","탈퇴","탐정","탐험","태몽","털옷","통념","통상","통속","통용","통제","통풍","통학","통합","퇴임","퇴장","퇴진","투자자","투쟁","트로트","특강","특별","특질","특집","특혜","틈새","티끌","티켓","팀장","파이프","판결","판명","판정","판촉","패배","패턴","팩스","편입","편집","평론","평면","평온","폐렴","폐장","폐해","포르노","포스터","폭격","폭등","폭락","폭식","폭염","폭죽","폭탄","폭풍","품격","품목","품위","품종","풍년","풍력","필름","핏줄","하객","학계","학대","학번","학벌","학술","학식","학업","학위","학점","학창","한과","한대","한데","한방","한번","한약","한정","한탄","한탕","한판","함정","함축","합동","합성","합창","항목","항암","해군","해답","해독","해명","해발","해상","해약","해양","해일","해제","해직","해체","해킹","헌데","헌법","헌신","헌혈","험담","헬기","혁명","혁신","현안","현직","혈압","혈연","혐의","협동","협박","협상","협약","협의","협정","협회","형상","호황","혹평","혼동","혼란","혼인","혼잡","혼합","홈런","화목","화물","화법","화살","화상","화성","화합","환기","활자","황사","회갑","회견","회계","회상","회전","후보자","후원","훗날","흑인","흡연"]},"7":{"e":["가까이","가랑비","가로등","가마솥","가습기","가야금","가입자","간호사","갈색","감나무","갓끈","강아지","갖가지","개구리","개나리","갯벌","거래처","거문고","거북이","건더기","검색","경쟁","계획","고드름","고등어","고무신","고양이","고추장","곱셈","공원","공책","과소비","관계","관람","관련","관심","관점","관찰","광경","괘종","괭이","교과서","교육비","교육자","교통비","구구단","굴뚝","권력","권위","궤변","궤적","그래프","그리움","그림자","근로자","금액","기독교","기숙사","기술자","기업가","기지개","기차역","길거리","까닭","껍질","꽃게","꽃병","꽃신","꽃잎","꽃집","꾀병","꿀벌","꿈속","나그네","남쪽","냄새","냉동","냉면","냉방","냉채","너스레","노동자","노리개","노선도","노약자","노트북","녹색","논쟁","놀이터","누룽지","눈보라","눈썹","다듬이","달리기","닭살","닮음","당황","대규모","대나무","대다수","대도시","대책","대추차","덕택","덧셈","덩어리","데이트","도롱이","도시락","도화지","독수리","돈가스","돋보기","돗자리","동백","동생","동아리","동쪽","동치미","된장","됫박","두꺼비","두려움","둘째","뒤뜰","뒤쪽","뒷간","뒷문","뒷산","드레스","디자인","디지털","딴청","땅속","땅콩","떡국","떡잎","뚜껑","로그인","리모컨","마라톤","마법사","마술사","마지막","만원","말씀","말하기","망아지","매표소","맨발","맷돌","머리띠","머리칼","메모지","메시지","메아리","목도리","목소리","무더위","무의미","무조건","무지개","물고기","물소리","뮤지컬","미용사","밀가루","바느질","바닷가","반값","반바지","발끝","발생","발행","밤나무","밤색","배꼽","배나무","배우자","배터리","뱃속","번호표","법원","벚꽃","변호사","별자리","병아리","병원","보조개","복사기","볶음","볼거리","볼펜","봉우리","부모님","부엉이","부주의","북쪽","불고기","불꽃","불쾌","불행","비둘기","비바람","비상구","비타민","빈자리","빗자루","빛깔","빨강","빨래","빵집","사마귀","사무실","사무직","사업가","사업자","사용자","사춘기","사회자","산마루","산책","삼거리","삼월","상관","상황","새싹","샌들","생각","생강","생략","생명","생물","생산","생선","생신","생일","생존","선생","선택","설거지","설렘","세미나","세월","소라게","소방서","소방차","소설가","소아과","소지품","손끝","손뼉","송아지","쇄골","쇠고기","쇳물","수요일","수제비","술자리","숨소리","스위치","스키장","스타일","스타킹","슬리퍼","습관","승객","시간표","시금치","시청자","시험지","식빵","싫증","싸구려","싸라기","쌀밥","쌈장","썰매","쐐기","쓴맛","아가씨","아궁이","아드님","아무것","아버님","아저씨","아줌마","안색","안쪽","안팎","앞머리","앞바다","앞쪽","앨범","양쪽","어려움","어르신","어린이","어머님","엉터리","에너지","여드름","역사가","연관","연구소","연구자","연기자","열기구","열째","염색","영원","옛날","오지랖","오징어","오페라","옥수수","올가미","완벽","완성","완전","왕복","왜곡","왼발","왼손","왼편","요리법","요즈음","운행","원래","원룸","원인","원칙","월급","월말","월세","위쪽","유리창","유성우","유적지","율무차","은하수","은행","음료수","응원","이력서","이름표","이슬비","이용자","인생","인쇄","인원","인터뷰","일교차","일생","일월","일자리","일행","입원","자가용","자기장","자동차","자부심","자장가","자전거","자판기","잔소리","잠깐","잠자리","잣나무","장관","재생","전나무","전원","전쟁","젊음","점원","정수기","정원","정책","정확","제때","제자리","제주도","족두리","종아리","주사위","주전자","주차장","줄거리","중고차","지난주","지렁이","지우개","지팡이","지하실","지하철","직원","진행","진흙","짠맛","찜질","차림표","차이점","참나무","창밖","채택","책상","책임","책장","천주교","첫째","청바지","청소기","초가을","초가집","초겨울","초여름","초저녁","촬영","추어탕","추천서","췌장","치료법","친딸","칠월","카메라","커피숍","컴퓨터","케이크","코골이","코끼리","콘서트","쾌감","큰딸","큰소리","탄생","택배","터미널","테니스","테스트","테이프","토요일","통행","퇴원","파출소","판소리","팔월","페이지","평생","폐백","포장지","표준어","표지판","프린터","피해자","하숙비","학부모","학생","학원","한때","한마디","한쪽","할머니","항아리","해코지","해파리","핵심","햇볕","햇빛","햇살","행동","행복","행성","행운","행위","행정","허리띠","허벅지","현관","혜택","호기심","호랑이","확대","확산","확신","확인","확장","환갑","환경","환불","환상","환영","환율","환전","활동","활용","회색","회오리","회원","횡재","훼방","휴가철","휴양지","휴지통","흑백","흙탕","희생","흰죽"],"h":["가격표","가랑이","가르침","가요계","가정부","가해자","각광","각색","갈고리","감리교","감원","감지기","강타자","강행","개관","개떡","개똥","개뿔","객석","객실","갤런","갱단","거드름","거미줄","거부감","건빵","건조기","건포도","겉보기","게스트","게이지","게이트","격투기","결핵","경관","경기도","경보기","경조사","고가품","고고학","고기능","고기압","고릴라","고무줄","고밀도","고소득","고용주","고자질","골머리","골키퍼","곱하기","공백","공생","공황","과보호","관념","관례","관상","관성","관세","관습","관용","관장","관절","관제","관중","관직","관청","관측","관통","관할","광대","광란","광물","광복","광산","광선","광업","광역","광장","광학","교무실","교수형","교육부","구급차","구덩이","구두쇠","구렁이","구매자","구석기","구세주","구조대","구조물","구직자","국왕","군소리","궁궐","권능","권익","권장","권총","권태","권한","궤양","귀고리","귀환","그다음","그대로","극소수","근무자","근원","근황","글꼴","글러브","금광","금색","기념비","기도문","기록부","기름기","기부금","기저귀","기증자","기하학","기호품","깔개","깡통","꼬리표","꼬투리","꼴찌","꾸러미","끗발","끝장","나들이","나이테","나트륨","낙관","낙원","난관","날고기","날라리","날치기","남색","낯짝","냅킨","냉각","냉대","냉전","냉정","노른자","노부인","노숙자","노여움","눈깔","눈초리","니코틴","다세포","다용도","다이빙","단거리","단원","단짝","닭장","당사자","당원","대가리","대리모","대마초","대머리","대왕","대원","대피소","대행","댓글","더듬이","더러움","던지기","데스크","데이터","도르래","도망자","도시인","도시화","도전자","도청기","독거미","독백","독차지","동맥","동맹","동행","뒤처리","뒷면","뒷일","뒷전","들러리","딸애","땅굴","땡초","떡밥","떼돈","똥개","똥물","똥배","똥통","라운드","라운지","라이벌","랭킹","레벨","레이다","레이더","레이스","레이저","레코드","로열티","리더십","리무진","리허설","마구간","마나님","마침표","막바지","만행","말끝","말똥","말뚝","말뜻","말썽","맘모스","맛보기","망나니","매니저","맥락","맥박","맨션","맨손","맹세","맹인","맹장","머리맡","머리숱","머리털","머리통","머리핀","메모리","메시아","면도기","면책","모국어","모르핀","모조품","모퉁이","몸값","몸조리","몽타주","무기력","무기한","무도회","무방비","무법자","무소식","무인도","무전기","무질서","무차별","무호흡","무효화","묶음","문관","문지기","물티슈","미사일","미세스","미숙아","미술가","미혼모","바닐라","바보짓","바자회","바캉스","반쪽","반환","발라드","발소리","발차기","발코니","발표자","밤샘","방광","방황","배관","배수구","배수로","배짱","백발","백성","백신","백인","백작","백제","백합","뱃살","범행","법무부","벚나무","베이스","베이지","변두리","변환","별관","병행","보건소","보따리","보일러","보조금","보험료","보호막","복권","복원","본거지","본관","봉사자","봉쇄","부도덕","부랑자","부사장","부상자","부시장","부유층","북행","분쇄","분쟁","불도저","불모지","불황","불효자","브리핑","블로그","비무장","비상시","비속어","비스킷","빨대","뼛속","사고력","사교계","사교성","사교육","사나흘","사랑니","사망자","사모님","사법부","사부님","사상가","사상자","사서함","사업주","사이클","사직서","사진기","사진사","사창가","사형수","산더미","산맥","살색","상원","상환","새댁","새소리","새치기","색상","색채","샌님","샘물","샘플","생계","생성","생식","생애","생전","생쥐","생체","생태","생판","샤워기","서류철","서술어","서식지","서약서","선교사","선원","선지자","선행","선호도","섬광","성깔","성수기","세관","세이프","소개서","소립자","소세지","소수점","소유물","소형차","소화기","속셈","손색","송환","수감자","수도승","수류탄","수리공","수배자","수상자","수소문","수송차","수신자","수용소","수용자","수의사","수증기","수집가","수차례","수치심","수하물","수학자","수혜자","수화기","숙맥","순교자","순환","스마일","스캐너","스케치","스크린","스펀지","스폰서","스폰지","스프링","시리얼","시사회","시트콤","시한부","신기루","신도시","신생","신원","실마리","실행","십자가","쌍방","쌍벽","썰물","쓸데","아랍어","아리랑","아몬드","아우성","아이콘","아흐레","안무가","알뜰","암탉","앞자리","앞치마","애완","애호가","액션","액체","야구장","야유회","양고기","양아치","양치기","어금니","언쟁","언행","업로드","에이스","에이즈","엔진","여드레","여배우","연구비","연꽃","연맹","연쇄","연주가","연주자","연행","열광","염원","영광","영사기","옆구리","옆쪽","옛말","옛적","오두막","오디션","오르간","오리발","오보에","올리브","옷가지","와이어","완공","완충","완화","왕국","왕궁","왕따","왕래","왕실","왕위","왕족","왕좌","외곽","외환","왼팔","요주의","용액","우라늄","우리말","우수성","우승자","우주복","우주선","우주인","우회로","울타리","원격","원금","원망","원반","원본","원작","원장","원정","원제","원천","원한","원형","원화","월간","월경","월남","위생","위스키","위원","윗옷","유기농","유니콘","유니폼","유대교","유부남","유전자","유조선","유지방","유흥비","은색","의원","이기심","이니셜","이면지","이민자","이발사","이발소","이사회","이어폰","이주민","이타심","인권","인맥","인색","인지도","일거리","일꾼","일원","일환","임원","자본가","자서전","자선가","자연사","잔꾀","잔액","잡지사","장거리","재소자","재원","재활","잿빛","쟁반","쟁점","저기압","저소득","저장고","적색","전액","전투기","전환","정관","정권","정맥","정보지","정비사","정비소","정어리","정월","정치가","정황","제값","제스처","제왕","제트기","조각가","조각도","조건부","조리법","조수석","조종사","조형미","종사자","종소리","주둥이","주소록","주재료","주제가","주치의","줄타기","중요시","증권","증원","지게차","지구력","지구의","지구촌","지리산","지배자","지부장","지사장","지지대","지지율","지침서","지휘자","직관","진드기","진땀","진료소","질환","짐짝","집값","집행","징크스","쪼가리","쪼끔","차단기","찰흙","참가자","찹쌀","창시자","창조주","채권","채찍","처자식","철부지","철책","청구서","청색","청소부","청원","체액","초고속","초소형","초음파","초일류","초자연","초창기","초토화","총괄","총무부","총소리","총액","총원","최고가","최고조","최우수","추기경","출생","치료실","치료제","카세트","카운터","칼로리","캐스터","캠핑","캡슐","케이스","코메디","코알라","코카인","코코넛","쾌락","쿠데타","크래커","클러치","클로버","타이밍","타이틀","타이핑","탁아소","탄환","탐색","태생","탯줄","턱시도","털끝","테두리","테라스","토박이","통나무","통닭","통지서","통째","통치자","트럼프","트렁크","특권","특색","팀원","파괴자","파충류","팔뚝","팔짱","패키지","팽창","페스트","펜팔","평원","평행","폐쇄","포인트","폭행","표기법","표준시","품행","프로필","프린트","플러그","플러스","플루트","피고인","피난처","피로감","피로연","피부과","피스톤","피의자","피조물","핀셋","하나님","하반기","하소연","하이킹","하이힐","한가지","한몫","한자리","한자어","핫도그","핸들","행군","행렬","행방","행세","행실","행인","행적","행진","허가증","헐값","헛다리","헛소리","헛수고","현황","혈관","혈액","형광","형무소","호르몬","호숫가","호칭어","호흡기","혼쭐","홀아비","홍색","확률","확립","확정","확충","환각","환대","환장","환희","활력","활약","황금","황새","황실","황제","황혼","회생","획득","횡단","횡령","후계자","후반부","후유증","훼손","휴게소","흑색","흥행"]}}</script>
 <script type="text/plain" id="dict">가가기
 가가례
 가가린
@@ -98854,834 +98791,10 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
 힙본
 힙합
 힝이
-힝힝
-가갸글
-가궐
-가디건
-가로목
-가로선
-가루다
-가분묘
-가정사
-가헤트
-각낭
-간묘
-간유리
-갈옷
-감소기
-갓바다
-강봉
-강사료
-강온
-개코
-개폼
-객첩
-거명
-거부감
-거염
-검투사
-겉뜻
-겉머리
-격폐
-곁귀
-고낙차
-고난도
-고래류
-고려인
-고르스
-고름뇨
-고름요
-고사장
-고수입
-고정교
-고지방
-고추밭
-곤어리
-곪음
-곰솥
-공강
-과금
-과기부
-괴휼
-교류계
-교보재
-교술
-구로주
-구속자
-구엽
-구호품
-국격
-국보처
-군약
-군필
-굵기
-귀찌
-귓물
-극일
-근평
-글꼴
-글쇠
-금기시
-금기어
-금쪽
-급커브
-기모체
-기사화
-기지국
-기포낭
-기포법
-기포욕
-긴바지
-김구주
-깔세
-깔짚
-껨
-꽝
-꽤
-꾐
-꿩
-끝징
-나대지
-나부상
-나비굴
-나스닥
-나타우
-낙업
-낙차고
-낙출
-낙탄
-낙폭
-난임
-난포자
-날김
-남귀
-남라
-남류
-남접
-납다
-냉간
-냐짱
-넉잠
-넙다리
-네틀
-네피도
-노도령
-노동고
-노브라
-노사정
-노시안
-노임표
-노자푼
-노장무
-노중토
-노황
-노휵
-녹액
-녹포자
-논시
-농손
-농통
-뇌부기
-누리집
-누변
-누설도
-누적자
-누정자
-눈사초
-눈샘
-눈소포
-다가마
-다꽝
-다비흐
-다성부
-다승
-다완
-단년
-단임
-단자리
-단증
-단팥
-답글
-당수유
-댓글
-더듬자
-더브늄
-더빗
-덕트
-덤벨
-도농
-도더러
-도래지
-도예가
-돌극
-동사구
-두동
-두족류
-두즙
-두틀
-두판류
-뒤가스
-뒤항
-뒷굽
-뒷뇌
-뒷북
-뒷재
-들둑
-들문
-디엠
-딤섬
-따가리
-딱풀
-딴짓
-땅숨
-땅심
-땜
-땡
-떨림
-똥침
-똥폼
-뜀
-뜸줄
-띳방
-라낫
-라식
-라이브
-라이신
-락토스
-랍스터
-래트
-레이다
-레터르
-렉스
-로런스
-로런츠
-로르산
-로밍
-로비성
-롤러차
-룽징
-리보스
-리솔
-리친
-마노스
-마루뼈
-마루엽
-마몬트
-마안도
-마인어
-마푸투
-막뼈
-막야
-만더르
-만보기
-만출
-말꾀
-말릭
-말타기
-말토스
-맞짱
-맥상
-머리방
-머리형
-머플
-먼바다
-메일
-메취
-면도사
-명퇴
-모과차
-모기업
-모니스
-목가구
-목가시
-몽염
-묘배
-묘홀
-묘획
-무박
-무벌
-무보험
-무분규
-무소신
-무협지
-무효율
-문해
-물값
-물아치
-물컵
-물티슈
-물혹
-물회
-뭍머리
-믈라카
-미가서
-미비점
-미시족
-미타결
-민요시
-민자
-밀애
-바우츠
-반마비
-반지하
-발돌
-발표자
-밤말
-밥때
-밥심
-밥판
-방북
-배번
-배아기
-배첩
-배항
-뱟카
-버레터
-벌사초
-범퍼카
-법덕
-벙부
-베다
-베이어
-별매
-볏금
-병터
-보노보
-보랭
-보르시
-보복부
-보육사
-보카즈
-보혁
-본고
-본넬
-본음
-봄것
-봄동
-부고장
-부유기
-부정소
-부총리
-부티크
-북배
-북부여
-북항
-분자도
-불방
-불파마
-뷰타인
-뷰틸기
-브로민
-브릭
-블로그
-비경구
-비만도
-비보도
-비소산
-비임지
-빈뇨
-빈터
-빗근
-빙수기
-빠르기
-빽
-뺑
-뼈나이
-뼈미로
-뼈암
-뼈종
-사기극
-사기종
-사례소
-사모아
-사무직
-사벌
-사부님
-사서재
-사슬자
-사오정
-사육조
-사이뇌
-사이안
-사이코
-사이트
-사조직
-사코신
-삭개
-산샘
-산야초
-산자부
-산후기
-삶터
-삿코
-상도표
-상훼
-샅굴
-새사
-샘암
-샘종
-샹저우
-서구인
-서구화
-서퍽
-서해도
-석과
-석식
-석우
-선팅
-설치류
-설포기
-설폰
-섬나리
-섬부주
-섭급
-세이브
-솁킨
-소개서
-소낭유
-소모임
-소브산
-소비톨
-소짜
-소포성
-소할구
-손두부
-솝호스
-쇠너러
-쇠촉
-쇼트혼
-수강료
-수능
-수돗가
-수론파
-수묘법
-수사비
-수어드
-수염주
-수입차
-수평자
-순살
-순우
-술맛
-술배
-숨뇌
-숯가루
-숯꾼
-숲개
-숲속
-스홉
-슬로프
-습과
-승풍
-시미트
-시조리
-신나치
-실다
-쌈길
-쌈무
-쌈소
-쌍굴
-쌤
-쐐
-쒜
-아기방
-아무거
-아서르
-아이다
-아이디
-아체
-아토피
-안땅
-알도스
-알탕
-암판
-앞뇌
-앞축
-애액
-액젓
-야세
-야앵
-야지피
-약선
-약안
-약콩
-얀선
-양기파
-양치류
-어리진
-어븀
-에다
-에보라
-에스터
-여과수
-여과포
-여기사
-여름비
-여자애
-여전사
-여학도
-역수피
-연가시
-연두부
-연로자
-연압
-연조기
-열수구
-엽기부
-엽질
-영수표
-옆자리
-예초기
-오광
-오너스
-오니틴
-오디말
-오륙도
-오시놀
-오쏘
-오조준
-오후정
-올스타
-완간
-완파
-왕따
-왕척
-왕칭
-왜분
-외교부
-외압
-외질
-왼눈
-요각류
-요금소
-요금표
-요사채
-요왕
-우반구
-우아미
-우유갑
-우화주
-욱성
-운때
-울면
-울읍
-움쌀
-웹
-위돌
-윗글
-윗단
-윗말
-윗분
-윗선
-유가지
-유개호
-유기농
-유기전
-유니콘
-유두국
-유라실
-유레아
-유불리
-유자율
-유자차
-유하식
-육도미
-육월
-윤무가
-율란
-율무차
-율칙
-윽박
-읍총
-이기욕
-이도스
-이마굴
-이마뼈
-이마엽
-이보개
-이수도
-이안류
-이어도
-이오페
-이용료
-이유화
-이자돌
-이자섬
-이터븀
-인허가
-일태
-임반
-임철
-임형
-입무
-입점
-입촌
-잎가시
-자가웃
-자국어
-자급도
-자료실
-자열소
-자지무
-자홍
-자흘마
-작혼
-잔꽃
-장묘
-저마늄
-저지방
-저항시
-적근
-적죄
-적탁
-전구자
-절집
-절환
-점각
-점강
-점집
-제맛
-제부수
-제빵
-제숙
-제이차
-제주마
-제축
-제트류
-젤점
-젤화
-조율기
-조지아
-조폭
-종방
-종택
-좌뇌
-주메뉴
-주석서
-주소지
-주요리
-주이준
-주정차
-주지사
-줄서기
-중갈
-중격
-중료
-중짜
-쥐똥
-쥐류
-지라염
-지시디
-지아스
-지자제
-지저우
-지점토
-지지근
-지지띠
-지칭어
-지티피
-지표화
-직대
-직모
-집밥
-짚볼
-짝퉁
-짬밥
-짬파
-짭새
-쪼다
-쪽물
-쪽방
-쯔놈
-찜솥
-차사국
-차적
-착불
-참맛
-창단
-창학
-채읍
-챔질
-처방서
-철유
-청타기
-초수컷
-초자성
-초장초
-초지진
-총조사
-총학
-추수선
-추자도
-출고가
-출점
-충무사
-취낭
-측포자
-층판
-치르본
-침돌
-카노신
-카니틴
-카라쿨
-카밀러
-카바졸
-카벤
-카보닐
-카비놀
-카타민
-캄파나
-캄퍼르
-캄펀
-캄푸
-캅카스
-컨셉
-컴맹
-케밥
-케토스
-코골이
-코보개
-코소보
-코스닥
-코퍼스
-코호흡
-콧머리
-콧집
-쿠쿠민
-퀴라소
-퀸카
-퀼트
-크로뮴
-큰다리
-큰마
-큰수조
-큰아비
-큰턱
-키스트
-킹카
-탁전
-탐무즈
-태물
-택견
-터븀
-턱선
-털집
-털혀
-텃돌
-토리염
-토마스
-토사물
-토속어
-통굽
-투수진
-투자처
-특검
-특판
-특훈
-티람
-틸러
-팀원
-팀장
-팀제
-팀푸
-파동수
-파라폼
-파랑도
-파열구
-파이로
-파이롤
-판론
-판맛
-팔등
-팥색
-패딩
-퍼민바
-펜션
-펠더
-편마모
-편부모
-편십
-폄근
-평교수
-평기자
-평역
-평절
-평휴
-폐가스
-폐견
-폐소
-폰덜
-폼산
-표지기
-표지비
-표지주
-표지표
-표층토
-표패
-푸시킨
-풀뜸
-퓨란
-퓨마산
-피라냐
-피로도
-피부밑
-피시방
-핏속
-하나둘
-하베카
-하위어
-하의어
-하절기
-하하호
-학개
-학구파
-학사모
-학연
-한치
-한틀
-해수부
-해우소
-해촉
-햇기
-허파엽
-헤시피
-헬스
-혀염
-혈중
-협작
-혓몸
-호송차
-호프집
-혹벌
-혹파리
-혼가이
-혼맥
-홍고추
-환폐
-황갈
-회보라
-회자주
-횟박
-횡점
-후에
-훈격
-훑개
-훗물
-훗배
-흐라프
-흑갈
-흑기사
-흑미
-흙길
-흡구
-힘꾼</script>
+힝힝</script>
 <script>
 {
-const KEY=[...'kp+2026·dongdle'].map(c=>c.charCodeAt(0));
-const xo=u=>{for(let i=0;i<u.length;i++)u[i]^=(KEY[i%KEY.length]+i*31)&255;return u};
-const encS=s=>{const u=xo(new TextEncoder().encode(s));let b='';for(let i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return '~'+btoa(b)};
-const decS=s=>{const b=atob(s.slice(1)),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new TextDecoder().decode(xo(u))};
-const WORDS=JSON.parse(decS(document.getElementById('wl').textContent.trim()));
+const WORDS=JSON.parse(document.getElementById('wl').textContent);
 const L=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'];
 const V=[...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'];
 const T=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
@@ -99695,13 +98808,13 @@ const composeAll=arr=>{const s=arr.join(''),n=s.length,memo={};
   const go=i=>{if(i===n)return [''];if(i in memo)return memo[i];const out=[];
     for(const li of [2,1]){const l=s.substr(i,li);if(l.length<li||!(l in LM))continue;
       for(const vi of [3,2,1]){const v=s.substr(i+li,vi);if(v.length<vi||!(v in VM))continue;
-        for(const ti of [1,2,0]){const t=ti?s.substr(i+li+vi,ti):'';if(ti&&(t.length<ti||!(t in TM)))continue;
+        for(const ti of [0,1,2]){const t=ti?s.substr(i+li+vi,ti):'';if(ti&&(t.length<ti||!(t in TM)))continue;
           const syl=String.fromCharCode(0xAC00+(LM[l]*21+VM[v])*28+(ti?TM[t]+1:0));
           for(const r of go(i+li+vi+ti)){out.push(syl+r);if(out.length>=24)break}}}}
     memo[i]=out;return out};
   return go(0)};
 const compose=arr=>composeAll(arr)[0]||null;
-const ANS=new Set([].concat(...Object.values(WORDS)));
+const ANS=new Set([].concat(...Object.values(WORDS).map(x=>x.e.concat(x.h))));
 const DICT=new Set(document.getElementById('dict').textContent.split('\n'));
 const isWord=w=>DICT.has(w)||ANS.has(w);
 const evalG=(g,a)=>{const r=g.map(()=> 'b'),left={};
@@ -99709,8 +98822,6 @@ const evalG=(g,a)=>{const r=g.map(()=> 'b'),left={};
   g.forEach((x,i)=>{if(r[i]!=='g'&&left[x]>0){r[i]='y';left[x]--}});return r};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const getSt=k=>{const v=ls.get(k,null);if(typeof v==='string'&&v[0]==='~'){try{return JSON.parse(decS(v))}catch(e){return null}}return v&&typeof v==='object'?v:null};
-const setSt=(k,v)=>ls.set(k,encS(JSON.stringify(v)));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const KEYS=['ㅂㅈㄷㄱㅅㅛㅕㅑ','ㅁㄴㅇㄹㅎㅗㅓㅏㅣ','ㅋㅌㅊㅍㅠㅜㅡ'];
 const CODE={KeyQ:'ㅂㅃ',KeyW:'ㅈㅉ',KeyE:'ㄷㄸ',KeyR:'ㄱㄲ',KeyT:'ㅅㅆ',KeyY:'ㅛ',KeyU:'ㅕ',KeyI:'ㅑ',KeyO:'ㅐㅒ',KeyP:'ㅔㅖ',KeyA:'ㅁ',KeyS:'ㄴ',KeyD:'ㅇ',KeyF:'ㄹ',KeyG:'ㅎ',KeyH:'ㅗ',KeyJ:'ㅓ',KeyK:'ㅏ',KeyL:'ㅣ',KeyZ:'ㅋ',KeyX:'ㅌ',KeyC:'ㅊ',KeyV:'ㅍ',KeyB:'ㅠ',KeyN:'ㅜ',KeyM:'ㅡ'};
@@ -99722,19 +98833,7 @@ let db=null,user=null,uid=null,owner=false;
 let myDoc=null,writing=Promise.resolve();
 let S=null; // 현재 판
 let name='',email='';
-let busy=false,toastT=0,unsubAll=null,unsubCfg=null,allDocs=[],selName='';
-let MODE=ls.get('kd_mode','d'),aMode='d',reveal=false;
-/* 실전: 한국 시간 자정 기준 날짜 번호 */
-const KST=9*3600e3,DAYMS=864e5;
-const dayNum=()=>Math.floor((Date.now()+KST)/DAYMS);
-const dayLabel=d=>{const t=new Date(d*DAYMS);return `${t.getUTCMonth()+1}/${t.getUTCDate()}`};
-const msLeft=()=>(dayNum()+1)*DAYMS-KST-Date.now();
-const fmtCD=ms=>{const s=Math.max(0,Math.floor(ms/1000));return `${Math.floor(s/3600)}시간 ${String(Math.floor(s%3600/60)).padStart(2,'0')}분 ${String(s%60).padStart(2,'0')}초`};
-const ORDER={};
-function dailyOrder(n){if(ORDER[n])return ORDER[n];let a=0x9E3779B9^(n*7919);const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-  const p=WORDS[n].slice();for(let i=p.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[p[i],p[j]]=[p[j],p[i]]}return ORDER[n]=p}
-const dailyAnswer=(n,d)=>{const p=dailyOrder(n);return p[((d-20420)%p.length+p.length)%p.length]};
-const modeOf=g=>g.mode==='d'?'d':'p';
+let busy=false,toastT=0,unsubAll=null,allDocs=[],selName='';
 
 const val=s=>{if(s==null)return null;if(typeof s.data==='function'){if(s.exists===false)return null;return s.data()??null}if('exists' in s&&!s.exists)return null;if('exists' in s&&'data' in s)return s.data;return s};
 const listOf=s=>{const arr=Array.isArray(s)?s:(s?.docs||s?.items||[]);return arr.map(d=>({id:d.id,...(val(d)||{})}))};
@@ -99750,41 +98849,20 @@ $('ov').addEventListener('click',e=>{if(e.target===$('ov')||e.target.closest('[d
 
 /* 판 */
 const maxOf=n=>Math.max(3,Math.min(10,+tries[n]||DEF[n]));
-function pickAnswer(n){const pool=WORDS[n];const played=new Set(myGames().filter(g=>g.len===n&&modeOf(g)==='p').slice(-Math.floor(pool.length*.8)).map(g=>g.answer));
-  const cand=pool.filter(w=>!played.has(w));const p=cand.length?cand:pool;return p[Math.floor(Math.random()*p.length)]}
-function newGame(n){const w=pickAnswer(n);S={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),mode:'p',len:n,answer:w,a:decomp(w),who:uid,max:maxOf(n),gs:[],cur:[],over:false,won:false,t0:Date.now()};ls.set('kd_len',n);save();renderAll()}
-const dKey=(n,d)=>`kd_d_${uid}_${d}_${n}`;
-function save(){if(!S)return;if(S.mode==='d')setSt(dKey(S.len,S.day),S);else setSt('kd_cur',S)}
-function dailyRec(n,d){return myGames().find(g=>modeOf(g)==='d'&&g.day===d&&g.len===n)}
-function dailyState(n,d=dayNum()){const r=dailyRec(n,d);if(r)return {done:true,won:r.won,tries:r.tries,max:r.max,rec:r};const c=getSt(dKey(n,d));if(c&&c.gs&&c.gs.length)return {done:!!c.over,won:c.won,tries:c.gs.length,max:c.max,going:!c.over};return {}}
-function startDaily(n){const d=dayNum(),r=dailyRec(n,d);
-  if(r){const w=r.answer;S={id:r.id,mode:'d',day:d,len:n,answer:w,a:decomp(w),who:uid,max:r.max,gs:(r.gs||[]).map(x=>({w:x.w,r:[...x.r],j:decomp(x.w)||[]})),cur:[],over:true,won:r.won,t0:r.t0,t1:r.t1,recorded:true};renderAll();return}
-  const c=getSt(dKey(n,d));
-  if(c&&c.a&&c.day===d&&c.who===uid){S=c;if(!S.gs.length)S.max=maxOf(n);if(S.over&&!S.recorded){record(false)}renderAll();return}
-  const w=dailyAnswer(n,d);S={id:'d'+d+'-'+n+'-'+Date.now().toString(36),mode:'d',day:d,len:n,answer:w,a:decomp(w),who:uid,max:maxOf(n),gs:[],cur:[],over:false,won:false,t0:Date.now()};save();renderAll()}
+const HARD_RATE=0.3;
+function pickAnswer(n){const W=WORDS[n];const seen=new Set(myGames().filter(g=>g.len===n).map(g=>g.answer));
+  const from=arr=>{const c=arr.filter(w=>!seen.has(w));return c.length?c:arr};
+  const arr=from(Math.random()<HARD_RATE?W.h:W.e);return arr[Math.floor(Math.random()*arr.length)]}
+function newGame(n){const w=pickAnswer(n);S={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),len:n,answer:w,a:decomp(w),who:uid,max:maxOf(n),gs:[],cur:[],over:false,won:false,t0:Date.now()};ls.set('kd_len',n);save();renderAll()}
+function save(){ls.set('kd_cur',S)}
 function myGames(){return (myDoc&&myDoc.games)||[]}
-let NAV='push';
-function navMark(id){if(NAV==='none')return;const st={s:id,m:MODE,n:S?S.len:0},cur=history.state;
-  try{if(NAV==='replace'||!cur||!cur.s||cur.s===id||id==='login'||id==='setname'||cur.s==='login'||cur.s==='setname')history.replaceState(st,'');else history.pushState(st,'')}catch(e){}}
-function showScreen(id){['login','setname','mode','pick','game'].forEach(x=>$(x).hidden=x!==id);if(id!=='game')navMark(id);tick()}
-window.addEventListener('popstate',e=>{const st=e.state;if(!uid||!st||!st.s)return;closeDlg();NAV='none';
-  try{if(st.s==='admin'){if(owner)openAdmin();return}$('admin').hidden=true;
-    if(st.s==='mode'||st.s==='login'||st.s==='setname'){if(name)showMode()}
-    else if(st.s==='pick'){setMode(st.m);showPick()}
-    else if(st.s==='game'){setMode(st.m);startLen(st.n||5)}}finally{NAV='push'}});
-function statusChips(){const d=dayNum();return [5,6,7].map(n=>{const s=dailyState(n,d);return s.done?`<span class="${s.won?'ok':'no'}">${n}개 ${s.won?s.tries+'/'+s.max:'X/'+s.max}</span>`:s.going?`<span>${n}개 하는 중</span>`:`<span>${n}개 도전 전</span>`}).join('')}
-function renderMode(){}
-function showMode(){showScreen('mode');renderMode();const b=$('mode').querySelector('[data-mode]');if(b)b.focus()}
-function setMode(m){MODE=m;ls.set('kd_mode',m)}
-function renderPick(){const c=getSt('kd_cur');const ex={5:'사과',6:'연필',7:'고양이'};
-  const D=MODE==='d',day=dayNum();
-  $('hi').innerHTML=D?`<b>실전</b> · ${dayLabel(day)} 오늘의 문제 · 다음 문제까지 <span class="cd" data-cd></span>`:'<b>연습</b> · 단어가 매번 랜덤으로 나와';
-  $('pnote').hidden=D;$('rankBtn').hidden=!D;
-  const st=n=>{if(!D)return '';const s=dailyState(n,day);return s.done?`<span class="stt ${s.won?'ok':'no'}">${s.won?`완료 · ${s.tries}번 만에 성공`:'완료 · 실패'}</span>`:s.going?`<span class="stt">하는 중 · ${s.tries}번 시도함</span>`:'<span class="stt">아직 안 풀었어</span>'};
-  $('opts').innerHTML=[5,6,7].map(n=>`<button type="button" class="opt${D&&dailyState(n,day).done?' done':''}" data-pick="${n}"><span class="ot">${Array.from({length:n},(_,i)=>`<i></i>`).join('')}</span><b class="disp">자모 ${n}개</b>${st(n)}<span>기회 ${D&&dailyState(n,day).max?dailyState(n,day).max:maxOf(n)}번 · 예: ${ex[n]}</span></button>`).join('');
-  const can=!D&&c&&c.a&&!c.over&&c.who===uid&&c.gs&&c.gs.length;$('resume').hidden=!can;if(can)$('resume').textContent=`하던 판 이어하기 · 자모 ${c.len}개, ${c.gs.length}번 시도함`;tick()}
+function showScreen(id){['login','setname','pick','game'].forEach(x=>$(x).hidden=x!==id)}
+function renderPick(){const c=ls.get('kd_cur',null);const ex={5:'사과',6:'연필',7:'고양이'};
+  $('hi').textContent=`${name}, 길수록 단어는 길어지지만 한 번 넣을 때 얻는 힌트도 많아져.`;
+  $('opts').innerHTML=[5,6,7].map(n=>`<button type="button" class="opt" data-pick="${n}"><span class="ot">${Array.from({length:n},(_,i)=>`<i></i>`).join('')}</span><b class="disp">자모 ${n}개</b><span>기회 ${maxOf(n)}번 · 예: ${ex[n]}</span></button>`).join('');
+  const can=c&&c.a&&!c.over&&c.who===uid&&c.gs&&c.gs.length;$('resume').hidden=!can;if(can)$('resume').textContent=`하던 판 이어하기 · 자모 ${c.len}개, ${c.gs.length}번 시도함`}
 function showPick(){showScreen('pick');renderPick();const b=$('opts').querySelector('[data-pick]');if(b)b.focus()}
-function startLen(n){showScreen('game');if(MODE==='d'){startDaily(n);return}const c=getSt('kd_cur');if(c&&c.a&&!c.over&&c.who===uid&&c.len===n&&c.gs&&c.gs.length){S=c;renderAll()}else{if(c&&c.a&&!c.over&&c.who===uid&&c.gs&&c.gs.length){S=c;S.over=true;S.gave=true;S.t1=Date.now();record(true)}newGame(n)}}
+function startLen(n){showScreen('game');const c=ls.get('kd_cur',null);if(c&&c.a&&!c.over&&c.who===uid&&c.len===n&&c.gs&&c.gs.length){S=c;renderAll()}else{if(c&&c.a&&!c.over&&c.who===uid&&c.gs&&c.gs.length){S=c;S.over=true;S.gave=true;S.t1=Date.now();record(true)}newGame(n)}}
 
 function sizeBoard(){if(!S)return;const bw=$('bw'),c=S.len,r=S.max,gap=c>6?5:6;const wide=bw.clientWidth>=480;const gut=wide?56:0;
   const W=bw.clientWidth-24-(wide?2*(gut+gap):0),H=bw.clientHeight-16;let t=Math.floor(Math.min(64,(W-gap*(c-1))/c,(H-gap*(r-1))/r));t=Math.max(26,t);
@@ -99799,14 +98877,13 @@ function renderRow(i){const el=$('board').querySelector(`.row[data-i="${i}"]`);i
 function keyState(){const st={};const rank={b:1,y:2,g:3};S.gs.forEach(g=>g.j.forEach((j,k)=>{const r=g.r[k];if(!st[j]||rank[r]>rank[st[j]])st[j]=r}));return st}
 function renderKb(){const st=keyState();const k=j=>`<button type="button" class="k ${st[j]||''}" data-k="${j}" aria-label="${j}">${j}</button>`;
   $('kb').innerHTML=`<div class="kr">${[...KEYS[0]].map(k).join('')}</div><div class="kr">${[...KEYS[1]].map(k).join('')}</div><div class="kr"><button type="button" class="k w" data-k="enter">입력</button>${[...KEYS[2]].map(k).join('')}<button type="button" class="k w" data-k="back" aria-label="지우기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12z"/><path d="M17 9l-5 6M12 9l5 6"/></svg></button></div>`}
-function renderInfo(){const left=S.max-S.gs.length,D=S.mode==='d';const pre=D?`${dayLabel(S.day)} 실전 · `:'';$('info').innerHTML=S.over?(S.won?`${pre}<b>${S.gs.length}번</b> 만에 맞혔어!`:`${pre}정답은 <b>${esc(S.answer)}</b>`)+(D?` · 다음 문제까지 <span class="cd" data-cd></span>`:''):`${pre}자모 <b>${S.len}개</b> · 기회 <b>${left}번</b> 남음`;tick();
+function renderInfo(){const left=S.max-S.gs.length;$('info').innerHTML=S.over?(S.won?`<b>${S.gs.length}번</b> 만에 맞혔어!`:`정답은 <b>${esc(S.answer)}</b>`):`자모 <b>${S.len}개</b> · 기회 <b>${left}번</b> 남음`;
   let pv='';if(!S.over&&S.cur.length){const all=composeAll(S.cur);const hit=all.find(isWord);
-    if(S.cur.length===S.len)pv=hit?`<b>${esc(hit)}</b>`:(all.length?`<b class="nw">${all.slice(0,3).map(esc).join(' / ')}</b> · 사전에 없는 단어`:'<span>글자로 조합이 안 돼</span>');
+    if(S.cur.length===S.len)pv=hit?`<b>${esc(hit)}</b>`:(all.length?`<b class="nw">${esc(all[0])}</b> · 사전에 없는 단어`:'<span>글자로 조합이 안 돼</span>');
     else pv=all.length?`<b>${esc(hit||all[0])}</b>`:'<span>조합 중…</span>'}
   $('pv').innerHTML=pv}
-function renderMtag(){if(!S)return;$('mpill').querySelectorAll('[data-sw]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sw===(S.mode==='d'?'d':'p'))));navMark('game')}
 function renderSeg(){document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===S.len)))}
-function renderAll(){renderMtag();renderSeg();renderBoard();renderKb();renderInfo()}
+function renderAll(){renderSeg();renderBoard();renderKb();renderInfo()}
 
 function typeJ(j){if(!S||S.over||busy)return;for(const x of sp(j)){if(S.cur.length>=S.len)break;S.cur.push(x)}renderRow(S.gs.length);renderInfo();save()}
 function back(){if(!S||S.over||busy||!S.cur.length)return;S.cur.pop();renderRow(S.gs.length);renderInfo();save()}
@@ -99814,7 +98891,7 @@ function shake(){const el=$('board').querySelector(`.row[data-i="${S.gs.length}"
 function submit(){if(!S||S.over||busy)return;
   if(S.cur.length<S.len){toast(`자모 ${S.len}개를 다 채워 줘`);shake();return}
   const all=composeAll(S.cur);if(!all.length){toast('글자로 조합이 안 되는 배열이야');shake();return}
-  const w=all.find(isWord);if(!w){const c=all.slice(0,3).map(x=>`‘${x}’`);toast(c.length>1?`${c.join(', ')} 모두 사전에 없어`:`${c[0]}은 사전에 없는 단어야`);shake();return}
+  const w=all.find(isWord);if(!w){toast(`‘${all[0]}’은 사전에 없는 단어야`);shake();return}
   const r=evalG(S.cur,S.a);S.gs.push({j:S.cur.slice(),r,w});S.cur=[];const i=S.gs.length-1;
   if(r.every(x=>x==='g')){S.over=true;S.won=true}else if(S.gs.length>=S.max){S.over=true}
   if(S.over)S.t1=Date.now();save();
@@ -99823,11 +98900,11 @@ function submit(){if(!S||S.over||busy)return;
   if(!reduce)tiles.forEach((t,k)=>{t.className='t f';setTimeout(()=>{t.className=r0[k]+' flip'},k*110)});
   setTimeout(()=>{busy=false;renderKb();renderInfo();if(S.over){record(false);setTimeout(()=>showResult(),350)}},reduce?0:S.len*110+400)}
 
-function giveUpThen(fn){if(S&&S.mode==='d'){save();fn();return}if(S&&!S.over&&S.gs.length){openDlg(`<h2 class="disp">이 판 포기할래?</h2><p>지금까지 ${S.gs.length}번 시도했어. 바꾸면 이 판은 포기로 기록돼.</p><div class="acts"><button class="btn sec" type="button" data-close>계속하기</button><button class="btn" type="button" id="gu">포기하고 바꾸기</button></div>`);
+function giveUpThen(fn){if(S&&!S.over&&S.gs.length){openDlg(`<h2 class="disp">이 판 포기할래?</h2><p>지금까지 ${S.gs.length}번 시도했어. 바꾸면 이 판은 포기로 기록돼.</p><div class="acts"><button class="btn sec" type="button" data-close>계속하기</button><button class="btn" type="button" id="gu">포기하고 바꾸기</button></div>`);
   $('gu').onclick=()=>{S.over=true;S.gave=true;S.t1=Date.now();record(true);closeDlg();fn()}}else fn()}
 
 /* 기록 */
-function record(gave){if(S.recorded)return;S.recorded=true;save();const rec={id:S.id,mode:S.mode==='d'?'d':'p',...(S.mode==='d'?{day:S.day}:{}),name,len:S.len,answer:S.answer,max:S.max,tries:S.gs.length,won:!!S.won,gave:!!gave,t0:S.t0,t1:S.t1||Date.now(),gs:S.gs.map(g=>({w:g.w,r:g.r.join('')}))};
+function record(gave){const rec={id:S.id,name,len:S.len,answer:S.answer,max:S.max,tries:S.gs.length,won:!!S.won,gave:!!gave,t0:S.t0,t1:S.t1||Date.now(),gs:S.gs.map(g=>({w:g.w,r:g.r.join('')}))};
   if(myDoc&&!myDoc.games.some(x=>x.id===rec.id))myDoc.games.push(rec);
   const pk='kd_pend_'+uid,p=ls.get(pk,[]);p.push(rec);ls.set(pk,p.slice(-50));push()}
 function push(){if(!window.FB||!uid)return;const me=uid;
@@ -99835,59 +98912,27 @@ function push(){if(!window.FB||!uid)return;const me=uid;
     const g=Array.isArray(m.games)?m.games:[];const del=Array.isArray(m.del)?m.del:[];const ds=new Set(del);
     for(const r of pend){if(!ds.has(r.id)&&!g.some(x=>x.id===r.id))g.push(r)}
     g.sort((a,b)=>a.t1-b.t1);const out={...m,games:g.slice(-MAXREC),del,name:name||m.name||'',email:email||m.email||'',updated:Date.now()};
-    await withTimeout(FB.set(ref,out));ls.set(pk,[]);if(me===uid)myDoc=out}).catch(()=>toast('기록을 서버에 못 올렸어. 다음 접속 때 다시 올릴게'));syncRank()}
+    await withTimeout(FB.set(ref,out));ls.set(pk,[]);if(me===uid)myDoc=out}).catch(()=>toast('기록을 서버에 못 올렸어. 다음 접속 때 다시 올릴게'))}
 
-/* 실전 랭킹: ranks/{uid} 에 단어 없이 결과만 올림 */
-function rankRes(games){const r={};(games||[]).forEach(g=>{if(modeOf(g)==='d'&&g.day&&g.answer)r[g.day+'-'+g.len]={d:g.day,n:g.len,w:!!g.won,tr:g.tries,mx:g.max,s:Math.max(0,Math.round(((g.t1||0)-(g.t0||0))/1000)),t:g.t1||0}});return r}
-function syncRank(){if(!window.FB||!uid||!name)return;const me=uid,res=rankRes(myGames());
-  writing=writing.then(()=>withTimeout(FB.set('ranks/'+me,{name,res,updated:Date.now()}))).catch(()=>{})}
-function stats(n,m=MODE){const gs=myGames().filter(g=>modeOf(g)===m&&(!n||g.len===n));const win=gs.filter(g=>g.won);let cur=0,best=0;gs.forEach(g=>{if(g.won){cur++;best=Math.max(best,cur)}else cur=0});
+function stats(n){const gs=myGames().filter(g=>!n||g.len===n);const win=gs.filter(g=>g.won);let cur=0,best=0;gs.forEach(g=>{if(g.won){cur++;best=Math.max(best,cur)}else cur=0});
   return {gs,n:gs.length,rate:gs.length?Math.round(win.length/gs.length*100):0,cur,best,win}}
-function statsHTML(n,hl,m=MODE){const s=stats(n,m),mx=n?(+tries[n]||DEF[n]):Math.max(...s.gs.map(g=>g.max),7);const cnt=Array.from({length:mx},(_,i)=>s.win.filter(g=>g.tries===i+1).length);const fail=s.n-s.win.length;const top=Math.max(1,...cnt,fail);
+function statsHTML(n,hl){const s=stats(n),mx=n?(+tries[n]||DEF[n]):Math.max(...s.gs.map(g=>g.max),7);const cnt=Array.from({length:mx},(_,i)=>s.win.filter(g=>g.tries===i+1).length);const fail=s.n-s.win.length;const top=Math.max(1,...cnt,fail);
   return `<div class="nums"><div><b>${s.n}</b><span>판</span></div><div><b>${s.rate}%</b><span>승률</span></div><div><b>${s.cur}</b><span>연승</span></div><div><b>${s.best}</b><span>최고 연승</span></div></div>
   <div class="dist">${cnt.map((c,i)=>`<div class="dr${hl===i+1?' on':''}"><span>${i+1}번</span><i style="width:${Math.max(8,c/top*100)}%">${c}</i></div>`).join('')}<div class="dr"><span>실패</span><i class="fl" style="width:${Math.max(8,fail/top*100)}%">${fail}</i></div></div>`}
-function shareText(){return `꼬들 플러스 ${S.mode==='d'?dayLabel(S.day)+' 실전 ':''}자모${S.len} ${S.won?S.gs.length:'X'}/${S.max}\n`+S.gs.map(g=>g.r.map(x=>x==='g'?'🟩':x==='y'?'🟨':'⬜').join('')).join('\n')}
+function shareText(){return `꼬들 자모${S.len} ${S.won?S.gs.length:'X'}/${S.max}\n`+S.gs.map(g=>g.r.map(x=>x==='g'?'🟩':x==='y'?'🟨':'⬜').join('')).join('\n')}
 function showResult(){const a=S.a.map(j=>`<div class="t ${S.won?'g':'b'}">${j}</div>`).join('');
   openDlg(`<h2 class="disp">${S.won?(S.gs.length<=2?'말도 안 돼!':S.gs.length<=4?'잘했어!':'아슬아슬 성공'):'아깝다'}</h2><p>정답은 <b>${esc(S.answer)}</b>${S.won?` · ${S.gs.length}번 만에`:''}</p><div class="ans">${a}</div>
-  ${S.mode==='d'?`<div class="cdbox">다음 문제까지<span class="cd" data-cd></span></div>`:''}
-  <h3 class="h3s">${S.mode==='d'?'실전':'연습'} · 자모 ${S.len}개 내 기록</h3>${statsHTML(S.len,S.won?S.gs.length:0,S.mode==='d'?'d':'p')}
-  <div class="acts"><button class="btn sec" type="button" id="cp">결과 복사</button>${S.mode==='d'?'<button class="btn sec" type="button" id="rkb">🏆 랭킹</button>':''}<button class="btn sec" type="button" id="chg">${S.mode==='d'?'다른 길이':'길이 고르기'}</button><button class="btn" type="button" id="again">${S.mode==='d'?'연습하기':'한 판 더'}</button></div>`);tick();
+  <h3 class="h3s">자모 ${S.len}개 내 기록</h3>${statsHTML(S.len,S.won?S.gs.length:0)}
+  <div class="acts"><button class="btn sec" type="button" id="cp">결과 복사</button><button class="btn sec" type="button" id="chg">길이 고르기</button><button class="btn" type="button" id="again">한 판 더</button></div>`);
   $('chg').onclick=()=>{closeDlg();showPick()};
-  $('again').onclick=()=>{closeDlg();if(S.mode==='d'){setMode('p');showPick()}else newGame(S.len)};$('again').focus();
-  if($('rkb'))$('rkb').onclick=()=>showRank({n:S.len,day:S.day});
+  $('again').onclick=()=>{closeDlg();newGame(S.len)};$('again').focus();
   $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(shareText());toast('복사했어')}catch(e){toast('복사가 막혀 있어')}}}
-let rankDocs=null,unsubRank=null;
-const medal=i=>i<3?['🥇','🥈','🥉'][i]:(i+1);
-function rankRowsToday(day,n){return (rankDocs||[]).map(d=>({id:d.id,name:d.name||'이름 없음',r:(d.res||{})[day+'-'+n]})).filter(x=>x.r)
-  .sort((a,b)=>(b.r.w-a.r.w)||(a.r.w?(a.r.tr-b.r.tr):0)||(a.r.s-b.r.s)||(a.r.t-b.r.t))}
-function rankRowsAll(n){return (rankDocs||[]).map(d=>{const rs=Object.values(d.res||{}).filter(r=>!n||r.n===n);const w=rs.filter(r=>r.w);
-  return {id:d.id,name:d.name||'이름 없음',p:rs.length,w:w.length,avg:w.length?w.reduce((s,r)=>s+r.tr,0)/w.length:99}}).filter(x=>x.p)
-  .sort((a,b)=>(b.w-a.w)||(a.avg-b.avg)||(b.p-a.p))}
-function showRank(opt={}){let tab=opt.tab||'today',day=opt.day||dayNum(),n=opt.n||(S&&S.mode==='d'?S.len:5),an=0;
-  const draw=()=>{const today=dayNum();let body='';
-    if(rankDocs===null)body='<p class="empty">불러오는 중…</p>';
-    else if(tab==='today'){const rows=rankRowsToday(day,n);
-      body=`<div class="rk-nav"><button type="button" class="ib" id="rkPrev" aria-label="전날"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b>${dayLabel(day)}${day===today?' 오늘':''}</b><button type="button" class="ib" id="rkNext" aria-label="다음 날" ${day>=today?'disabled':''}><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
-      <div class="chips seg" style="display:inline-flex">${[5,6,7].map(k=>`<button type="button" data-rn="${k}" aria-pressed="${k===n}">자모 ${k}개</button>`).join('')}</div>
-      ${rows.length?`<ol class="rk">${rows.map((x,i)=>`<li class="${x.id===uid?'me':''}"><span class="rk-i">${x.r.w?medal(rows.filter(y=>y.r.w).indexOf(x)):'–'}</span><span class="rk-n">${esc(x.name)}</span><span class="rk-v ${x.r.w?'ok':'no'}">${x.r.w?`${x.r.tr}/${x.r.mx}`:`X/${x.r.mx}`}</span><span class="rk-s">${fmtD(x.r.s*1000)}</span></li>`).join('')}</ol>`:`<p class="empty">${day===today?'아직 아무도 안 풀었어. 1등 해 봐!':'이날은 푼 사람이 없어.'}</p>`}
-      <p class="note">시도 횟수가 적은 순, 같으면 빨리 푼 순이야.</p>`}
-    else{const rows=rankRowsAll(an);
-      body=`<div class="chips seg" style="display:inline-flex">${[0,5,6,7].map(k=>`<button type="button" data-ra="${k}" aria-pressed="${k===an}">${k?'자모 '+k+'개':'전체'}</button>`).join('')}</div>
-      ${rows.length?`<ol class="rk">${rows.map((x,i)=>`<li class="${x.id===uid?'me':''}"><span class="rk-i">${medal(i)}</span><span class="rk-n">${esc(x.name)}</span><span class="rk-v">${x.w}승 <small>/ ${x.p}판</small></span><span class="rk-s">${x.w?'평균 '+x.avg.toFixed(1)+'번':'–'}</span></li>`).join('')}</ol>`:'<p class="empty">아직 기록이 없어.</p>'}
-      <p class="note">성공한 판 수가 많은 순, 같으면 평균 시도가 적은 순이야.</p>`}
-    openDlg(`<h2 class="disp">실전 랭킹</h2><div class="chips seg" style="display:inline-flex">${[['today','날짜별'],['all','누적']].map(([k,l])=>`<button type="button" data-rt="${k}" aria-pressed="${k===tab}">${l}</button>`).join('')}</div>${body}`);
-    const q=s=>$('dlg').querySelectorAll(s);
-    q('[data-rt]').forEach(b=>b.onclick=()=>{tab=b.dataset.rt;draw()});q('[data-rn]').forEach(b=>b.onclick=()=>{n=+b.dataset.rn;draw()});q('[data-ra]').forEach(b=>b.onclick=()=>{an=+b.dataset.ra;draw()});
-    const p=$('rkPrev'),x=$('rkNext');if(p)p.onclick=()=>{day--;draw()};if(x)x.onclick=()=>{if(day<today){day++;draw()}}};
-  rankDraw=draw;draw();
-  if(!unsubRank&&window.FB){try{unsubRank=FB.listen('ranks',docs=>{rankDocs=docs;if(!$('ov').hidden&&rankDraw===draw&&$('dlg').querySelector('[data-rt]'))draw()},()=>{rankDocs=rankDocs||[];if($('dlg').querySelector('[data-rt]'))draw()})}catch(e){rankDocs=[]}}}
-let rankDraw=null;
-function showStats(){let n=S?S.len:0,m=S?(S.mode==='d'?'d':'p'):MODE;const draw=()=>{openDlg(`<h2 class="disp">${esc(name)}의 기록</h2><div class="chips seg" style="display:inline-flex">${[['d','실전'],['p','연습']].map(([k,l])=>`<button type="button" data-sm="${k}" aria-pressed="${k===m}">${l}</button>`).join('')}</div><div class="chips seg" style="display:inline-flex">${[0,5,6,7].map(k=>`<button type="button" data-sn="${k}" aria-pressed="${k===n}">${k?k+'개':'전체'}</button>`).join('')}</div>${statsHTML(n,0,m)}<div class="acts"><button class="btn sec" type="button" id="toRank">🏆 실전 랭킹 보기</button></div>`);$('toRank').onclick=()=>showRank();
-  $('dlg').querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{n=+b.dataset.sn;draw()});$('dlg').querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>{m=b.dataset.sm;draw()})};draw()}
+function showStats(){let n=S?S.len:0;const draw=()=>{openDlg(`<h2 class="disp">${esc(name)}의 기록</h2><div class="chips seg" style="display:inline-flex">${[0,5,6,7].map(k=>`<button type="button" data-sn="${k}" aria-pressed="${k===n}">${k?k+'개':'전체'}</button>`).join('')}</div>${statsHTML(n)}`);
+  $('dlg').querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{n=+b.dataset.sn;draw()})};draw()}
 function showHelp(){const ex=decomp('사과'),ea=decomp('과자'),er=evalG(ex,ea);
   openDlg(`<h2 class="disp">이렇게 해</h2><p>명사를 자모 단위로 풀어서 맞히는 게임이야. 칸 수만큼 자모를 넣고 <b>입력</b>을 누르면 색으로 알려 줘.</p>
   <div class="ans">${ex.map((j,i)=>`<div class="t ${er[i]}">${j}</div>`).join('')}</div><p class="note" style="margin-bottom:12px">정답이 ‘과자’일 때 ‘사과’를 넣으면: 초록은 자리까지 맞음, 노랑은 들어가긴 하는데 자리가 다름, 회색은 없음.</p>
-  <ul class="rules"><li>쌍자음은 둘로 나눠: ㄲ → ㄱㄱ, ㅆ → ㅅㅅ</li><li>복합 모음도 나눠: ㅐ → ㅏㅣ, ㅘ → ㅗㅏ, ㅙ → ㅗㅏㅣ, ㅢ → ㅡㅣ</li><li>겹받침도 나눠: ㄺ → ㄹㄱ, ㅄ → ㅂㅅ</li><li>정답은 명사야. 입력도 표준국어대사전에 있는 단어만 되고, 동사·형용사(먹다, 예쁘다 같은 것)는 안 돼.</li><li>기회: 자모 5개는 ${maxOf(5)}번, 6개는 ${maxOf(6)}번, 7개는 ${maxOf(7)}번.</li><li><b>실전</b>은 매일 자정(한국 시간)에 모든 사람에게 같은 단어가 나와. 길이마다 하루 한 번이고, 다른 길이로 갔다 와도 하던 판이 그대로 남아 있어.</li><li><b>연습</b>은 단어가 랜덤이라 몇 판이든 할 수 있어.</li><li>같은 자모로 여러 단어가 될 때(예: ㅎㅡㄱㄱㅣㅅㅏ → 흑기사, 흐끼사)는 그중 사전에 있는 단어로 알아서 인정돼.</li><li>키보드로도 돼. 두벌식 자리 그대로 치면 되고, 한/영 상태는 상관없어.</li></ul>
+  <ul class="rules"><li>쌍자음은 둘로 나눠: ㄲ → ㄱㄱ, ㅆ → ㅅㅅ</li><li>복합 모음도 나눠: ㅐ → ㅏㅣ, ㅘ → ㅗㅏ, ㅙ → ㅗㅏㅣ, ㅢ → ㅡㅣ</li><li>겹받침도 나눠: ㄺ → ㄹㄱ, ㅄ → ㅂㅅ</li><li>정답은 명사야. 입력도 표준국어대사전에 있는 단어만 되고, 동사·형용사(먹다, 예쁘다 같은 것)는 안 돼.</li><li>기회: 자모 5개는 ${maxOf(5)}번, 6개는 ${maxOf(6)}번, 7개는 ${maxOf(7)}번.</li><li>키보드로도 돼. 두벌식 자리 그대로 치면 되고, 한/영 상태는 상관없어.</li></ul>
   <div class="acts"><button class="btn" type="button" data-close>알겠어</button></div>`)}
 
 /* 테마 */
@@ -99905,7 +98950,7 @@ function showSettings(){const t=ls.get('kd_theme','system');
   <div class="set"><span class="lb">계정</span><p class="acct"></p><button class="btn sec" type="button" id="lo">로그아웃</button></div>`);
   $('sn').value=name;$('dlg').querySelector('.acct').textContent=email||'';
   $('thm').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;applyTheme(b.dataset.t);$('thm').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))};
-  $('sf').onsubmit=async e=>{e.preventDefault();const r=await setUsername($('sn').value,$('snerr'));if(r){syncRank();closeDlg();toast('이름을 바꿨어');if(!$('pick').hidden)renderPick();if(!$('mode').hidden)renderMode()}};
+  $('sf').onsubmit=async e=>{e.preventDefault();const r=await setUsername($('sn').value,$('snerr'));if(r){closeDlg();toast('이름을 바꿨어');if(!$('pick').hidden)renderPick()}};
   $('lo').onclick=()=>{closeDlg();giveUpThen(async()=>{S=null;try{await FB.signOut()}catch(e){}})}}
 document.querySelectorAll('[data-set]').forEach(b=>b.onclick=showSettings);
 
@@ -99921,7 +98966,7 @@ async function setUsername(raw,errEl){const v=String(raw||'').trim();errEl.textC
     name=v;if(myDoc)myDoc.name=v;
     await (writing=writing.then(async()=>{const m=(await withTimeout(FB.get('plays/'+uid)))||{games:[],del:[]};await withTimeout(FB.set('plays/'+uid,{...m,games:m.games||[],del:m.del||[],name:v,email,updated:Date.now()}))}).catch(()=>{}));
     return true}catch(e){errEl.textContent='저장을 못 했어. 잠시 뒤 다시 해 줘';return false}}
-$('nf').addEventListener('submit',async e=>{e.preventDefault();const b=$('nf').querySelector('.btn');b.disabled=true;const ok=await setUsername($('un').value,$('unerr'));b.disabled=false;if(ok)showMode()});
+$('nf').addEventListener('submit',async e=>{e.preventDefault();const b=$('nf').querySelector('.btn');b.disabled=true;const ok=await setUsername($('un').value,$('unerr'));b.disabled=false;if(ok)showPick()});
 
 /* 입력 */
 $('kb').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;if(k==='enter')submit();else if(k==='back')back();else typeJ(k)});
@@ -99930,101 +98975,77 @@ document.addEventListener('keydown',e=>{if($('game').hidden||!$('ov').hidden||!$
   const m=CODE[e.code];if(m){e.preventDefault();typeJ(e.shiftKey&&m.length>1?m[1]:m[0]);return}
   if(/^[ㄱ-ㅣ]$/.test(e.key)){e.preventDefault();typeJ(e.key)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)closeDlg()});
-$('seg').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=+b.dataset.n;if(S&&n===S.len&&!S.over)return;giveUpThen(()=>S&&S.mode==='d'?startDaily(n):newGame(n))});
+$('seg').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=+b.dataset.n;if(S&&n===S.len&&!S.over)return;giveUpThen(()=>newGame(n))});
 $('helpBtn').onclick=showHelp;$('statBtn').onclick=showStats;
 $('opts').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)startLen(+b.dataset.pick)});
-$('resume').onclick=()=>{const c=getSt('kd_cur');if(c)startLen(c.len)};
-$('logoBtn').onclick=$('logoBtn2').onclick=()=>showPick();
-$('logoBtn3').onclick=()=>{};
-$('toMode').onclick=()=>showMode();
-$('rankBtn').onclick=()=>showRank();
-$('mpill').addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(!b||!S)return;const m=b.dataset.sw;if((S.mode==='d'?'d':'p')===m)return;
-  if(busy)return;save();setMode(m);
-  if(m==='d')startDaily(S.len);else{const c=getSt('kd_cur');if(c&&c.a&&!c.over&&c.who===uid&&((c.gs&&c.gs.length)||(c.cur&&c.cur.length))){S=c;renderAll()}else newGame(S.len)}
-  toast(m==='d'?'실전으로 바꿨어':'연습으로 바꿨어')});
-$('mode').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;setMode(b.dataset.mode);showPick()});
-/* 남은 시간 표시 & 자정 넘김 */
-let lastDay=dayNum();
-function tick(){const t=fmtCD(msLeft());document.querySelectorAll('[data-cd]').forEach(e=>{if(e.textContent!==t)e.textContent=t});
-  const d=dayNum();if(d!==lastDay){lastDay=d;if(!$('mode').hidden)renderMode();if(!$('pick').hidden)renderPick();
-    if(!$('game').hidden&&S&&S.mode==='d'&&S.day!==d){closeDlg();toast('새 문제가 나왔어!');showPick()}
-    if(!$('admin').hidden)renderAdmin()}}
-setInterval(tick,1000);
+$('resume').onclick=()=>{const c=ls.get('kd_cur',null);if(c)startLen(c.len)};
+$('logoBtn').onclick=$('logoBtn2').onclick=()=>{giveUpThen(showPick)};
 
 /* 로그인 */
 const UA=navigator.userAgent||'';
 const inApp=/KAKAOTALK|Instagram|FBAN|FBAV|Line\/|NAVER\(inapp|DaumApps|everytime|Snapchat|Twitter/i.test(UA);
 if(/KAKAOTALK/i.test(UA)){try{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}catch(e){}}
 if(inApp){$('inapp').hidden=false}
-$('gbtn').onclick=async()=>{if(!window.FB){toast('아직 연결 중이야. 잠깐만');return}$('gbtn').disabled=true;$('lerr').textContent='';
-  try{await FB.signIn()}catch(e){const c=e&&e.code||'';$('lerr').textContent=c.includes('popup-blocked')?'팝업이 막혔어. 브라우저에서 팝업을 허용해 줘':c.includes('popup-closed')||c.includes('cancelled')?'':c.includes('unauthorized-domain')?'이 주소는 아직 로그인이 허용되지 않았어':'로그인을 못 했어. 다시 눌러 줘'}
-  $('gbtn').disabled=false};
+async function googleSignIn(){if(!window.FB){toast('아직 연결 중이야. 잠깐만');return}$('gbtn').disabled=true;$('other').disabled=true;$('lerr').textContent='';signingIn=true;
+  try{await FB.signIn();setTimeout(()=>{if(held)proceed()},400)}catch(e){const c=e&&e.code||'';$('lerr').textContent=c.includes('popup-blocked')?'팝업이 막혔어. 브라우저에서 팝업을 허용해 줘':c.includes('popup-closed')||c.includes('cancelled')?'':c.includes('unauthorized-domain')?'이 주소는 아직 로그인이 허용되지 않았어':'로그인을 못 했어. 다시 눌러 줘'}
+  signingIn=false;$('gbtn').disabled=false;$('other').disabled=false}
+$('gbtn').onclick=()=>{if(held){proceed();return}googleSignIn()};
+$('other').onclick=googleSignIn;
 $('cplink').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('주소를 복사했어')}catch(e){toast(location.href)}};
 
 /* 관리자 */
 const fmtT=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const fmtD=ms=>{const s=Math.max(0,Math.round(ms/1000));return s<60?s+'초':Math.floor(s/60)+'분 '+String(s%60).padStart(2,'0')+'초'};
 function docName(d){const gs=d.games||[];return String(d.name||(gs.length?gs[gs.length-1].name:'')||'이름 없음')}
-function allGames(){const m=new Map();allDocs.forEach(d=>(d.games||[]).forEach(g=>{if(g&&g.answer&&modeOf(g)===aMode&&!m.has(g.id))m.set(g.id,{...g,uid:d.id,who:docName(d)})}));return [...m.values()].sort((a,b)=>b.t1-a.t1)}
+function allGames(){const m=new Map();allDocs.forEach(d=>(d.games||[]).forEach(g=>{if(g&&g.answer&&!m.has(g.id))m.set(g.id,{...g,uid:d.id,who:docName(d)})}));return [...m.values()].sort((a,b)=>b.t1-a.t1)}
 async function delGames(ids){const set=new Set(ids);const docs=allDocs.filter(d=>(d.games||[]).some(g=>set.has(g.id)));
   for(const d of docs){const ref='plays/'+d.id;const m=(await withTimeout(FB.get(ref)))||{};const gs=Array.isArray(m.games)?m.games:[];
     const rm=gs.filter(g=>set.has(g.id)).map(g=>g.id);if(!rm.length)continue;const out={...m,games:gs.filter(g=>!set.has(g.id)),del:[...(Array.isArray(m.del)?m.del:[]),...rm].slice(-3000),updated:Date.now()};
-    await withTimeout(FB.set(ref,out));d.games=out.games;if(d.id===uid)myDoc=out;
-    try{const rk=(await withTimeout(FB.get('ranks/'+d.id)))||{};await withTimeout(FB.set('ranks/'+d.id,{name:rk.name||docName(d),res:rankRes(out.games),updated:Date.now()}))}catch(e){}}
+    await withTimeout(FB.set(ref,out));d.games=out.games;if(d.id===uid)myDoc=out}
   renderAdmin()}
 function askDel(title,body,ids){openDlg(`<h2 class="disp"></h2><p class="db"></p><p class="note" style="margin-bottom:14px">지우면 되돌릴 수 없어.</p><div class="acts"><button class="btn sec" type="button" data-close>취소</button><button class="btn danger" type="button" id="dok">삭제</button></div>`);
   $('dlg').querySelector('h2').textContent=title;$('dlg').querySelector('.db').textContent=body;
   $('dok').onclick=async()=>{$('dok').disabled=true;$('dok').textContent='지우는 중…';try{await delGames(ids);closeDlg();toast(`${ids.length}판 삭제했어`)}catch(e){closeDlg();toast('삭제를 못 했어. 규칙이 업데이트됐는지 확인해 줘')}}}
 function renderAdmin(){const gs=allGames();
-  const ps=allDocs.map(d=>{const g=(d.games||[]).filter(x=>x&&x.answer&&modeOf(x)===aMode);const w=g.filter(x=>x.won);return {id:d.id,name:docName(d),email:d.email||'',n:g.length,w:w.length,tr:w.reduce((s,x)=>s+x.tries,0),last:Math.max(0,...g.map(x=>x.t1||0))}}).filter(p=>p.n).sort((a,b)=>b.last-a.last);
-  const wins=gs.filter(g=>g.won);const today=new Date().toDateString();/* 판 오늘 */
+  const ps=allDocs.map(d=>{const g=(d.games||[]).filter(x=>x&&x.answer);const w=g.filter(x=>x.won);return {id:d.id,name:docName(d),email:d.email||'',n:g.length,w:w.length,tr:w.reduce((s,x)=>s+x.tries,0),last:Math.max(0,...g.map(x=>x.t1||0))}}).filter(p=>p.n).sort((a,b)=>b.last-a.last);
+  const wins=gs.filter(g=>g.won);const today=new Date().toDateString();
   $('kp').innerHTML=[[ps.length,'명이 플레이'],[gs.length,'판 진행'],[gs.length?Math.round(wins.length/gs.length*100)+'%':'–','전체 승률'],[wins.length?(wins.reduce((s,g)=>s+g.tries,0)/wins.length).toFixed(1)+'번':'–','성공까지 평균'],[gs.filter(g=>new Date(g.t1).toDateString()===today).length,'판 오늘']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
   $('pt').tBodies[0].innerHTML=ps.length?ps.map(p=>`<tr class="pick${p.id===selName?' sel':''}" data-p="${esc(p.id)}"><td><b>${esc(p.name)}</b><small>${esc(p.email||'예전 방식 기록')}</small></td><td class="n">${p.n}</td><td class="n">${Math.round(p.w/p.n*100)}%</td><td class="n">${p.w?(p.tr/p.w).toFixed(1):'–'}</td><td class="n">${fmtT(p.last)}</td><td class="n"><button type="button" class="del" data-dp="${esc(p.id)}">전부 삭제</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">아직 플레이한 사람이 없어. 링크를 공유하면 여기에 쌓여.</td></tr>';
   const q=$('fq').value.trim(),fl=$('fl').value,fr=$('fr').value;
-  const td=dayNum(),hideOf=g=>!reveal&&g.mode==='d'&&g.day===td;const rows=gs.filter(g=>(!selName||g.uid===selName)&&(!q||g.who.includes(q)||(!hideOf(g)&&String(g.answer).includes(q)))&&(!fl||String(g.len)===fl)&&(!fr||(fr==='w'?g.won:fr==='g'?g.gave:(!g.won&&!g.gave)))).slice(0,400);
-  $('gt').tBodies[0].innerHTML=rows.length?rows.map(g=>`<tr><td class="n">${fmtT(g.t1)}${g.mode==='d'&&g.day?`<small>${dayLabel(g.day)} 문제</small>`:''}</td><td><b>${esc(g.who)}</b></td><td class="n">${esc(g.len)}</td><td>${hideOf(g)?'<span class="mask" aria-label="가려짐">●●●</span>':`<b>${esc(g.answer)}</b>`}</td><td>${g.won?`<span class="ok">${esc(g.tries)}/${esc(g.max)}</span>`:g.gave?'<span class="no">포기</span>':`<span class="no">실패</span>`}</td><td><div class="gs">${(g.gs||[]).map(x=>`<div><span class="mini">${[...String(x.r||'')].map(c=>`<i class="${c==='g'?'g':c==='y'?'y':''}"></i>`).join('')}</span>${hideOf(g)?'':esc(x.w)}</div>`).join('')||'–'}${hideOf(g)?'<span class="hidn">오늘 문제라 단어는 가려 놨어</span>':''}</div></td><td class="n">${fmtD((g.t1||0)-(g.t0||0))}</td><td class="n"><button type="button" class="del" data-dg="${esc(g.id)}" aria-label="이 판 삭제">삭제</button></td></tr>`).join(''):`<tr><td colspan="8" class="empty">${gs.length?'조건에 맞는 판이 없어.':'아직 기록이 없어.'}</td></tr>`;
-  const sp=ps.find(p=>p.id===selName);$('aTitle').textContent=(sp?sp.name+'의 ':'전체 ')+(aMode==='d'?'실전 기록':'연습 기록');
-  $('amode').querySelectorAll('[data-am]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.am===aMode)));
-  $('todayBox').hidden=aMode!=='d';$('revealBtn').textContent=reveal?'답 숨기기':'답 보이기';if(aMode==='d'){const d=dayNum();$('todayW').innerHTML=[5,6,7].map(n=>{const c=gs.filter(g=>g.day===d&&g.len===n);return `<div>자모 ${n}개<b>${reveal?esc(dailyAnswer(n,d)):'<span class="mask" aria-label="가려짐">●●●</span>'}</b> <span class="note">${c.length}명 도전 · ${c.filter(g=>g.won).length}명 성공</span></div>`}).join('')}tick()}
-$('revealBtn').onclick=()=>{reveal=!reveal;renderAdmin()};
-$('amode').addEventListener('click',e=>{const b=e.target.closest('[data-am]');if(!b)return;aMode=b.dataset.am;selName='';renderAdmin()});
-$('pt').addEventListener('click',e=>{const d=e.target.closest('[data-dp]');if(d){const doc=allDocs.find(x=>x.id===d.dataset.dp);if(!doc)return;const ids=(doc.games||[]).filter(g=>modeOf(g)===aMode).map(g=>g.id);const nm=docName(doc),ml=aMode==='d'?'실전':'연습';askDel(`${nm}의 ${ml} 기록 삭제`,`${nm}의 ${ml} 기록 ${ids.length}판을 전부 지울게. ${aMode==='d'?'연습':'실전'} 기록은 그대로 둬.`,ids);return}
+  const rows=gs.filter(g=>(!selName||g.uid===selName)&&(!q||g.who.includes(q)||String(g.answer).includes(q))&&(!fl||String(g.len)===fl)&&(!fr||(fr==='w'?g.won:fr==='g'?g.gave:(!g.won&&!g.gave)))).slice(0,400);
+  $('gt').tBodies[0].innerHTML=rows.length?rows.map(g=>`<tr><td class="n">${fmtT(g.t1)}</td><td><b>${esc(g.who)}</b></td><td class="n">${esc(g.len)}</td><td><b>${esc(g.answer)}</b></td><td>${g.won?`<span class="ok">${esc(g.tries)}/${esc(g.max)}</span>`:g.gave?'<span class="no">포기</span>':`<span class="no">실패</span>`}</td><td><div class="gs">${(g.gs||[]).map(x=>`<div><span class="mini">${[...String(x.r||'')].map(c=>`<i class="${c==='g'?'g':c==='y'?'y':''}"></i>`).join('')}</span>${esc(x.w)}</div>`).join('')||'–'}</div></td><td class="n">${fmtD((g.t1||0)-(g.t0||0))}</td><td class="n"><button type="button" class="del" data-dg="${esc(g.id)}" aria-label="이 판 삭제">삭제</button></td></tr>`).join(''):`<tr><td colspan="8" class="empty">${gs.length?'조건에 맞는 판이 없어.':'아직 기록이 없어.'}</td></tr>`;
+  const sp=ps.find(p=>p.id===selName);$('aTitle').textContent=sp?sp.name+'의 기록':'전체 플레이 기록'}
+$('pt').addEventListener('click',e=>{const d=e.target.closest('[data-dp]');if(d){const doc=allDocs.find(x=>x.id===d.dataset.dp);if(!doc)return;const ids=(doc.games||[]).map(g=>g.id);const nm=docName(doc);askDel(`${nm}의 기록 삭제`,`${nm}의 기록 ${ids.length}판을 전부 지울게.`,ids);return}
   const r=e.target.closest('[data-p]');if(!r)return;selName=selName===r.dataset.p?'':r.dataset.p;renderAdmin()});
-$('gt').addEventListener('click',e=>{const d=e.target.closest('[data-dg]');if(!d)return;const g=allGames().find(x=>x.id===d.dataset.dg);if(g)askDel('이 판 삭제',`${g.who}의 ${fmtT(g.t1)} 판${(!reveal&&g.mode==='d'&&g.day===dayNum())?'':`(정답 ${g.answer})`}을 지울게.`,[g.id])});
+$('gt').addEventListener('click',e=>{const d=e.target.closest('[data-dg]');if(!d)return;const g=allGames().find(x=>x.id===d.dataset.dg);if(g)askDel('이 판 삭제',`${g.who}의 ${fmtT(g.t1)} 판(정답 ${g.answer})을 지울게.`,[g.id])});
 ['fq','fl','fr'].forEach(id=>$(id).addEventListener('input',renderAdmin));
-let backfilled=false;
-async function backfillRanks(){if(backfilled||!owner)return;backfilled=true;let k=0;
-  for(const d of allDocs){const res=rankRes(d.games||[]);if(!Object.keys(res).length)continue;
-    try{await withTimeout(FB.set('ranks/'+d.id,{name:docName(d),res,updated:Date.now()}));k++}catch(e){backfilled=false;toast('랭킹을 못 채웠어. 규칙을 게시했는지 확인해 줘');return}}
-  if(k)toast(`${k}명의 실전 기록을 랭킹에 올렸어`)}
-function openAdmin(){if(!owner||!window.FB){toast('관리자만 볼 수 있어');return}if($('admin').hidden)reveal=false;if($('admin').hidden&&NAV!=='none'){try{history.pushState({s:'admin',m:MODE,n:S?S.len:0},'')}catch(e){}}$('admin').hidden=false;$('aClose').focus();
+function openAdmin(){if(!owner||!window.FB){toast('관리자만 볼 수 있어');return}$('admin').hidden=false;$('aClose').focus();
   ['c5','c6','c7'].forEach((id,i)=>$(id).value=maxOf(5+i));
   if(unsubAll){renderAdmin();return}$('kp').innerHTML='<div><b>…</b><span>불러오는 중</span></div>';
   let done=false;const tm=setTimeout(()=>{if(!done)$('kp').innerHTML='<div><b>!</b><span>기록을 못 불러왔어. 잠시 뒤 다시 열어 줘</span></div>'},10000);
-  try{unsubAll=FB.listen('plays',docs=>{done=true;clearTimeout(tm);allDocs=docs;renderAdmin();backfillRanks()},()=>{done=true;clearTimeout(tm);unsubAll=null;$('kp').innerHTML='<div><b>!</b><span>기록을 읽을 권한이 없거나 연결이 끊겼어</span></div>'})}catch(e){unsubAll=null}}
+  try{unsubAll=FB.listen('plays',docs=>{done=true;clearTimeout(tm);allDocs=docs;renderAdmin()},()=>{done=true;clearTimeout(tm);unsubAll=null;$('kp').innerHTML='<div><b>!</b><span>기록을 읽을 권한이 없거나 연결이 끊겼어</span></div>'})}catch(e){unsubAll=null}}
 document.querySelectorAll('[data-adm]').forEach(b=>b.onclick=openAdmin);
-$('aClose').onclick=()=>{if(history.state&&history.state.s==='admin')history.back();else $('admin').hidden=true};
+$('aClose').onclick=()=>{$('admin').hidden=true};
 $('cfg').addEventListener('submit',async e=>{e.preventDefault();const t={5:+$('c5').value,6:+$('c6').value,7:+$('c7').value};
   if(Object.values(t).some(x=>!(x>=3&&x<=10))){$('cfgNote').textContent='3번에서 10번 사이로 정해 줘.';return}
-  try{await withTimeout(FB.set('config/main',{tries:t,updated:Date.now()}));applyTries(t);$('cfgNote').textContent='저장했어. 새로 시작하는 판부터 적용돼.'}catch(err){$('cfgNote').textContent='저장을 못 했어. 다시 눌러 줘.'}});
+  try{await withTimeout(FB.set('config/main',{tries:t,updated:Date.now()}));tries=t;$('cfgNote').textContent='저장했어. 새로 시작하는 판부터 적용돼.'}catch(err){$('cfgNote').textContent='저장을 못 했어. 다시 눌러 줘.'}});
 
-function applyTries(t){tries={...DEF,...t};
-  if(S&&!S.over&&!S.gs.length&&S.max!==maxOf(S.len)){S.max=maxOf(S.len);save();if(!$('game').hidden)renderAll()}
-  if(!$('pick').hidden)renderPick()}
 /* 계정 상태 */
-async function onUser(u){NAV='replace';try{await onUser0(u)}finally{NAV='push'}}
-async function onUser0(u){if(unsubRank){try{unsubRank()}catch(e){}unsubRank=null;rankDocs=null}if(unsubAll){try{unsubAll()}catch(e){}unsubAll=null}if(unsubCfg){try{unsubCfg()}catch(e){}unsubCfg=null}$('admin').hidden=true;closeDlg();
-  if(!u){uid=null;name='';email='';owner=false;myDoc=null;S=null;showScreen('login');$('gbtn').disabled=false;$('gbtn').querySelector('span').textContent='Google로 시작하기';return}
+let held=false,signingIn=false,firstAuth=true;
+function setG(t){$('gbtn').querySelector('span').textContent=t}
+function proceed(){held=false;$('other').hidden=true;if(!name){showScreen('setname');$('un').value='';$('un').focus()}else showPick()}
+async function onUser(u,hold){held=false;if(unsubAll){try{unsubAll()}catch(e){}unsubAll=null}$('admin').hidden=true;closeDlg();
+  if(!u){uid=null;name='';email='';owner=false;myDoc=null;S=null;showScreen('login');$('gbtn').disabled=false;$('other').hidden=true;setG('Google로 시작하기');return}
   uid=u.uid;email=u.email||'';owner=FB.isAdmin();document.querySelectorAll('[data-adm]').forEach(b=>b.hidden=!owner);
   $('gbtn').disabled=true;$('gbtn').querySelector('span').textContent='불러오는 중…';
   try{const c=await withTimeout(FB.get('config/main'));if(c&&c.tries)tries={...DEF,...c.tries}}catch(e){}
-  if(unsubCfg){try{unsubCfg()}catch(e){}}try{unsubCfg=FB.listenDoc('config/main',c=>{if(c&&c.tries)applyTries(c.tries)})}catch(e){unsubCfg=null}
   try{const m=await withTimeout(FB.get('plays/'+uid));myDoc={games:[],del:[],...(m||{})};if(!Array.isArray(myDoc.games))myDoc.games=[]}catch(e){myDoc={games:[],del:[]}}
-  name=myDoc.name||'';if(ls.get('kd_pend_'+uid,[]).length)push();else syncRank();
-  if(!name){showScreen('setname');$('un').value='';$('un').focus()}else showMode()}
+  name=myDoc.name||'';if(ls.get('kd_pend_'+uid,[]).length)push();
+  if(hold){held=true;showScreen('login');setG(`${name||email} 계정으로 계속하기`);$('gbtn').disabled=false;$('other').hidden=false;$('gbtn').focus();return}
+  proceed()}
 let booted=false;
 const unsplash=()=>{const sp=$('splash');if(sp)sp.hidden=true};
-window.__onUser=async u=>{booted=true;await onUser(u);unsplash()};
+window.__onUser=async u=>{const hold=!!u&&firstAuth&&!signingIn;firstAuth=false;booted=true;await onUser(u,hold);unsplash()};
 window.__fbFail=()=>{unsplash();$('gbtn').disabled=true;$('gbtn').querySelector('span').textContent='연결 실패';$('lerr').textContent='서버에 연결하지 못했어. 새로고침해 줘'};
 showScreen('login');$('gbtn').disabled=true;$('gbtn').querySelector('span').textContent='불러오는 중…';
 setTimeout(()=>{if(!booted&&!window.FB)window.__fbFail()},12000);setTimeout(()=>{if(!booted)unsplash()},8000);
@@ -100054,8 +99075,7 @@ window.FB={
   get:async p=>{const s=await getDoc(doc(fs,p));return s.exists()?s.data():null},
   set:(p,d)=>setDoc(doc(fs,p),d),
   del:p=>deleteDoc(doc(fs,p)),
-  listen:(p,ok,bad)=>onSnapshot(collection(fs,p),s=>ok(s.docs.map(d=>({id:d.id,...d.data()}))),bad),
-  listenDoc:(p,ok)=>onSnapshot(doc(fs,p),s=>ok(s.exists()?s.data():null),()=>{})
+  listen:(p,ok,bad)=>onSnapshot(collection(fs,p),s=>ok(s.docs.map(d=>({id:d.id,...d.data()}))),bad)
 };
 onAuthStateChanged(auth,u=>window.__onUser&&window.__onUser(u));
 }catch(e){console.error(e);window.__fbFail&&window.__fbFail()}
