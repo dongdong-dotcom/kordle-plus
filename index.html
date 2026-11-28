@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>꼬들</title>
+<title>꼬들 플러스 · 매일 새로 나오는 한글 자모 단어 게임</title>
+<meta name="description" content="꼬들 플러스: 한글을 자모 하나하나로 풀어서 맞히는 단어 게임. 매일 자정 모두에게 같은 단어가 나오는 실전과 무제한 연습 게임.">
+<meta property="og:title" content="꼬들 플러스">
+<meta property="og:description" content="매일 자정 새 단어. 자모 5·6·7개 실전과 무제한 연습.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dongdong-dotcom.github.io/kordle-plus/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
@@ -165,6 +170,31 @@ td small{display:block;color:var(--mut);font-size:12px;font-weight:400}
 .btn.danger{background:var(--red);color:#fff}
 .btn:disabled{opacity:.6}
 .pv .nw{color:var(--red)}
+.plus{font-size:.42em;letter-spacing:0;margin-left:.3em;vertical-align:.95em;color:var(--g);font-weight:700}
+.mtag{height:30px;border-radius:999px;padding:0 11px;font-size:13px;font-weight:700;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.mtag.d{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mo{display:grid;gap:10px;align-content:start;justify-items:start;text-align:left;border:2px solid var(--line);border-radius:16px;padding:22px 20px;background:var(--bg)}
+.mo:hover{border-color:var(--ink)}
+.mo b{font-size:28px;line-height:1.1}
+.mo .ds{font-size:15px;color:var(--mut)}
+.mo .st{font-size:14px;font-weight:600;display:flex;gap:6px;flex-wrap:wrap}
+.mo .st span{border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.mo .st span.ok{border-color:transparent;background:color-mix(in srgb,var(--g) 18%,transparent);color:var(--ink)}
+.mo .st span.no{border-color:transparent;background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--ink)}
+.cd{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+.cdbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.cdbox .cd{font-size:22px;display:block}
+.pkh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.back{font-size:15px;font-weight:600;color:var(--mut);min-height:44px;padding:0 2px}
+.back:hover{color:var(--ink)}
+.opt .stt{font-size:13px;font-weight:700}
+.opt.done{border-style:dashed}
+.today{display:flex;gap:10px;flex-wrap:wrap}
+.today div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+.today b{font-size:18px;margin-left:6px}
+@media(max-width:600px){.modes{grid-template-columns:minmax(0,1fr)}.mtag{height:28px;padding:0 8px;font-size:12px;flex:none}#game .bar .ib{width:34px}#game .seg button{min-width:32px;padding:0 6px}#game .bar{gap:4px}#game .bar .logo{margin-right:auto;padding:0}.opt .ot{grid-row:span 3}}
+@media(max-width:370px){#game .bar .logo .mark{display:none}}
 @media(max-width:860px){.ag{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.lg{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px}.lc{display:contents}.lg h1{font-size:72px}.lg .sub{margin-bottom:0}.demo{order:2}.form{order:3;max-width:none}.lg header{order:1}}
 @media(max-width:600px){.bar .ib{width:40px}.bar .lt{display:none}.opts{grid-template-columns:minmax(0,1fr)}.opt{grid-template-columns:auto 1fr;align-items:center;column-gap:14px}.opt .ot{grid-row:span 2}.opt b{font-size:22px}.bar{gap:6px;padding:8px 10px}.bar .logo{font-size:24px}.who{display:none}.seg button{min-width:40px;padding:0 9px;font-size:14px}.k{height:52px;font-size:18px}.k.w{font-size:13px}.kr{gap:5px}
@@ -180,8 +210,8 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
     <div class="lc">
     <header>
       <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <h1 class="disp">꼬들</h1>
-      <p class="sub">한글을 자모 하나하나로 풀어서 맞히는 단어 게임. 자모 5개부터 7개까지, 길이를 골라서 도전해 봐.</p>
+      <h1 class="disp">꼬들<span class="plus">플러스</span></h1>
+      <p class="sub">한글을 자모 하나하나로 풀어서 맞히는 단어 게임. 매일 자정 모두에게 같은 단어가 나오는 실전, 마음껏 하는 연습까지.</p>
     </header>
     <div class="form">
       <div class="inapp" id="inapp" hidden><p>카톡이나 인스타 같은 앱 안의 브라우저에서는 구글 로그인이 막혀. 크롬이나 사파리로 열어 줘.</p><button class="btn sec" type="button" id="cplink" style="height:44px;font-size:15px">주소 복사</button></div>
@@ -206,24 +236,42 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
   </form>
 </section>
 
-<section id="pick" class="scr" hidden>
+<section id="mode" class="scr" hidden>
   <div class="bar">
-    <button class="logo disp" type="button" id="logoBtn2"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="lt">꼬들</span></button>
+    <button class="logo disp" type="button" id="logoBtn3"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="lt">꼬들 플러스</span></button>
     <button class="ib" type="button" data-adm aria-label="관리자 기록" hidden><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg></button>
     <button class="ib" type="button" data-set aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
   <div class="pk">
+    <h2 class="disp">어떤 게임 할래?</h2>
+    <p class="sub2" id="mhi"></p>
+    <div class="modes">
+      <button type="button" class="mo" data-mode="d"><b class="disp">실전</b><span class="ds">매일 자정마다 모든 사람에게 같은 단어가 나와. 자모 5·6·7개 길이마다 하루 한 번씩.</span><span class="st" id="mst"></span><span class="ds">다음 문제까지 <span class="cd" data-cd></span></span></button>
+      <button type="button" class="mo" data-mode="p"><b class="disp">연습</b><span class="ds">단어가 랜덤으로 나와. 몇 판이든 마음껏 해도 돼.</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="pick" class="scr" hidden>
+  <div class="bar">
+    <button class="logo disp" type="button" id="logoBtn2"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="lt">꼬들 플러스</span></button>
+    <button class="ib" type="button" data-adm aria-label="관리자 기록" hidden><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg></button>
+    <button class="ib" type="button" data-set aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+  <div class="pk">
+    <div class="pkh"><button type="button" class="back" id="toMode">← 게임 종류 바꾸기</button></div>
     <h2 class="disp">자모 몇 개로 할래?</h2>
     <p class="sub2" id="hi"></p>
     <div class="opts" id="opts"></div>
     <button class="btn sec" type="button" id="resume" hidden></button>
-    <p class="note">하던 판이 있을 때 다른 길이를 고르면 그 판은 포기로 기록돼.</p>
+    <p class="note" id="pnote">하던 판이 있을 때 다른 길이를 고르면 그 판은 포기로 기록돼.</p>
   </div>
 </section>
 
 <section id="game" class="scr" hidden>
   <div class="bar">
-    <button class="logo disp" type="button" id="logoBtn" aria-label="길이 고르기로"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="lt">꼬들</span></button>
+    <button class="logo disp" type="button" id="logoBtn" aria-label="길이 고르기로"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="lt">꼬들 플러스</span></button>
+    <button type="button" class="mtag" id="mtag"></button>
     <div class="seg" role="group" aria-label="자모 개수" id="seg">
       <button type="button" data-n="5" aria-pressed="false">5</button>
       <button type="button" data-n="6" aria-pressed="false">6</button>
@@ -244,9 +292,11 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
   <div class="aw">
     <div class="ah">
       <h2 class="disp" id="aTitle">전체 플레이 기록</h2>
+      <div class="seg" id="amode" role="group" aria-label="기록 종류"><button type="button" data-am="d" aria-pressed="true">실전 기록</button><button type="button" data-am="p" aria-pressed="false">연습 기록</button></div>
       <button class="btn sec" type="button" id="aClose">게임으로 돌아가기</button>
     </div>
     <div class="kp" id="kp"></div>
+    <div class="box" id="todayBox"><h3 style="margin-top:0">오늘의 정답 <span class="note" style="font-weight:400">· 다음 문제까지 <span class="cd" data-cd></span></span></h3><div class="today" id="todayW"></div></div>
     <div class="ag">
       <div>
         <h3>사람별</h3>
@@ -98788,7 +98838,827 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
 힙본
 힙합
 힝이
-힝힝</script>
+힝힝
+가갸글
+가궐
+가디건
+가로목
+가로선
+가루다
+가분묘
+가정사
+가헤트
+각낭
+간묘
+간유리
+갈옷
+감소기
+갓바다
+강봉
+강사료
+강온
+개코
+개폼
+객첩
+거명
+거부감
+거염
+검투사
+겉뜻
+겉머리
+격폐
+곁귀
+고낙차
+고난도
+고래류
+고려인
+고르스
+고름뇨
+고름요
+고사장
+고수입
+고정교
+고지방
+고추밭
+곤어리
+곪음
+곰솥
+공강
+과금
+과기부
+괴휼
+교류계
+교보재
+교술
+구로주
+구속자
+구엽
+구호품
+국격
+국보처
+군약
+군필
+굵기
+귀찌
+귓물
+극일
+근평
+글꼴
+글쇠
+금기시
+금기어
+금쪽
+급커브
+기모체
+기사화
+기지국
+기포낭
+기포법
+기포욕
+긴바지
+김구주
+깔세
+깔짚
+껨
+꽝
+꽤
+꾐
+꿩
+끝징
+나대지
+나부상
+나비굴
+나스닥
+나타우
+낙업
+낙차고
+낙출
+낙탄
+낙폭
+난임
+난포자
+날김
+남귀
+남라
+남류
+남접
+납다
+냉간
+냐짱
+넉잠
+넙다리
+네틀
+네피도
+노도령
+노동고
+노브라
+노사정
+노시안
+노임표
+노자푼
+노장무
+노중토
+노황
+노휵
+녹액
+녹포자
+논시
+농손
+농통
+뇌부기
+누리집
+누변
+누설도
+누적자
+누정자
+눈사초
+눈샘
+눈소포
+다가마
+다꽝
+다비흐
+다성부
+다승
+다완
+단년
+단임
+단자리
+단증
+단팥
+답글
+당수유
+댓글
+더듬자
+더브늄
+더빗
+덕트
+덤벨
+도농
+도더러
+도래지
+도예가
+돌극
+동사구
+두동
+두족류
+두즙
+두틀
+두판류
+뒤가스
+뒤항
+뒷굽
+뒷뇌
+뒷북
+뒷재
+들둑
+들문
+디엠
+딤섬
+따가리
+딱풀
+딴짓
+땅숨
+땅심
+땜
+땡
+떨림
+똥침
+똥폼
+뜀
+뜸줄
+띳방
+라낫
+라식
+라이브
+라이신
+락토스
+랍스터
+래트
+레이다
+레터르
+렉스
+로런스
+로런츠
+로르산
+로밍
+로비성
+롤러차
+룽징
+리보스
+리솔
+리친
+마노스
+마루뼈
+마루엽
+마몬트
+마안도
+마인어
+마푸투
+막뼈
+막야
+만더르
+만보기
+만출
+말꾀
+말릭
+말타기
+말토스
+맞짱
+맥상
+머리방
+머리형
+머플
+먼바다
+메일
+메취
+면도사
+명퇴
+모과차
+모기업
+모니스
+목가구
+목가시
+몽염
+묘배
+묘홀
+묘획
+무박
+무벌
+무보험
+무분규
+무소신
+무협지
+무효율
+문해
+물값
+물아치
+물컵
+물티슈
+물혹
+물회
+뭍머리
+믈라카
+미가서
+미비점
+미시족
+미타결
+민요시
+민자
+밀애
+바우츠
+반마비
+반지하
+발돌
+발표자
+밤말
+밥때
+밥심
+밥판
+방북
+배번
+배아기
+배첩
+배항
+뱟카
+버레터
+벌사초
+범퍼카
+법덕
+벙부
+베다
+베이어
+별매
+볏금
+병터
+보노보
+보랭
+보르시
+보복부
+보육사
+보카즈
+보혁
+본고
+본넬
+본음
+봄것
+봄동
+부고장
+부유기
+부정소
+부총리
+부티크
+북배
+북부여
+북항
+분자도
+불방
+불파마
+뷰타인
+뷰틸기
+브로민
+브릭
+블로그
+비경구
+비만도
+비보도
+비소산
+비임지
+빈뇨
+빈터
+빗근
+빙수기
+빠르기
+빽
+뺑
+뼈나이
+뼈미로
+뼈암
+뼈종
+사기극
+사기종
+사례소
+사모아
+사무직
+사벌
+사부님
+사서재
+사슬자
+사오정
+사육조
+사이뇌
+사이안
+사이코
+사이트
+사조직
+사코신
+삭개
+산샘
+산야초
+산자부
+산후기
+삶터
+삿코
+상도표
+상훼
+샅굴
+새사
+샘암
+샘종
+샹저우
+서구인
+서구화
+서퍽
+서해도
+석과
+석식
+석우
+선팅
+설치류
+설포기
+설폰
+섬나리
+섬부주
+섭급
+세이브
+솁킨
+소개서
+소낭유
+소모임
+소브산
+소비톨
+소짜
+소포성
+소할구
+손두부
+솝호스
+쇠너러
+쇠촉
+쇼트혼
+수강료
+수능
+수돗가
+수론파
+수묘법
+수사비
+수어드
+수염주
+수입차
+수평자
+순살
+순우
+술맛
+술배
+숨뇌
+숯가루
+숯꾼
+숲개
+숲속
+스홉
+슬로프
+습과
+승풍
+시미트
+시조리
+신나치
+실다
+쌈길
+쌈무
+쌈소
+쌍굴
+쌤
+쐐
+쒜
+아기방
+아무거
+아서르
+아이다
+아이디
+아체
+아토피
+안땅
+알도스
+알탕
+암판
+앞뇌
+앞축
+애액
+액젓
+야세
+야앵
+야지피
+약선
+약안
+약콩
+얀선
+양기파
+양치류
+어리진
+어븀
+에다
+에보라
+에스터
+여과수
+여과포
+여기사
+여름비
+여자애
+여전사
+여학도
+역수피
+연가시
+연두부
+연로자
+연압
+연조기
+열수구
+엽기부
+엽질
+영수표
+옆자리
+예초기
+오광
+오너스
+오니틴
+오디말
+오륙도
+오시놀
+오쏘
+오조준
+오후정
+올스타
+완간
+완파
+왕따
+왕척
+왕칭
+왜분
+외교부
+외압
+외질
+왼눈
+요각류
+요금소
+요금표
+요사채
+요왕
+우반구
+우아미
+우유갑
+우화주
+욱성
+운때
+울면
+울읍
+움쌀
+웹
+위돌
+윗글
+윗단
+윗말
+윗분
+윗선
+유가지
+유개호
+유기농
+유기전
+유니콘
+유두국
+유라실
+유레아
+유불리
+유자율
+유자차
+유하식
+육도미
+육월
+윤무가
+율란
+율무차
+율칙
+윽박
+읍총
+이기욕
+이도스
+이마굴
+이마뼈
+이마엽
+이보개
+이수도
+이안류
+이어도
+이오페
+이용료
+이유화
+이자돌
+이자섬
+이터븀
+인허가
+일태
+임반
+임철
+임형
+입무
+입점
+입촌
+잎가시
+자가웃
+자국어
+자급도
+자료실
+자열소
+자지무
+자홍
+자흘마
+작혼
+잔꽃
+장묘
+저마늄
+저지방
+저항시
+적근
+적죄
+적탁
+전구자
+절집
+절환
+점각
+점강
+점집
+제맛
+제부수
+제빵
+제숙
+제이차
+제주마
+제축
+제트류
+젤점
+젤화
+조율기
+조지아
+조폭
+종방
+종택
+좌뇌
+주메뉴
+주석서
+주소지
+주요리
+주이준
+주정차
+주지사
+줄서기
+중갈
+중격
+중료
+중짜
+쥐똥
+쥐류
+지라염
+지시디
+지아스
+지자제
+지저우
+지점토
+지지근
+지지띠
+지칭어
+지티피
+지표화
+직대
+직모
+집밥
+짚볼
+짝퉁
+짬밥
+짬파
+짭새
+쪼다
+쪽물
+쪽방
+쯔놈
+찜솥
+차사국
+차적
+착불
+참맛
+창단
+창학
+채읍
+챔질
+처방서
+철유
+청타기
+초수컷
+초자성
+초장초
+초지진
+총조사
+총학
+추수선
+추자도
+출고가
+출점
+충무사
+취낭
+측포자
+층판
+치르본
+침돌
+카노신
+카니틴
+카라쿨
+카밀러
+카바졸
+카벤
+카보닐
+카비놀
+카타민
+캄파나
+캄퍼르
+캄펀
+캄푸
+캅카스
+컨셉
+컴맹
+케밥
+케토스
+코골이
+코보개
+코소보
+코스닥
+코퍼스
+코호흡
+콧머리
+콧집
+쿠쿠민
+퀴라소
+퀸카
+퀼트
+크로뮴
+큰다리
+큰마
+큰수조
+큰아비
+큰턱
+키스트
+킹카
+탁전
+탐무즈
+태물
+택견
+터븀
+턱선
+털집
+털혀
+텃돌
+토리염
+토마스
+토사물
+토속어
+통굽
+투수진
+투자처
+특검
+특판
+특훈
+티람
+틸러
+팀원
+팀장
+팀제
+팀푸
+파동수
+파라폼
+파랑도
+파열구
+파이로
+파이롤
+판론
+판맛
+팔등
+팥색
+패딩
+퍼민바
+펜션
+펠더
+편마모
+편부모
+편십
+폄근
+평교수
+평기자
+평역
+평절
+평휴
+폐가스
+폐견
+폐소
+폰덜
+폼산
+표지기
+표지비
+표지주
+표지표
+표층토
+표패
+푸시킨
+풀뜸
+퓨란
+퓨마산
+피라냐
+피로도
+피부밑
+피시방
+핏속
+하나둘
+하베카
+하위어
+하의어
+하절기
+하하호
+학개
+학구파
+학사모
+학연
+한치
+한틀
+해수부
+해우소
+해촉
+햇기
+허파엽
+헤시피
+헬스
+혀염
+혈중
+협작
+혓몸
+호송차
+호프집
+혹벌
+혹파리
+혼가이
+혼맥
+홍고추
+환폐
+황갈
+회보라
+회자주
+횟박
+횡점
+후에
+훈격
+훑개
+훗물
+훗배
+흐라프
+흑갈
+흑기사
+흑미
+흙길
+흡구
+힘꾼</script>
 <script>
 {
 const WORDS=JSON.parse(document.getElementById('wl').textContent);
@@ -98805,7 +99675,7 @@ const composeAll=arr=>{const s=arr.join(''),n=s.length,memo={};
   const go=i=>{if(i===n)return [''];if(i in memo)return memo[i];const out=[];
     for(const li of [2,1]){const l=s.substr(i,li);if(l.length<li||!(l in LM))continue;
       for(const vi of [3,2,1]){const v=s.substr(i+li,vi);if(v.length<vi||!(v in VM))continue;
-        for(const ti of [0,1,2]){const t=ti?s.substr(i+li+vi,ti):'';if(ti&&(t.length<ti||!(t in TM)))continue;
+        for(const ti of [1,2,0]){const t=ti?s.substr(i+li+vi,ti):'';if(ti&&(t.length<ti||!(t in TM)))continue;
           const syl=String.fromCharCode(0xAC00+(LM[l]*21+VM[v])*28+(ti?TM[t]+1:0));
           for(const r of go(i+li+vi+ti)){out.push(syl+r);if(out.length>=24)break}}}}
     memo[i]=out;return out};
@@ -98830,7 +99700,19 @@ let db=null,user=null,uid=null,owner=false;
 let myDoc=null,writing=Promise.resolve();
 let S=null; // 현재 판
 let name='',email='';
-let busy=false,toastT=0,unsubAll=null,allDocs=[],selName='';
+let busy=false,toastT=0,unsubAll=null,unsubCfg=null,allDocs=[],selName='';
+let MODE=ls.get('kd_mode','d'),aMode='d';
+/* 실전: 한국 시간 자정 기준 날짜 번호 */
+const KST=9*3600e3,DAYMS=864e5;
+const dayNum=()=>Math.floor((Date.now()+KST)/DAYMS);
+const dayLabel=d=>{const t=new Date(d*DAYMS);return `${t.getUTCMonth()+1}/${t.getUTCDate()}`};
+const msLeft=()=>(dayNum()+1)*DAYMS-KST-Date.now();
+const fmtCD=ms=>{const s=Math.max(0,Math.floor(ms/1000));return `${Math.floor(s/3600)}시간 ${String(Math.floor(s%3600/60)).padStart(2,'0')}분 ${String(s%60).padStart(2,'0')}초`};
+const ORDER={};
+function dailyOrder(n){if(ORDER[n])return ORDER[n];let a=0x9E3779B9^(n*7919);const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const p=WORDS[n].slice();for(let i=p.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[p[i],p[j]]=[p[j],p[i]]}return ORDER[n]=p}
+const dailyAnswer=(n,d)=>{const p=dailyOrder(n);return p[((d-20420)%p.length+p.length)%p.length]};
+const modeOf=g=>g.mode==='d'?'d':'p';
 
 const val=s=>{if(s==null)return null;if(typeof s.data==='function'){if(s.exists===false)return null;return s.data()??null}if('exists' in s&&!s.exists)return null;if('exists' in s&&'data' in s)return s.data;return s};
 const listOf=s=>{const arr=Array.isArray(s)?s:(s?.docs||s?.items||[]);return arr.map(d=>({id:d.id,...(val(d)||{})}))};
@@ -98846,18 +99728,33 @@ $('ov').addEventListener('click',e=>{if(e.target===$('ov')||e.target.closest('[d
 
 /* 판 */
 const maxOf=n=>Math.max(3,Math.min(10,+tries[n]||DEF[n]));
-function pickAnswer(n){const pool=WORDS[n];const played=new Set(myGames().filter(g=>g.len===n).slice(-Math.floor(pool.length*.8)).map(g=>g.answer));
+function pickAnswer(n){const pool=WORDS[n];const played=new Set(myGames().filter(g=>g.len===n&&modeOf(g)==='p').slice(-Math.floor(pool.length*.8)).map(g=>g.answer));
   const cand=pool.filter(w=>!played.has(w));const p=cand.length?cand:pool;return p[Math.floor(Math.random()*p.length)]}
-function newGame(n){const w=pickAnswer(n);S={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),len:n,answer:w,a:decomp(w),who:uid,max:maxOf(n),gs:[],cur:[],over:false,won:false,t0:Date.now()};ls.set('kd_len',n);save();renderAll()}
-function save(){ls.set('kd_cur',S)}
+function newGame(n){const w=pickAnswer(n);S={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),mode:'p',len:n,answer:w,a:decomp(w),who:uid,max:maxOf(n),gs:[],cur:[],over:false,won:false,t0:Date.now()};ls.set('kd_len',n);save();renderAll()}
+const dKey=(n,d)=>`kd_d_${uid}_${d}_${n}`;
+function save(){if(!S)return;if(S.mode==='d')ls.set(dKey(S.len,S.day),S);else ls.set('kd_cur',S)}
+function dailyRec(n,d){return myGames().find(g=>modeOf(g)==='d'&&g.day===d&&g.len===n)}
+function dailyState(n,d=dayNum()){const r=dailyRec(n,d);if(r)return {done:true,won:r.won,tries:r.tries,max:r.max,rec:r};const c=ls.get(dKey(n,d),null);if(c&&c.gs&&c.gs.length)return {done:!!c.over,won:c.won,tries:c.gs.length,max:c.max,going:!c.over};return {}}
+function startDaily(n){const d=dayNum(),r=dailyRec(n,d);
+  if(r){const w=r.answer;S={id:r.id,mode:'d',day:d,len:n,answer:w,a:decomp(w),who:uid,max:r.max,gs:(r.gs||[]).map(x=>({w:x.w,r:[...x.r],j:decomp(x.w)||[]})),cur:[],over:true,won:r.won,t0:r.t0,t1:r.t1,recorded:true};renderAll();return}
+  const c=ls.get(dKey(n,d),null);
+  if(c&&c.a&&c.day===d&&c.who===uid){S=c;if(!S.gs.length)S.max=maxOf(n);if(S.over&&!S.recorded){record(false)}renderAll();return}
+  const w=dailyAnswer(n,d);S={id:'d'+d+'-'+n+'-'+Date.now().toString(36),mode:'d',day:d,len:n,answer:w,a:decomp(w),who:uid,max:maxOf(n),gs:[],cur:[],over:false,won:false,t0:Date.now()};save();renderAll()}
 function myGames(){return (myDoc&&myDoc.games)||[]}
-function showScreen(id){['login','setname','pick','game'].forEach(x=>$(x).hidden=x!==id)}
+function showScreen(id){['login','setname','mode','pick','game'].forEach(x=>$(x).hidden=x!==id);tick()}
+function statusChips(){const d=dayNum();return [5,6,7].map(n=>{const s=dailyState(n,d);return s.done?`<span class="${s.won?'ok':'no'}">${n}개 ${s.won?s.tries+'/'+s.max:'X/'+s.max}</span>`:s.going?`<span>${n}개 하는 중</span>`:`<span>${n}개 도전 전</span>`}).join('')}
+function renderMode(){$('mhi').textContent=name?`${name}, 오늘은 뭐 할래?`:'';$('mst').innerHTML=statusChips()}
+function showMode(){showScreen('mode');renderMode();const b=$('mode').querySelector('[data-mode]');if(b)b.focus()}
+function setMode(m){MODE=m;ls.set('kd_mode',m)}
 function renderPick(){const c=ls.get('kd_cur',null);const ex={5:'사과',6:'연필',7:'고양이'};
-  $('hi').textContent=`${name}, 길수록 단어는 길어지지만 한 번 넣을 때 얻는 힌트도 많아져.`;
-  $('opts').innerHTML=[5,6,7].map(n=>`<button type="button" class="opt" data-pick="${n}"><span class="ot">${Array.from({length:n},(_,i)=>`<i></i>`).join('')}</span><b class="disp">자모 ${n}개</b><span>기회 ${maxOf(n)}번 · 예: ${ex[n]}</span></button>`).join('');
-  const can=c&&c.a&&!c.over&&c.who===uid&&c.gs&&c.gs.length;$('resume').hidden=!can;if(can)$('resume').textContent=`하던 판 이어하기 · 자모 ${c.len}개, ${c.gs.length}번 시도함`}
+  const D=MODE==='d',day=dayNum();
+  $('hi').innerHTML=D?`<b>실전</b> · ${dayLabel(day)} 오늘의 문제 · 다음 문제까지 <span class="cd" data-cd></span>`:'<b>연습</b> · 단어가 매번 랜덤으로 나와';
+  $('pnote').hidden=D;
+  const st=n=>{if(!D)return '';const s=dailyState(n,day);return s.done?`<span class="stt ${s.won?'ok':'no'}">${s.won?`완료 · ${s.tries}번 만에 성공`:'완료 · 실패'}</span>`:s.going?`<span class="stt">하는 중 · ${s.tries}번 시도함</span>`:'<span class="stt">도전 전</span>'};
+  $('opts').innerHTML=[5,6,7].map(n=>`<button type="button" class="opt${D&&dailyState(n,day).done?' done':''}" data-pick="${n}"><span class="ot">${Array.from({length:n},(_,i)=>`<i></i>`).join('')}</span><b class="disp">자모 ${n}개</b>${st(n)}<span>기회 ${D&&dailyState(n,day).max?dailyState(n,day).max:maxOf(n)}번 · 예: ${ex[n]}</span></button>`).join('');
+  const can=!D&&c&&c.a&&!c.over&&c.who===uid&&c.gs&&c.gs.length;$('resume').hidden=!can;if(can)$('resume').textContent=`하던 판 이어하기 · 자모 ${c.len}개, ${c.gs.length}번 시도함`;tick()}
 function showPick(){showScreen('pick');renderPick();const b=$('opts').querySelector('[data-pick]');if(b)b.focus()}
-function startLen(n){showScreen('game');const c=ls.get('kd_cur',null);if(c&&c.a&&!c.over&&c.who===uid&&c.len===n&&c.gs&&c.gs.length){S=c;renderAll()}else{if(c&&c.a&&!c.over&&c.who===uid&&c.gs&&c.gs.length){S=c;S.over=true;S.gave=true;S.t1=Date.now();record(true)}newGame(n)}}
+function startLen(n){showScreen('game');if(MODE==='d'){startDaily(n);return}const c=ls.get('kd_cur',null);if(c&&c.a&&!c.over&&c.who===uid&&c.len===n&&c.gs&&c.gs.length){S=c;renderAll()}else{if(c&&c.a&&!c.over&&c.who===uid&&c.gs&&c.gs.length){S=c;S.over=true;S.gave=true;S.t1=Date.now();record(true)}newGame(n)}}
 
 function sizeBoard(){if(!S)return;const bw=$('bw'),c=S.len,r=S.max,gap=c>6?5:6;const wide=bw.clientWidth>=480;const gut=wide?56:0;
   const W=bw.clientWidth-24-(wide?2*(gut+gap):0),H=bw.clientHeight-16;let t=Math.floor(Math.min(64,(W-gap*(c-1))/c,(H-gap*(r-1))/r));t=Math.max(26,t);
@@ -98872,13 +99769,14 @@ function renderRow(i){const el=$('board').querySelector(`.row[data-i="${i}"]`);i
 function keyState(){const st={};const rank={b:1,y:2,g:3};S.gs.forEach(g=>g.j.forEach((j,k)=>{const r=g.r[k];if(!st[j]||rank[r]>rank[st[j]])st[j]=r}));return st}
 function renderKb(){const st=keyState();const k=j=>`<button type="button" class="k ${st[j]||''}" data-k="${j}" aria-label="${j}">${j}</button>`;
   $('kb').innerHTML=`<div class="kr">${[...KEYS[0]].map(k).join('')}</div><div class="kr">${[...KEYS[1]].map(k).join('')}</div><div class="kr"><button type="button" class="k w" data-k="enter">입력</button>${[...KEYS[2]].map(k).join('')}<button type="button" class="k w" data-k="back" aria-label="지우기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12z"/><path d="M17 9l-5 6M12 9l5 6"/></svg></button></div>`}
-function renderInfo(){const left=S.max-S.gs.length;$('info').innerHTML=S.over?(S.won?`<b>${S.gs.length}번</b> 만에 맞혔어!`:`정답은 <b>${esc(S.answer)}</b>`):`자모 <b>${S.len}개</b> · 기회 <b>${left}번</b> 남음`;
+function renderInfo(){const left=S.max-S.gs.length,D=S.mode==='d';const pre=D?`${dayLabel(S.day)} 실전 · `:'';$('info').innerHTML=S.over?(S.won?`${pre}<b>${S.gs.length}번</b> 만에 맞혔어!`:`${pre}정답은 <b>${esc(S.answer)}</b>`)+(D?` · 다음 문제까지 <span class="cd" data-cd></span>`:''):`${pre}자모 <b>${S.len}개</b> · 기회 <b>${left}번</b> 남음`;tick();
   let pv='';if(!S.over&&S.cur.length){const all=composeAll(S.cur);const hit=all.find(isWord);
-    if(S.cur.length===S.len)pv=hit?`<b>${esc(hit)}</b>`:(all.length?`<b class="nw">${esc(all[0])}</b> · 사전에 없는 단어`:'<span>글자로 조합이 안 돼</span>');
+    if(S.cur.length===S.len)pv=hit?`<b>${esc(hit)}</b>`:(all.length?`<b class="nw">${all.slice(0,3).map(esc).join(' / ')}</b> · 사전에 없는 단어`:'<span>글자로 조합이 안 돼</span>');
     else pv=all.length?`<b>${esc(hit||all[0])}</b>`:'<span>조합 중…</span>'}
   $('pv').innerHTML=pv}
+function renderMtag(){const t=$('mtag');if(!S)return;t.textContent=S.mode==='d'?'실전':'연습';t.className='mtag'+(S.mode==='d'?' d':'');t.setAttribute('aria-label',(S.mode==='d'?'실전':'연습')+' 게임 · 게임 종류 바꾸기')}
 function renderSeg(){document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===S.len)))}
-function renderAll(){renderSeg();renderBoard();renderKb();renderInfo()}
+function renderAll(){renderMtag();renderSeg();renderBoard();renderKb();renderInfo()}
 
 function typeJ(j){if(!S||S.over||busy)return;for(const x of sp(j)){if(S.cur.length>=S.len)break;S.cur.push(x)}renderRow(S.gs.length);renderInfo();save()}
 function back(){if(!S||S.over||busy||!S.cur.length)return;S.cur.pop();renderRow(S.gs.length);renderInfo();save()}
@@ -98886,7 +99784,7 @@ function shake(){const el=$('board').querySelector(`.row[data-i="${S.gs.length}"
 function submit(){if(!S||S.over||busy)return;
   if(S.cur.length<S.len){toast(`자모 ${S.len}개를 다 채워 줘`);shake();return}
   const all=composeAll(S.cur);if(!all.length){toast('글자로 조합이 안 되는 배열이야');shake();return}
-  const w=all.find(isWord);if(!w){toast(`‘${all[0]}’은 사전에 없는 단어야`);shake();return}
+  const w=all.find(isWord);if(!w){const c=all.slice(0,3).map(x=>`‘${x}’`);toast(c.length>1?`${c.join(', ')} 모두 사전에 없어`:`${c[0]}은 사전에 없는 단어야`);shake();return}
   const r=evalG(S.cur,S.a);S.gs.push({j:S.cur.slice(),r,w});S.cur=[];const i=S.gs.length-1;
   if(r.every(x=>x==='g')){S.over=true;S.won=true}else if(S.gs.length>=S.max){S.over=true}
   if(S.over)S.t1=Date.now();save();
@@ -98895,11 +99793,11 @@ function submit(){if(!S||S.over||busy)return;
   if(!reduce)tiles.forEach((t,k)=>{t.className='t f';setTimeout(()=>{t.className=r0[k]+' flip'},k*110)});
   setTimeout(()=>{busy=false;renderKb();renderInfo();if(S.over){record(false);setTimeout(()=>showResult(),350)}},reduce?0:S.len*110+400)}
 
-function giveUpThen(fn){if(S&&!S.over&&S.gs.length){openDlg(`<h2 class="disp">이 판 포기할래?</h2><p>지금까지 ${S.gs.length}번 시도했어. 바꾸면 이 판은 포기로 기록돼.</p><div class="acts"><button class="btn sec" type="button" data-close>계속하기</button><button class="btn" type="button" id="gu">포기하고 바꾸기</button></div>`);
+function giveUpThen(fn){if(S&&S.mode==='d'){save();fn();return}if(S&&!S.over&&S.gs.length){openDlg(`<h2 class="disp">이 판 포기할래?</h2><p>지금까지 ${S.gs.length}번 시도했어. 바꾸면 이 판은 포기로 기록돼.</p><div class="acts"><button class="btn sec" type="button" data-close>계속하기</button><button class="btn" type="button" id="gu">포기하고 바꾸기</button></div>`);
   $('gu').onclick=()=>{S.over=true;S.gave=true;S.t1=Date.now();record(true);closeDlg();fn()}}else fn()}
 
 /* 기록 */
-function record(gave){const rec={id:S.id,name,len:S.len,answer:S.answer,max:S.max,tries:S.gs.length,won:!!S.won,gave:!!gave,t0:S.t0,t1:S.t1||Date.now(),gs:S.gs.map(g=>({w:g.w,r:g.r.join('')}))};
+function record(gave){if(S.recorded)return;S.recorded=true;save();const rec={id:S.id,mode:S.mode==='d'?'d':'p',...(S.mode==='d'?{day:S.day}:{}),name,len:S.len,answer:S.answer,max:S.max,tries:S.gs.length,won:!!S.won,gave:!!gave,t0:S.t0,t1:S.t1||Date.now(),gs:S.gs.map(g=>({w:g.w,r:g.r.join('')}))};
   if(myDoc&&!myDoc.games.some(x=>x.id===rec.id))myDoc.games.push(rec);
   const pk='kd_pend_'+uid,p=ls.get(pk,[]);p.push(rec);ls.set(pk,p.slice(-50));push()}
 function push(){if(!window.FB||!uid)return;const me=uid;
@@ -98909,25 +99807,26 @@ function push(){if(!window.FB||!uid)return;const me=uid;
     g.sort((a,b)=>a.t1-b.t1);const out={...m,games:g.slice(-MAXREC),del,name:name||m.name||'',email:email||m.email||'',updated:Date.now()};
     await withTimeout(FB.set(ref,out));ls.set(pk,[]);if(me===uid)myDoc=out}).catch(()=>toast('기록을 서버에 못 올렸어. 다음 접속 때 다시 올릴게'))}
 
-function stats(n){const gs=myGames().filter(g=>!n||g.len===n);const win=gs.filter(g=>g.won);let cur=0,best=0;gs.forEach(g=>{if(g.won){cur++;best=Math.max(best,cur)}else cur=0});
+function stats(n,m=MODE){const gs=myGames().filter(g=>modeOf(g)===m&&(!n||g.len===n));const win=gs.filter(g=>g.won);let cur=0,best=0;gs.forEach(g=>{if(g.won){cur++;best=Math.max(best,cur)}else cur=0});
   return {gs,n:gs.length,rate:gs.length?Math.round(win.length/gs.length*100):0,cur,best,win}}
-function statsHTML(n,hl){const s=stats(n),mx=n?(+tries[n]||DEF[n]):Math.max(...s.gs.map(g=>g.max),7);const cnt=Array.from({length:mx},(_,i)=>s.win.filter(g=>g.tries===i+1).length);const fail=s.n-s.win.length;const top=Math.max(1,...cnt,fail);
+function statsHTML(n,hl,m=MODE){const s=stats(n,m),mx=n?(+tries[n]||DEF[n]):Math.max(...s.gs.map(g=>g.max),7);const cnt=Array.from({length:mx},(_,i)=>s.win.filter(g=>g.tries===i+1).length);const fail=s.n-s.win.length;const top=Math.max(1,...cnt,fail);
   return `<div class="nums"><div><b>${s.n}</b><span>판</span></div><div><b>${s.rate}%</b><span>승률</span></div><div><b>${s.cur}</b><span>연승</span></div><div><b>${s.best}</b><span>최고 연승</span></div></div>
   <div class="dist">${cnt.map((c,i)=>`<div class="dr${hl===i+1?' on':''}"><span>${i+1}번</span><i style="width:${Math.max(8,c/top*100)}%">${c}</i></div>`).join('')}<div class="dr"><span>실패</span><i class="fl" style="width:${Math.max(8,fail/top*100)}%">${fail}</i></div></div>`}
-function shareText(){return `꼬들 자모${S.len} ${S.won?S.gs.length:'X'}/${S.max}\n`+S.gs.map(g=>g.r.map(x=>x==='g'?'🟩':x==='y'?'🟨':'⬜').join('')).join('\n')}
+function shareText(){return `꼬들 플러스 ${S.mode==='d'?dayLabel(S.day)+' 실전 ':''}자모${S.len} ${S.won?S.gs.length:'X'}/${S.max}\n`+S.gs.map(g=>g.r.map(x=>x==='g'?'🟩':x==='y'?'🟨':'⬜').join('')).join('\n')}
 function showResult(){const a=S.a.map(j=>`<div class="t ${S.won?'g':'b'}">${j}</div>`).join('');
   openDlg(`<h2 class="disp">${S.won?(S.gs.length<=2?'말도 안 돼!':S.gs.length<=4?'잘했어!':'아슬아슬 성공'):'아깝다'}</h2><p>정답은 <b>${esc(S.answer)}</b>${S.won?` · ${S.gs.length}번 만에`:''}</p><div class="ans">${a}</div>
-  <h3 class="h3s">자모 ${S.len}개 내 기록</h3>${statsHTML(S.len,S.won?S.gs.length:0)}
-  <div class="acts"><button class="btn sec" type="button" id="cp">결과 복사</button><button class="btn sec" type="button" id="chg">길이 고르기</button><button class="btn" type="button" id="again">한 판 더</button></div>`);
+  ${S.mode==='d'?`<div class="cdbox">다음 문제까지<span class="cd" data-cd></span></div>`:''}
+  <h3 class="h3s">${S.mode==='d'?'실전':'연습'} · 자모 ${S.len}개 내 기록</h3>${statsHTML(S.len,S.won?S.gs.length:0,S.mode==='d'?'d':'p')}
+  <div class="acts"><button class="btn sec" type="button" id="cp">결과 복사</button><button class="btn sec" type="button" id="chg">${S.mode==='d'?'다른 길이':'길이 고르기'}</button><button class="btn" type="button" id="again">${S.mode==='d'?'연습하기':'한 판 더'}</button></div>`);tick();
   $('chg').onclick=()=>{closeDlg();showPick()};
-  $('again').onclick=()=>{closeDlg();newGame(S.len)};$('again').focus();
+  $('again').onclick=()=>{closeDlg();if(S.mode==='d'){setMode('p');showPick()}else newGame(S.len)};$('again').focus();
   $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(shareText());toast('복사했어')}catch(e){toast('복사가 막혀 있어')}}}
-function showStats(){let n=S?S.len:0;const draw=()=>{openDlg(`<h2 class="disp">${esc(name)}의 기록</h2><div class="chips seg" style="display:inline-flex">${[0,5,6,7].map(k=>`<button type="button" data-sn="${k}" aria-pressed="${k===n}">${k?k+'개':'전체'}</button>`).join('')}</div>${statsHTML(n)}`);
-  $('dlg').querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{n=+b.dataset.sn;draw()})};draw()}
+function showStats(){let n=S?S.len:0,m=S?(S.mode==='d'?'d':'p'):MODE;const draw=()=>{openDlg(`<h2 class="disp">${esc(name)}의 기록</h2><div class="chips seg" style="display:inline-flex">${[['d','실전'],['p','연습']].map(([k,l])=>`<button type="button" data-sm="${k}" aria-pressed="${k===m}">${l}</button>`).join('')}</div><div class="chips seg" style="display:inline-flex">${[0,5,6,7].map(k=>`<button type="button" data-sn="${k}" aria-pressed="${k===n}">${k?k+'개':'전체'}</button>`).join('')}</div>${statsHTML(n,0,m)}`);
+  $('dlg').querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{n=+b.dataset.sn;draw()});$('dlg').querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>{m=b.dataset.sm;draw()})};draw()}
 function showHelp(){const ex=decomp('사과'),ea=decomp('과자'),er=evalG(ex,ea);
   openDlg(`<h2 class="disp">이렇게 해</h2><p>명사를 자모 단위로 풀어서 맞히는 게임이야. 칸 수만큼 자모를 넣고 <b>입력</b>을 누르면 색으로 알려 줘.</p>
   <div class="ans">${ex.map((j,i)=>`<div class="t ${er[i]}">${j}</div>`).join('')}</div><p class="note" style="margin-bottom:12px">정답이 ‘과자’일 때 ‘사과’를 넣으면: 초록은 자리까지 맞음, 노랑은 들어가긴 하는데 자리가 다름, 회색은 없음.</p>
-  <ul class="rules"><li>쌍자음은 둘로 나눠: ㄲ → ㄱㄱ, ㅆ → ㅅㅅ</li><li>복합 모음도 나눠: ㅐ → ㅏㅣ, ㅘ → ㅗㅏ, ㅙ → ㅗㅏㅣ, ㅢ → ㅡㅣ</li><li>겹받침도 나눠: ㄺ → ㄹㄱ, ㅄ → ㅂㅅ</li><li>정답은 명사야. 입력도 표준국어대사전에 있는 단어만 되고, 동사·형용사(먹다, 예쁘다 같은 것)는 안 돼.</li><li>기회: 자모 5개는 ${maxOf(5)}번, 6개는 ${maxOf(6)}번, 7개는 ${maxOf(7)}번.</li><li>키보드로도 돼. 두벌식 자리 그대로 치면 되고, 한/영 상태는 상관없어.</li></ul>
+  <ul class="rules"><li>쌍자음은 둘로 나눠: ㄲ → ㄱㄱ, ㅆ → ㅅㅅ</li><li>복합 모음도 나눠: ㅐ → ㅏㅣ, ㅘ → ㅗㅏ, ㅙ → ㅗㅏㅣ, ㅢ → ㅡㅣ</li><li>겹받침도 나눠: ㄺ → ㄹㄱ, ㅄ → ㅂㅅ</li><li>정답은 명사야. 입력도 표준국어대사전에 있는 단어만 되고, 동사·형용사(먹다, 예쁘다 같은 것)는 안 돼.</li><li>기회: 자모 5개는 ${maxOf(5)}번, 6개는 ${maxOf(6)}번, 7개는 ${maxOf(7)}번.</li><li><b>실전</b>은 매일 자정(한국 시간)에 모든 사람에게 같은 단어가 나와. 길이마다 하루 한 번이고, 다른 길이로 갔다 와도 하던 판이 그대로 남아 있어.</li><li><b>연습</b>은 단어가 랜덤이라 몇 판이든 할 수 있어.</li><li>같은 자모로 여러 단어가 될 때(예: ㅎㅡㄱㄱㅣㅅㅏ → 흑기사, 흐끼사)는 그중 사전에 있는 단어로 알아서 인정돼.</li><li>키보드로도 돼. 두벌식 자리 그대로 치면 되고, 한/영 상태는 상관없어.</li></ul>
   <div class="acts"><button class="btn" type="button" data-close>알겠어</button></div>`)}
 
 /* 테마 */
@@ -98945,7 +99844,7 @@ function showSettings(){const t=ls.get('kd_theme','system');
   <div class="set"><span class="lb">계정</span><p class="acct"></p><button class="btn sec" type="button" id="lo">로그아웃</button></div>`);
   $('sn').value=name;$('dlg').querySelector('.acct').textContent=email||'';
   $('thm').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;applyTheme(b.dataset.t);$('thm').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))};
-  $('sf').onsubmit=async e=>{e.preventDefault();const r=await setUsername($('sn').value,$('snerr'));if(r){closeDlg();toast('이름을 바꿨어');if(!$('pick').hidden)renderPick()}};
+  $('sf').onsubmit=async e=>{e.preventDefault();const r=await setUsername($('sn').value,$('snerr'));if(r){closeDlg();toast('이름을 바꿨어');if(!$('pick').hidden)renderPick();if(!$('mode').hidden)renderMode()}};
   $('lo').onclick=()=>{closeDlg();giveUpThen(async()=>{S=null;try{await FB.signOut()}catch(e){}})}}
 document.querySelectorAll('[data-set]').forEach(b=>b.onclick=showSettings);
 
@@ -98961,7 +99860,7 @@ async function setUsername(raw,errEl){const v=String(raw||'').trim();errEl.textC
     name=v;if(myDoc)myDoc.name=v;
     await (writing=writing.then(async()=>{const m=(await withTimeout(FB.get('plays/'+uid)))||{games:[],del:[]};await withTimeout(FB.set('plays/'+uid,{...m,games:m.games||[],del:m.del||[],name:v,email,updated:Date.now()}))}).catch(()=>{}));
     return true}catch(e){errEl.textContent='저장을 못 했어. 잠시 뒤 다시 해 줘';return false}}
-$('nf').addEventListener('submit',async e=>{e.preventDefault();const b=$('nf').querySelector('.btn');b.disabled=true;const ok=await setUsername($('un').value,$('unerr'));b.disabled=false;if(ok)showPick()});
+$('nf').addEventListener('submit',async e=>{e.preventDefault();const b=$('nf').querySelector('.btn');b.disabled=true;const ok=await setUsername($('un').value,$('unerr'));b.disabled=false;if(ok)showMode()});
 
 /* 입력 */
 $('kb').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;if(k==='enter')submit();else if(k==='back')back();else typeJ(k)});
@@ -98970,11 +99869,21 @@ document.addEventListener('keydown',e=>{if($('game').hidden||!$('ov').hidden||!$
   const m=CODE[e.code];if(m){e.preventDefault();typeJ(e.shiftKey&&m.length>1?m[1]:m[0]);return}
   if(/^[ㄱ-ㅣ]$/.test(e.key)){e.preventDefault();typeJ(e.key)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)closeDlg()});
-$('seg').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=+b.dataset.n;if(S&&n===S.len&&!S.over)return;giveUpThen(()=>newGame(n))});
+$('seg').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=+b.dataset.n;if(S&&n===S.len&&!S.over)return;giveUpThen(()=>S&&S.mode==='d'?startDaily(n):newGame(n))});
 $('helpBtn').onclick=showHelp;$('statBtn').onclick=showStats;
 $('opts').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)startLen(+b.dataset.pick)});
 $('resume').onclick=()=>{const c=ls.get('kd_cur',null);if(c)startLen(c.len)};
 $('logoBtn').onclick=$('logoBtn2').onclick=()=>{giveUpThen(showPick)};
+$('logoBtn3').onclick=()=>{};
+$('mtag').onclick=$('toMode').onclick=()=>{giveUpThen(showMode)};
+$('mode').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;setMode(b.dataset.mode);showPick()});
+/* 남은 시간 표시 & 자정 넘김 */
+let lastDay=dayNum();
+function tick(){const t=fmtCD(msLeft());document.querySelectorAll('[data-cd]').forEach(e=>{if(e.textContent!==t)e.textContent=t});
+  const d=dayNum();if(d!==lastDay){lastDay=d;if(!$('mode').hidden)renderMode();if(!$('pick').hidden)renderPick();
+    if(!$('game').hidden&&S&&S.mode==='d'&&S.day!==d){closeDlg();toast('새 문제가 나왔어!');showPick()}
+    if(!$('admin').hidden)renderAdmin()}}
+setInterval(tick,1000);
 
 /* 로그인 */
 const UA=navigator.userAgent||'';
@@ -98990,7 +99899,7 @@ $('cplink').onclick=async()=>{try{await navigator.clipboard.writeText(location.h
 const fmtT=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const fmtD=ms=>{const s=Math.max(0,Math.round(ms/1000));return s<60?s+'초':Math.floor(s/60)+'분 '+String(s%60).padStart(2,'0')+'초'};
 function docName(d){const gs=d.games||[];return String(d.name||(gs.length?gs[gs.length-1].name:'')||'이름 없음')}
-function allGames(){const m=new Map();allDocs.forEach(d=>(d.games||[]).forEach(g=>{if(g&&g.answer&&!m.has(g.id))m.set(g.id,{...g,uid:d.id,who:docName(d)})}));return [...m.values()].sort((a,b)=>b.t1-a.t1)}
+function allGames(){const m=new Map();allDocs.forEach(d=>(d.games||[]).forEach(g=>{if(g&&g.answer&&modeOf(g)===aMode&&!m.has(g.id))m.set(g.id,{...g,uid:d.id,who:docName(d)})}));return [...m.values()].sort((a,b)=>b.t1-a.t1)}
 async function delGames(ids){const set=new Set(ids);const docs=allDocs.filter(d=>(d.games||[]).some(g=>set.has(g.id)));
   for(const d of docs){const ref='plays/'+d.id;const m=(await withTimeout(FB.get(ref)))||{};const gs=Array.isArray(m.games)?m.games:[];
     const rm=gs.filter(g=>set.has(g.id)).map(g=>g.id);if(!rm.length)continue;const out={...m,games:gs.filter(g=>!set.has(g.id)),del:[...(Array.isArray(m.del)?m.del:[]),...rm].slice(-3000),updated:Date.now()};
@@ -99000,15 +99909,18 @@ function askDel(title,body,ids){openDlg(`<h2 class="disp"></h2><p class="db"></p
   $('dlg').querySelector('h2').textContent=title;$('dlg').querySelector('.db').textContent=body;
   $('dok').onclick=async()=>{$('dok').disabled=true;$('dok').textContent='지우는 중…';try{await delGames(ids);closeDlg();toast(`${ids.length}판 삭제했어`)}catch(e){closeDlg();toast('삭제를 못 했어. 규칙이 업데이트됐는지 확인해 줘')}}}
 function renderAdmin(){const gs=allGames();
-  const ps=allDocs.map(d=>{const g=(d.games||[]).filter(x=>x&&x.answer);const w=g.filter(x=>x.won);return {id:d.id,name:docName(d),email:d.email||'',n:g.length,w:w.length,tr:w.reduce((s,x)=>s+x.tries,0),last:Math.max(0,...g.map(x=>x.t1||0))}}).filter(p=>p.n).sort((a,b)=>b.last-a.last);
-  const wins=gs.filter(g=>g.won);const today=new Date().toDateString();
+  const ps=allDocs.map(d=>{const g=(d.games||[]).filter(x=>x&&x.answer&&modeOf(x)===aMode);const w=g.filter(x=>x.won);return {id:d.id,name:docName(d),email:d.email||'',n:g.length,w:w.length,tr:w.reduce((s,x)=>s+x.tries,0),last:Math.max(0,...g.map(x=>x.t1||0))}}).filter(p=>p.n).sort((a,b)=>b.last-a.last);
+  const wins=gs.filter(g=>g.won);const today=new Date().toDateString();/* 판 오늘 */
   $('kp').innerHTML=[[ps.length,'명이 플레이'],[gs.length,'판 진행'],[gs.length?Math.round(wins.length/gs.length*100)+'%':'–','전체 승률'],[wins.length?(wins.reduce((s,g)=>s+g.tries,0)/wins.length).toFixed(1)+'번':'–','성공까지 평균'],[gs.filter(g=>new Date(g.t1).toDateString()===today).length,'판 오늘']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
   $('pt').tBodies[0].innerHTML=ps.length?ps.map(p=>`<tr class="pick${p.id===selName?' sel':''}" data-p="${esc(p.id)}"><td><b>${esc(p.name)}</b><small>${esc(p.email||'예전 방식 기록')}</small></td><td class="n">${p.n}</td><td class="n">${Math.round(p.w/p.n*100)}%</td><td class="n">${p.w?(p.tr/p.w).toFixed(1):'–'}</td><td class="n">${fmtT(p.last)}</td><td class="n"><button type="button" class="del" data-dp="${esc(p.id)}">전부 삭제</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">아직 플레이한 사람이 없어. 링크를 공유하면 여기에 쌓여.</td></tr>';
   const q=$('fq').value.trim(),fl=$('fl').value,fr=$('fr').value;
   const rows=gs.filter(g=>(!selName||g.uid===selName)&&(!q||g.who.includes(q)||String(g.answer).includes(q))&&(!fl||String(g.len)===fl)&&(!fr||(fr==='w'?g.won:fr==='g'?g.gave:(!g.won&&!g.gave)))).slice(0,400);
-  $('gt').tBodies[0].innerHTML=rows.length?rows.map(g=>`<tr><td class="n">${fmtT(g.t1)}</td><td><b>${esc(g.who)}</b></td><td class="n">${esc(g.len)}</td><td><b>${esc(g.answer)}</b></td><td>${g.won?`<span class="ok">${esc(g.tries)}/${esc(g.max)}</span>`:g.gave?'<span class="no">포기</span>':`<span class="no">실패</span>`}</td><td><div class="gs">${(g.gs||[]).map(x=>`<div><span class="mini">${[...String(x.r||'')].map(c=>`<i class="${c==='g'?'g':c==='y'?'y':''}"></i>`).join('')}</span>${esc(x.w)}</div>`).join('')||'–'}</div></td><td class="n">${fmtD((g.t1||0)-(g.t0||0))}</td><td class="n"><button type="button" class="del" data-dg="${esc(g.id)}" aria-label="이 판 삭제">삭제</button></td></tr>`).join(''):`<tr><td colspan="8" class="empty">${gs.length?'조건에 맞는 판이 없어.':'아직 기록이 없어.'}</td></tr>`;
-  const sp=ps.find(p=>p.id===selName);$('aTitle').textContent=sp?sp.name+'의 기록':'전체 플레이 기록'}
-$('pt').addEventListener('click',e=>{const d=e.target.closest('[data-dp]');if(d){const doc=allDocs.find(x=>x.id===d.dataset.dp);if(!doc)return;const ids=(doc.games||[]).map(g=>g.id);const nm=docName(doc);askDel(`${nm}의 기록 삭제`,`${nm}의 기록 ${ids.length}판을 전부 지울게.`,ids);return}
+  $('gt').tBodies[0].innerHTML=rows.length?rows.map(g=>`<tr><td class="n">${fmtT(g.t1)}${g.mode==='d'&&g.day?`<small>${dayLabel(g.day)} 문제</small>`:''}</td><td><b>${esc(g.who)}</b></td><td class="n">${esc(g.len)}</td><td><b>${esc(g.answer)}</b></td><td>${g.won?`<span class="ok">${esc(g.tries)}/${esc(g.max)}</span>`:g.gave?'<span class="no">포기</span>':`<span class="no">실패</span>`}</td><td><div class="gs">${(g.gs||[]).map(x=>`<div><span class="mini">${[...String(x.r||'')].map(c=>`<i class="${c==='g'?'g':c==='y'?'y':''}"></i>`).join('')}</span>${esc(x.w)}</div>`).join('')||'–'}</div></td><td class="n">${fmtD((g.t1||0)-(g.t0||0))}</td><td class="n"><button type="button" class="del" data-dg="${esc(g.id)}" aria-label="이 판 삭제">삭제</button></td></tr>`).join(''):`<tr><td colspan="8" class="empty">${gs.length?'조건에 맞는 판이 없어.':'아직 기록이 없어.'}</td></tr>`;
+  const sp=ps.find(p=>p.id===selName);$('aTitle').textContent=(sp?sp.name+'의 ':'전체 ')+(aMode==='d'?'실전 기록':'연습 기록');
+  $('amode').querySelectorAll('[data-am]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.am===aMode)));
+  $('todayBox').hidden=aMode!=='d';if(aMode==='d'){const d=dayNum();$('todayW').innerHTML=[5,6,7].map(n=>{const c=gs.filter(g=>g.day===d&&g.len===n);return `<div>자모 ${n}개<b>${esc(dailyAnswer(n,d))}</b> <span class="note">${c.length}명 도전 · ${c.filter(g=>g.won).length}명 성공</span></div>`}).join('')}tick()}
+$('amode').addEventListener('click',e=>{const b=e.target.closest('[data-am]');if(!b)return;aMode=b.dataset.am;selName='';renderAdmin()});
+$('pt').addEventListener('click',e=>{const d=e.target.closest('[data-dp]');if(d){const doc=allDocs.find(x=>x.id===d.dataset.dp);if(!doc)return;const ids=(doc.games||[]).filter(g=>modeOf(g)===aMode).map(g=>g.id);const nm=docName(doc),ml=aMode==='d'?'실전':'연습';askDel(`${nm}의 ${ml} 기록 삭제`,`${nm}의 ${ml} 기록 ${ids.length}판을 전부 지울게. ${aMode==='d'?'연습':'실전'} 기록은 그대로 둬.`,ids);return}
   const r=e.target.closest('[data-p]');if(!r)return;selName=selName===r.dataset.p?'':r.dataset.p;renderAdmin()});
 $('gt').addEventListener('click',e=>{const d=e.target.closest('[data-dg]');if(!d)return;const g=allGames().find(x=>x.id===d.dataset.dg);if(g)askDel('이 판 삭제',`${g.who}의 ${fmtT(g.t1)} 판(정답 ${g.answer})을 지울게.`,[g.id])});
 ['fq','fl','fr'].forEach(id=>$(id).addEventListener('input',renderAdmin));
@@ -99021,17 +99933,21 @@ document.querySelectorAll('[data-adm]').forEach(b=>b.onclick=openAdmin);
 $('aClose').onclick=()=>{$('admin').hidden=true};
 $('cfg').addEventListener('submit',async e=>{e.preventDefault();const t={5:+$('c5').value,6:+$('c6').value,7:+$('c7').value};
   if(Object.values(t).some(x=>!(x>=3&&x<=10))){$('cfgNote').textContent='3번에서 10번 사이로 정해 줘.';return}
-  try{await withTimeout(FB.set('config/main',{tries:t,updated:Date.now()}));tries=t;$('cfgNote').textContent='저장했어. 새로 시작하는 판부터 적용돼.'}catch(err){$('cfgNote').textContent='저장을 못 했어. 다시 눌러 줘.'}});
+  try{await withTimeout(FB.set('config/main',{tries:t,updated:Date.now()}));applyTries(t);$('cfgNote').textContent='저장했어. 새로 시작하는 판부터 적용돼.'}catch(err){$('cfgNote').textContent='저장을 못 했어. 다시 눌러 줘.'}});
 
+function applyTries(t){tries={...DEF,...t};
+  if(S&&!S.over&&!S.gs.length&&S.max!==maxOf(S.len)){S.max=maxOf(S.len);save();if(!$('game').hidden)renderAll()}
+  if(!$('pick').hidden)renderPick()}
 /* 계정 상태 */
-async function onUser(u){if(unsubAll){try{unsubAll()}catch(e){}unsubAll=null}$('admin').hidden=true;closeDlg();
+async function onUser(u){if(unsubAll){try{unsubAll()}catch(e){}unsubAll=null}if(unsubCfg){try{unsubCfg()}catch(e){}unsubCfg=null}$('admin').hidden=true;closeDlg();
   if(!u){uid=null;name='';email='';owner=false;myDoc=null;S=null;showScreen('login');$('gbtn').disabled=false;$('gbtn').querySelector('span').textContent='Google로 시작하기';return}
   uid=u.uid;email=u.email||'';owner=FB.isAdmin();document.querySelectorAll('[data-adm]').forEach(b=>b.hidden=!owner);
   $('gbtn').disabled=true;$('gbtn').querySelector('span').textContent='불러오는 중…';
   try{const c=await withTimeout(FB.get('config/main'));if(c&&c.tries)tries={...DEF,...c.tries}}catch(e){}
+  if(unsubCfg){try{unsubCfg()}catch(e){}}try{unsubCfg=FB.listenDoc('config/main',c=>{if(c&&c.tries)applyTries(c.tries)})}catch(e){unsubCfg=null}
   try{const m=await withTimeout(FB.get('plays/'+uid));myDoc={games:[],del:[],...(m||{})};if(!Array.isArray(myDoc.games))myDoc.games=[]}catch(e){myDoc={games:[],del:[]}}
   name=myDoc.name||'';if(ls.get('kd_pend_'+uid,[]).length)push();
-  if(!name){showScreen('setname');$('un').value='';$('un').focus()}else showPick()}
+  if(!name){showScreen('setname');$('un').value='';$('un').focus()}else showMode()}
 let booted=false;
 const unsplash=()=>{const sp=$('splash');if(sp)sp.hidden=true};
 window.__onUser=async u=>{booted=true;await onUser(u);unsplash()};
@@ -99064,7 +99980,8 @@ window.FB={
   get:async p=>{const s=await getDoc(doc(fs,p));return s.exists()?s.data():null},
   set:(p,d)=>setDoc(doc(fs,p),d),
   del:p=>deleteDoc(doc(fs,p)),
-  listen:(p,ok,bad)=>onSnapshot(collection(fs,p),s=>ok(s.docs.map(d=>({id:d.id,...d.data()}))),bad)
+  listen:(p,ok,bad)=>onSnapshot(collection(fs,p),s=>ok(s.docs.map(d=>({id:d.id,...d.data()}))),bad),
+  listenDoc:(p,ok)=>onSnapshot(doc(fs,p),s=>ok(s.exists()?s.data():null),()=>{})
 };
 onAuthStateChanged(auth,u=>window.__onUser&&window.__onUser(u));
 }catch(e){console.error(e);window.__fbFail&&window.__fbFail()}
