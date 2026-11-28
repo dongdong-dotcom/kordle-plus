@@ -99992,11 +99992,16 @@ $('pt').addEventListener('click',e=>{const d=e.target.closest('[data-dp]');if(d)
   const r=e.target.closest('[data-p]');if(!r)return;selName=selName===r.dataset.p?'':r.dataset.p;renderAdmin()});
 $('gt').addEventListener('click',e=>{const d=e.target.closest('[data-dg]');if(!d)return;const g=allGames().find(x=>x.id===d.dataset.dg);if(g)askDel('이 판 삭제',`${g.who}의 ${fmtT(g.t1)} 판${(!reveal&&g.mode==='d'&&g.day===dayNum())?'':`(정답 ${g.answer})`}을 지울게.`,[g.id])});
 ['fq','fl','fr'].forEach(id=>$(id).addEventListener('input',renderAdmin));
+let backfilled=false;
+async function backfillRanks(){if(backfilled||!owner)return;backfilled=true;let k=0;
+  for(const d of allDocs){const res=rankRes(d.games||[]);if(!Object.keys(res).length)continue;
+    try{await withTimeout(FB.set('ranks/'+d.id,{name:docName(d),res,updated:Date.now()}));k++}catch(e){backfilled=false;toast('랭킹을 못 채웠어. 규칙을 게시했는지 확인해 줘');return}}
+  if(k)toast(`${k}명의 실전 기록을 랭킹에 올렸어`)}
 function openAdmin(){if(!owner||!window.FB){toast('관리자만 볼 수 있어');return}if($('admin').hidden)reveal=false;if($('admin').hidden&&NAV!=='none'){try{history.pushState({s:'admin',m:MODE,n:S?S.len:0},'')}catch(e){}}$('admin').hidden=false;$('aClose').focus();
   ['c5','c6','c7'].forEach((id,i)=>$(id).value=maxOf(5+i));
   if(unsubAll){renderAdmin();return}$('kp').innerHTML='<div><b>…</b><span>불러오는 중</span></div>';
   let done=false;const tm=setTimeout(()=>{if(!done)$('kp').innerHTML='<div><b>!</b><span>기록을 못 불러왔어. 잠시 뒤 다시 열어 줘</span></div>'},10000);
-  try{unsubAll=FB.listen('plays',docs=>{done=true;clearTimeout(tm);allDocs=docs;renderAdmin()},()=>{done=true;clearTimeout(tm);unsubAll=null;$('kp').innerHTML='<div><b>!</b><span>기록을 읽을 권한이 없거나 연결이 끊겼어</span></div>'})}catch(e){unsubAll=null}}
+  try{unsubAll=FB.listen('plays',docs=>{done=true;clearTimeout(tm);allDocs=docs;renderAdmin();backfillRanks()},()=>{done=true;clearTimeout(tm);unsubAll=null;$('kp').innerHTML='<div><b>!</b><span>기록을 읽을 권한이 없거나 연결이 끊겼어</span></div>'})}catch(e){unsubAll=null}}
 document.querySelectorAll('[data-adm]').forEach(b=>b.onclick=openAdmin);
 $('aClose').onclick=()=>{if(history.state&&history.state.s==='admin')history.back();else $('admin').hidden=true};
 $('cfg').addEventListener('submit',async e=>{e.preventDefault();const t={5:+$('c5').value,6:+$('c6').value,7:+$('c7').value};
