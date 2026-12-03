@@ -177,6 +177,31 @@ td small{display:block;color:var(--mut);font-size:12px;font-weight:400}
 .dif.l0 .dots i.on{background:light-dark(#3f9478,#4fa688)}.dif.l1 .dots i.on{background:light-dark(#b38a1f,#c9a23a)}
 .dif.l2 .dots i.on{background:light-dark(#d06a2a,#de8247)}.dif.l3 .dots i.on{background:light-dark(#c0392b,#e0584a)}
 .dif .why{color:var(--mut);font-size:13px;width:100%;text-align:center}
+.hl{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:6px}
+.hl button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;min-height:44px}
+.hl button:hover{border-color:var(--ink)}
+.hd{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}.ha{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hr2{font-weight:700;font-variant-numeric:tabular-nums}
+.dl2{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap;color:#fff}
+.dl2.l0{background:light-dark(#3f9478,#3d8b72)}.dl2.l1{background:light-dark(#a37d17,#a8862e)}.dl2.l2{background:light-dark(#c25f22,#c46d36)}.dl2.l3{background:light-dark(#b8342a,#c94a3e)}
+.hmeta{color:var(--mut);margin-top:-4px}
+.hb{display:grid;gap:6px;margin:12px 0 4px}
+.hr{display:grid;grid-template-columns:3.8em repeat(var(--n),minmax(0,1fr));gap:5px;align-items:center}
+.hw{font-size:13px;font-weight:600;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hr i{aspect-ratio:1;display:grid;place-items:center;border-radius:7px;font-style:normal;font-weight:700;font-size:clamp(13px,3.6vw,18px);color:#fff;max-width:52px}
+.hr i.g{background:var(--g)}.hr i.y{background:var(--y)}.hr i.b{background:var(--b)}
+.rk-date{font-weight:700;font-size:15px;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+.rk-date[aria-expanded=true]{border-color:var(--ink)}
+.cal{border:1px solid var(--line);border-radius:12px;padding:10px;margin:6px 0 10px}
+.cal-h{display:flex;align-items:center;justify-content:space-between;gap:6px}.cal-h .ib:disabled{opacity:.3}
+.cal-h select{font:inherit;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:0 3px;background:var(--bg);color:var(--ink)}
+.cal-w,.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.cal-w span{font-size:12px;color:var(--mut);padding:6px 0 2px}.cal-w span:first-child{color:var(--red)}
+.cal-g button{position:relative;height:38px;border-radius:9px;font-size:14px;font-variant-numeric:tabular-nums}
+.cal-g button:hover:not(:disabled){background:var(--panel)}.cal-g button:disabled{opacity:.28}
+.cal-g button.td{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.cal-g button.has::after{content:'';position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--g)}
+.cal-g button.sel{background:var(--ink);color:var(--bg)}.cal-g button.sel::after{background:var(--bg)}
 .dstat{text-align:center;font-size:14px;color:var(--mut);margin:4px 0 0}.dstat b{color:var(--ink)}
 small.dl{display:block;font-size:11px;font-weight:600;color:var(--mut)}
 .lnk{justify-self:center;min-height:44px;font-size:15px;font-weight:600;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
@@ -120687,11 +120712,24 @@ function rankRowsToday(day,n){return (rankDocs||[]).map(d=>({id:d.id,name:d.name
 function rankRowsAll(n){return (rankDocs||[]).map(d=>{const rs=Object.values(d.res||{}).filter(r=>!n||r.n===n);const w=rs.filter(r=>r.w);
   return {id:d.id,name:d.name||'이름 없음',p:rs.length,w:w.length,avg:w.length?w.reduce((s,r)=>s+r.tr,0)/w.length:99}}).filter(x=>x.p)
   .sort((a,b)=>(b.w-a.w)||(a.avg-b.avg)||(b.p-a.p))}
-function showRank(opt={}){let tab=opt.tab||'today',day=opt.day||dayNum(),n=opt.n||(S&&S.mode==='d'?S.len:5),an=0;
+const FIRST_DAY=20785;
+function calHTML(sel,cy,cm,n){const today=dayNum();const first=Math.floor(Date.UTC(cy,cm,1)/DAYMS),days=new Date(Date.UTC(cy,cm+1,0)).getUTCDate(),wd=new Date(Date.UTC(cy,cm,1)).getUTCDay();
+  const has=new Set();(rankDocs||[]).forEach(d=>Object.values(d.res||{}).forEach(r=>{if(r.n===n)has.add(r.d)}));
+  const minM=(()=>{const t=new Date(FIRST_DAY*DAYMS);return t.getUTCFullYear()*12+t.getUTCMonth()})(),maxM=(()=>{const t=new Date(today*DAYMS);return t.getUTCFullYear()*12+t.getUTCMonth()})(),curM=cy*12+cm;
+  const yrs=[];for(let y=Math.floor(minM/12);y<=Math.floor(maxM/12);y++)yrs.push(y);
+  let cells='';for(let i=0;i<wd;i++)cells+='<span></span>';
+  for(let k=1;k<=days;k++){const d=first+k-1,off=d>today||d<FIRST_DAY;cells+=`<button type="button" data-cday="${d}" class="${d===sel?'sel':''}${d===today?' td':''}${has.has(d)?' has':''}" ${off?'disabled':''} aria-label="${cy}년 ${cm+1}월 ${k}일${has.has(d)?', 기록 있음':''}">${k}</button>`}
+  return `<div class="cal"><div class="cal-h"><button type="button" class="ib" id="cmPrev" aria-label="이전 달" ${curM<=minM?'disabled':''}><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <span><select id="cy" aria-label="년">${yrs.map(y=>`<option value="${y}" ${y===cy?'selected':''}>${y}년</option>`).join('')}</select><select id="cmo" aria-label="월">${Array.from({length:12},(_,i)=>i).filter(i=>{const v=cy*12+i;return v>=minM&&v<=maxM}).map(i=>`<option value="${i}" ${i===cm?'selected':''}>${i+1}월</option>`).join('')}</select></span>
+    <button type="button" class="ib" id="cmNext" aria-label="다음 달" ${curM>=maxM?'disabled':''}><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <div class="cal-w">${'일월화수목금토'.split('').map(x=>`<span>${x}</span>`).join('')}</div><div class="cal-g">${cells}</div><p class="note" style="margin:6px 0 0">점이 찍힌 날은 자모 ${n}개 기록이 있는 날이야.</p></div>`}
+function showRank(opt={}){let tab=opt.tab||'today',day=opt.day||dayNum(),n=opt.n||(S&&S.mode==='d'?S.len:5),an=0,calOpen=false,cy,cm;
+  const setCal=d=>{const t=new Date(d*DAYMS);cy=t.getUTCFullYear();cm=t.getUTCMonth()};setCal(day);
   const draw=()=>{const today=dayNum();let body='';
     if(rankDocs===null)body='<p class="empty">불러오는 중…</p>';
     else if(tab==='today'){const rows=rankRowsToday(day,n);
-      body=`<div class="rk-nav"><button type="button" class="ib" id="rkPrev" aria-label="전날"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b>${dayLabel(day)}${day===today?' 오늘':''}</b><button type="button" class="ib" id="rkNext" aria-label="다음 날" ${day>=today?'disabled':''}><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      body=`<div class="rk-nav"><button type="button" class="ib" id="rkPrev" aria-label="전날" ${day<=FIRST_DAY?'disabled':''}><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="rk-date" id="rkDate" aria-expanded="${calOpen}">📅 ${(()=>{const t=new Date(day*DAYMS);return `${t.getUTCFullYear()}년 ${t.getUTCMonth()+1}월 ${t.getUTCDate()}일`})()}${day===today?' (오늘)':''}</button><button type="button" class="ib" id="rkNext" aria-label="다음 날" ${day>=today?'disabled':''}><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      ${calOpen?calHTML(day,cy,cm,n):''}
       <div class="chips seg" style="display:inline-flex">${[5,6,7].map(k=>`<button type="button" data-rn="${k}" aria-pressed="${k===n}">자모 ${k}개</button>`).join('')}</div>
       ${rows.length?`<ol class="rk">${rows.map((x,i)=>`<li class="${x.id===uid?'me':''}"><span class="rk-i">${x.r.w?medal(rows.filter(y=>y.r.w).indexOf(x)):'–'}</span><span class="rk-n">${esc(x.name)}</span><span class="rk-v ${x.r.w?'ok':'no'}">${x.r.w?`${x.r.tr}/${x.r.mx}`:`X/${x.r.mx}`}</span><span class="rk-s">${fmtD(x.r.s*1000)}</span></li>`).join('')}</ol>`:`<p class="empty">${day===today?'아직 아무도 안 풀었어. 1등 해 봐!':'이날은 푼 사람이 없어.'}</p>`}
       <p class="note">시도 횟수가 적은 순, 같으면 빨리 푼 순이야.</p>`}
@@ -120702,7 +120740,11 @@ function showRank(opt={}){let tab=opt.tab||'today',day=opt.day||dayNum(),n=opt.n
     openDlg(`<h2 class="disp">실전 랭킹</h2><div class="chips seg" style="display:inline-flex">${[['today','날짜별'],['all','누적']].map(([k,l])=>`<button type="button" data-rt="${k}" aria-pressed="${k===tab}">${l}</button>`).join('')}</div>${body}`);
     const q=s=>$('dlg').querySelectorAll(s);
     q('[data-rt]').forEach(b=>b.onclick=()=>{tab=b.dataset.rt;draw()});q('[data-rn]').forEach(b=>b.onclick=()=>{n=+b.dataset.rn;draw()});q('[data-ra]').forEach(b=>b.onclick=()=>{an=+b.dataset.ra;draw()});
-    const p=$('rkPrev'),x=$('rkNext');if(p)p.onclick=()=>{day--;draw()};if(x)x.onclick=()=>{if(day<today){day++;draw()}}};
+    const p=$('rkPrev'),x=$('rkNext');if(p)p.onclick=()=>{if(day>FIRST_DAY){day--;setCal(day);draw()}};if(x)x.onclick=()=>{if(day<today){day++;setCal(day);draw()}};
+    const dt=$('rkDate');if(dt)dt.onclick=()=>{calOpen=!calOpen;setCal(day);draw()};
+    q("[data-cday]").forEach(b=>b.onclick=()=>{day=+b.dataset.cday;calOpen=false;draw()});
+    const mp=$('cmPrev'),mn=$('cmNext');if(mp)mp.onclick=()=>{cm--;if(cm<0){cm=11;cy--}draw()};if(mn)mn.onclick=()=>{cm++;if(cm>11){cm=0;cy++}draw()};
+    const sy=$('cy'),sm=$('cmo');if(sy)sy.onchange=()=>{cy=+sy.value;const t=new Date(dayNum()*DAYMS);if(cy*12+cm>t.getUTCFullYear()*12+t.getUTCMonth())cm=t.getUTCMonth();const f=new Date(FIRST_DAY*DAYMS);if(cy*12+cm<f.getUTCFullYear()*12+f.getUTCMonth())cm=f.getUTCMonth();draw()};if(sm)sm.onchange=()=>{cm=+sm.value;draw()}};
   rankDraw=draw;draw();
   startRanks()}
 let rankDraw=null;
@@ -120711,7 +120753,21 @@ function startRanks(){if(unsubRank||!window.FB)return;try{unsubRank=FB.listen('r
 function fillDstat(){const el=$('dstat');if(!el||!S||S.mode!=='d')return;if(rankDocs===null){el.textContent='다른 사람들 결과 불러오는 중…';return}
   const rs=(rankDocs||[]).map(d=>(d.res||{})[S.day+'-'+S.len]).filter(Boolean);const w=rs.filter(r=>r.w);
   el.innerHTML=rs.length?`${dayLabel(S.day)} 이 문제: <b>${rs.length}명</b> 중 <b>${w.length}명</b> 성공${w.length?` · 성공한 사람 평균 <b>${(w.reduce((s,r)=>s+r.tr,0)/w.length).toFixed(1)}번</b>`:''}`:'아직 이 문제를 푼 사람이 없어.'}
-function showStats(){let n=S?S.len:0,m=S?(S.mode==='d'?'d':'p'):MODE;const draw=()=>{openDlg(`<h2 class="disp">${esc(name)}의 기록</h2><div class="chips seg" style="display:inline-flex">${[['d','실전'],['p','연습']].map(([k,l])=>`<button type="button" data-sm="${k}" aria-pressed="${k===m}">${l}</button>`).join('')}</div><div class="chips seg" style="display:inline-flex">${[0,5,6,7].map(k=>`<button type="button" data-sn="${k}" aria-pressed="${k===n}">${k?k+'개':'전체'}</button>`).join('')}</div>${statsHTML(n,0,m)}<div class="acts"><button class="btn sec" type="button" id="toRank">🏆 실전 랭킹 보기</button></div>`);$('toRank').onclick=()=>showRank();
+function gameBoard(g){const n=g.len;return `<div class="hb" style="--n:${n}">${(g.gs||[]).map(x=>{const j=decomp(x.w)||[...' '.repeat(n)];const r=[...String(x.r||'')];
+  return `<div class="hr"><span class="hw">${esc(x.w)}</span>${j.map((c,i)=>`<i class="${r[i]==='g'?'g':r[i]==='y'?'y':'b'}">${esc(c)}</i>`).join('')}</div>`}).join('')||'<p class="empty">입력한 단어가 없어.</p>'}</div>`}
+function resTxt(g){return g.won?`<span class="ok">${g.tries}/${g.max}</span>`:g.gave?'<span class="no">포기</span>':`<span class="no">X/${g.max}</span>`}
+function whenTxt(g){return g.mode==='d'&&g.day?`${dayLabel(g.day)} 실전`:fmtT(g.t1||g.t0||0)}
+function showGame(g,back){openDlg(`<button type="button" class="back" id="hBack">← 기록으로</button>
+  <h2 class="disp">${esc(g.answer)}</h2><p class="hmeta">${whenTxt(g)} · 자모 ${g.len}개 · ${resTxt(g)}${g.t1&&g.t0?` · ${fmtD(g.t1-g.t0)}`:''}</p>
+  ${gameBoard(g)}${diffHTML(g.answer)}
+  ${g.mode==='d'&&g.day?`<div class="acts"><button class="btn sec" type="button" id="hRank">🏆 이날 랭킹 보기</button></div>`:''}`);
+  $('hBack').onclick=back;const r=$('hRank');if(r)r.onclick=()=>showRank({n:g.len,day:g.day})}
+function showStats(o={}){let n=o.n!=null?o.n:(S?S.len:0),m=o.m||(S?(S.mode==='d'?'d':'p'):MODE),lim=o.lim||15;const draw=()=>{
+  const list=myGames().filter(g=>g&&g.answer&&modeOf(g)===m&&(!n||g.len===n)).sort((a,b)=>(b.t1||0)-(a.t1||0));
+  const hist=list.length?`<h3 class="h3s">지난 판 <span class="note" style="font-weight:400">· 누르면 어떻게 풀었는지 다시 볼 수 있어</span></h3><ul class="hl">${list.slice(0,lim).map((g,i)=>{const d=diffOf(g.answer);
+    return `<li><button type="button" data-hg="${i}"><span class="hd">${whenTxt(g)}</span><b class="ha">${esc(g.answer)}</b><span class="dl2 l${d.lv}">${d.name}</span><span class="hr2">${resTxt(g)}</span></button></li>`}).join('')}</ul>${list.length>lim?`<button type="button" class="btn sec" id="hMore" style="width:100%">더 보기 (${list.length-lim}판 더)</button>`:''}`:'';
+  openDlg(`<h2 class="disp">${esc(name)}의 기록</h2><div class="chips seg" style="display:inline-flex">${[['d','실전'],['p','연습']].map(([k,l])=>`<button type="button" data-sm="${k}" aria-pressed="${k===m}">${l}</button>`).join('')}</div><div class="chips seg" style="display:inline-flex">${[0,5,6,7].map(k=>`<button type="button" data-sn="${k}" aria-pressed="${k===n}">${k?k+'개':'전체'}</button>`).join('')}</div>${statsHTML(n,0,m)}${hist}<div class="acts"><button class="btn sec" type="button" id="toRank">🏆 실전 랭킹 보기</button></div>`);$('toRank').onclick=()=>showRank();
+  $('dlg').querySelectorAll('[data-hg]').forEach(b=>b.onclick=()=>showGame(list[+b.dataset.hg],()=>showStats({n,m,lim})));const mo=$('hMore');if(mo)mo.onclick=()=>{lim+=30;draw()};
   $('dlg').querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{n=+b.dataset.sn;draw()});$('dlg').querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>{m=b.dataset.sm;draw()})};draw()}
 function showHelp(){const ex=decomp('사과'),ea=decomp('과자'),er=evalG(ex,ea);
   openDlg(`<h2 class="disp">이렇게 해</h2><p>명사를 자모 단위로 풀어서 맞히는 게임이야. 칸 수만큼 자모를 넣고 <b>입력</b>을 누르면 색으로 알려 줘.</p>
