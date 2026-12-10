@@ -120719,7 +120719,7 @@ window.addEventListener('popstate',e=>{const st=e.state;if(!uid||held||!st||!st.
     else if(st.s==='game'){setMode(st.m);startLen(st.n||5)}}finally{NAV='push'}});
 function statusChips(){const d=dayNum();return [5,6,7].map(n=>{const s=dailyState(n,d);return s.done?`<span class="${s.won?'ok':'no'}">${n}개 ${s.won?s.tries+'/'+s.max:'X/'+s.max}</span>`:s.going?`<span>${n}개 하는 중</span>`:`<span>${n}개 도전 전</span>`}).join('')}
 function renderMode(){}
-function showMode(){setTimeout(()=>showAchPending(),700);showScreen('mode');renderMode();const b=$('mode').querySelector('[data-mode]');if(b)b.focus()}
+function showMode(){setTimeout(loginReward,0);setTimeout(()=>showAchPending(),700);showScreen('mode');renderMode();const b=$('mode').querySelector('[data-mode]');if(b)b.focus()}
 function setMode(m){MODE=m;ls.set('kd_mode',m)}
 function renderPick(){const c=getSt('kd_cur');const ex={5:'사과',6:'연필',7:'고양이'};
   const D=MODE==='d',day=dayNum();
@@ -120785,7 +120785,7 @@ function push(){if(!window.FB||!uid)return;const me=uid;
 /* 실전 랭킹: ranks/{uid} 에 단어 없이 결과만 올림 */
 function rankRes(games){const r={};(games||[]).forEach(g=>{if(modeOf(g)==='d'&&g.day&&g.answer)r[g.day+'-'+g.len]={d:g.day,n:g.len,w:!!g.won,tr:g.tries,mx:g.max,s:Math.max(0,Math.round(((g.t1||0)-(g.t0||0))/1000)),t:g.t1||0,lv:diffOf(g.answer).lv,ny:!!g.won&&(g.gs||[]).every(x=>!String(x.r||'').includes('y'))}});return r}
 function syncRank(){if(!window.FB||!uid||!name)return;const me=uid,res=rankRes(myGames());
-  writing=writing.then(()=>withTimeout(FB.set('ranks/'+me,{name,res,updated:Date.now()}))).catch(()=>{})}
+  writing=writing.then(()=>withTimeout(FB.set('ranks/'+me,{name,res,ld:(myDoc&&Array.isArray(myDoc.login))?myDoc.login:[],updated:Date.now()}))).catch(()=>{})}
 function stats(n,m=MODE){const gs=myGames().filter(g=>modeOf(g)===m&&(!n||g.len===n));const win=gs.filter(g=>g.won);let cur=0,best=0;gs.forEach(g=>{if(g.won){cur++;best=Math.max(best,cur)}else cur=0});
   return {gs,n:gs.length,rate:gs.length?Math.round(win.length/gs.length*100):0,cur,best,win}}
 function statsHTML(n,hl,m=MODE){const s=stats(n,m),mx=n?(+tries[n]||DEF[n]):Math.max(...s.gs.map(g=>g.max),7);const cnt=Array.from({length:mx},(_,i)=>s.win.filter(g=>g.tries===i+1).length);const fail=s.n-s.win.length;const top=Math.max(1,...cnt,fail);
@@ -120796,9 +120796,13 @@ let lastResultId=null;
 let gpT=null;
 function goldPop(){if(!S||S.mode!=='d'||!S.won)return;const lv=diffOf(S.answer).lv,g=DAILY_G[lv]||3;
   const first=!(myDoc&&(myDoc.games||[]).some(x=>x&&x.mode==='d'&&x.id!==S.id));const tot=g+(first?WELCOME_G:0);
-  const el=$('gpop');el.innerHTML=`<div class="gp-big"><span class="coin" aria-hidden="true"></span>+${tot} 골드</div><div class="gp-s">${LVNAME[lv]} 단어 성공 보상 <b>${g}골드</b>${first?`<br>첫 실전 환영 보너스 <b>${WELCOME_G}골드</b>`:''}</div>`;
+  showGoldPop(tot,`${LVNAME[lv]} 단어 성공 보상 <b>${g}골드</b>${first?`<br>첫 실전 환영 보너스 <b>${WELCOME_G}골드</b>`:''}`)}
+function showGoldPop(tot,sub){const el=$('gpop');el.innerHTML=`<div class="gp-big"><span class="coin" aria-hidden="true"></span>+${tot} 골드</div><div class="gp-s">${sub}</div>`;
   el.hidden=false;el.classList.remove('off');void el.offsetWidth;el.classList.add('on');clearTimeout(gpT);
   const hide=()=>{el.classList.remove('on');el.classList.add('off');setTimeout(()=>{el.hidden=true;el.classList.remove('off')},300)};el.onclick=()=>{clearTimeout(gpT);hide()};gpT=setTimeout(hide,3200)}
+function loginReward(){if(!uid||!myDoc||held||!$('login').hidden||!$('setname').hidden)return;const td=dayNum(),L=Array.isArray(myDoc.login)?myDoc.login:[];if(L.includes(td))return;
+  const nl=[...L,td];myDoc.login=nl;saveMine({login:nl});syncRank();setTimeout(()=>showGoldPop(LOGIN_G,'오늘의 접속 보상 <b>'+LOGIN_G+'골드</b>'),600)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loginReward()});
 function showResult(){lastResultId=S.id;setTimeout(goldPop,250);const a=S.a.map(j=>`<div class="t ${S.won?'g':'b'}">${j}</div>`).join('');
   openDlg(`<h2 class="disp">${S.won?(S.gs.length<=2?'말도 안 돼!':S.gs.length<=4?'잘했어!':'아슬아슬 성공'):'아깝다'}</h2><p>정답은 <b>${esc(S.answer)}</b>${S.won?` · ${S.gs.length}번 만에`:''}</p><div class="ans">${a}</div>${diffHTML(S.answer)}${S.mode==='d'?'<p class="dstat" id="dstat"></p>':''}
   ${S.mode==='d'?`<div class="cdbox">다음 문제까지<span class="cd" data-cd></span></div>`:''}
@@ -120991,7 +120995,7 @@ const ACH=[
  {id:'t36',name:'3트 성공 · 자모 6개',rib:'3트 6',icon:'rows3',desc:'자모 6개 실전을 딱 3번째 시도에 맞힌 횟수',unit:'번',steps:[[3,0],[5,1],[10,2],[15,3],[25,4],[40,5],[60,6]],v:s=>s.tr3[6]},
  {id:'t37',name:'3트 성공 · 자모 7개',rib:'3트 7',icon:'rows3',desc:'자모 7개 실전을 딱 3번째 시도에 맞힌 횟수',unit:'번',steps:[[1,0],[2,1],[4,2],[6,3],[10,4],[16,5],[24,6]],v:s=>s.tr3[7]},
  {id:'owl',name:'올빼미',rib:'올빼미',icon:'moon',desc:'자정~새벽 1시 사이에 실전을 맞힌 날 수 (하루에 1번만 세)',unit:'일',hidden:true,steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.owl},
- {id:'noy',name:'노란색은 사치',rib:'노랑 금지',icon:'eye',desc:'노란 칸을 한 번도 안 띄우고 맞힌 횟수',unit:'번',hidden:true,steps:[[1,0],[3,1],[5,2],[10,3],[20,4],[35,5],[60,6]],v:s=>s.noy}];
+ {id:'noy',name:'노란색은 사치',rib:'노랑 금지',icon:'eye',desc:'노란 칸을 한 번도 안 띄우고 맞힌 횟수',unit:'번',hidden:true,steps:[[1,0],[3,1],[7,2],[10,3],[15,4],[25,5],[40,6]],v:s=>s.noy}];
 /* 날짜별 1등 · 퍼스트 블러드 (랭킹 점수판 전체로 계산, 1등은 지난 날만 확정) */
 let ACX=null,ACXsrc=null;
 function achCtx(){if(ACXsrc===rankDocs&&ACX)return ACX;const td=dayNum(),best={},first={};
@@ -121017,9 +121021,10 @@ function achState(a,S){const v=a.v(S);let tier=-1,gi=-1,next=null;
   return {v,cur:a.cur?a.cur(S):v,tier,gi,next,gold:a.steps.slice(0,gi+1).reduce((s,[,t])=>s+TGOLD[t],0)}}
 /* 골드: 기록에서 매번 계산 (첫 실전 환영 100 + 업적 + 실전 성공 보상 − 사용) */
 const WELCOME_G=100,DAILY_G=[3,4,5,6];
-function goldOf(d){const rs=Object.values((d&&d.res)||{}).filter(r=>r&&r.d);if(!rs.length)return {total:0,welcome:0,ach:0,daily:0,spent:0};
+const LOGIN_G=3;
+function goldOf(d){const rs=Object.values((d&&d.res)||{}).filter(r=>r&&r.d);const login=new Set(Array.isArray(d&&d.ld)?d.ld:[]).size*LOGIN_G;if(!rs.length)return {total:login,welcome:0,ach:0,daily:0,login,spent:0};
   const ach=achAll(d).reduce((s,x)=>s+(x.st.tier>=0?x.st.gold:0),0),daily=rs.reduce((s,r)=>s+(r.w?DAILY_G[r.lv!=null?r.lv:0]||3:0),0),spent=0;
-  return {total:WELCOME_G+ach+daily-spent,welcome:WELCOME_G,ach,daily,spent}}
+  return {total:WELCOME_G+ach+daily+login-spent,welcome:WELCOME_G,ach,daily,login,spent}}
 function achAll(d){const S=achStats(d);return ACH.map(a=>({a,st:achState(a,S)}))}
 function achBadge(a,st,size){const locked=st.tier<0;const t=locked?(st.next?st.next.t:a.steps[0][1]):st.tier;
   const icon=locked&&a.hidden?'q':a.icon,lab=locked&&a.hidden?'???':a.rib;return badgeSVG(t,icon,lab,{locked,num:achNum(a)})}
@@ -121069,6 +121074,9 @@ function showAchPending(){if(!achPending&&!patchPending)return;if(held||!$('logi
 
 /* 패치 내역 (맨 위가 최신) */
 const PATCHES=[
+ {v:'2.3',d:'2026-12-11',t:'일일 접속 보상',it:[
+  '하루에 한 번 사이트에 들어오면 <b>접속 보상 3골드</b>를 받아',
+  '보유 골드 내역에 접속 보상이 따로 나와']},
  {v:'2.2',d:'2026-12-11',t:'밸런스 패치',it:[
   '실전을 맞히면 받은 <b>골드</b>가 팝업으로 떠',
   {s:'<b>2트 성공</b> 기준 조정',d:'자모 5·6개는 1·2·4·6·10·16·24번, 자모 7개는 골드 등급부터 2·3·5·8·12번'},
@@ -121160,8 +121168,8 @@ function showTierInfo(){openDlg(`<h2 class="disp">등급 설명</h2>
 function goldBox(d){const g=goldOf(d||{res:{}});return `<button type="button" class="gbox" id="goldBtn"><span class="gl">보유 골드</span><span class="gv">${coinTag(g.total.toLocaleString())}</span><span class="gh">내역 보기 ›</span></button>`}
 function showGold(){const d=(rankDocs||[]).find(x=>x.id===uid);const g=goldOf(d||{res:{}});
   openDlg(`<h2 class="disp">보유 골드</h2><p class="gbig">${coinTag(g.total.toLocaleString())}</p>
-  <ul class="gl2"><li><span>🎉 첫 실전 환영 골드</span>${coinTag(g.welcome)}</li><li><span>🏅 업적 보상</span>${coinTag(g.ach)}</li><li><span>📅 실전 성공 보상</span>${coinTag(g.daily)}</li>${g.spent?`<li><span>🛒 사용</span><span class="gold">−${g.spent}</span></li>`:''}</ul>
-  <p class="note">실전을 맞힐 때마다 단어 난이도에 따라 쉬움 3, 보통 4, 어려움 5, 매우 어려움 6골드를 받아. 업적 등급이 오를 때마다 그 등급의 골드도 들어와. 골드는 다음 업데이트의 상점에서 스킨을 사는 데 쓸 수 있어. 보유 골드는 나만 볼 수 있어.</p>`)}
+  <ul class="gl2"><li><span>🎉 첫 실전 환영 골드</span>${coinTag(g.welcome)}</li><li><span>🏅 업적 보상</span>${coinTag(g.ach)}</li><li><span>📅 실전 성공 보상</span>${coinTag(g.daily)}</li><li><span>🗓 일일 접속 보상</span>${coinTag(g.login)}</li>${g.spent?`<li><span>🛒 사용</span><span class="gold">−${g.spent}</span></li>`:''}</ul>
+  <p class="note">하루에 한 번 사이트에 들어오면 접속 보상으로 3골드를 받아. 실전을 맞힐 때마다 단어 난이도에 따라 쉬움 3, 보통 4, 어려움 5, 매우 어려움 6골드를 받아. 업적 등급이 오를 때마다 그 등급의 골드도 들어와. 골드는 다음 업데이트의 상점에서 스킨을 사는 데 쓸 수 있어. 보유 골드는 나만 볼 수 있어.</p>`)}
 function profileHTML(id,mine){const d=(rankDocs||[]).find(x=>x.id===id);const x=pstat(d||{id,name:mine?name:'',res:{}});if(mine&&name)x.name=name;
   const L=psorted('solved');const rank=L.findIndex(y=>y.id===id)+1;
   const bar=n=>{const b=x.by[n],r=b.p?Math.round(b.w/b.p*100):0;return `<div class="lr"><span>자모 ${n}개</span><i><b style="width:${r}%"></b></i><em>${b.p?r+'%':'–'}</em><small>${b.w}/${b.p}</small></div>`};
@@ -121259,7 +121267,7 @@ async function delGames(ids){const set=new Set(ids);const docs=allDocs.filter(d=
   for(const d of docs){const ref='plays/'+d.id;const m=(await withTimeout(FB.get(ref)))||{};const gs=Array.isArray(m.games)?m.games:[];
     const rm=gs.filter(g=>set.has(g.id)).map(g=>g.id);if(!rm.length)continue;const out={...m,games:gs.filter(g=>!set.has(g.id)),del:[...(Array.isArray(m.del)?m.del:[]),...rm].slice(-3000),updated:Date.now()};
     await withTimeout(FB.set(ref,out));d.games=out.games;if(d.id===uid)myDoc=out;
-    try{const rk=(await withTimeout(FB.get('ranks/'+d.id)))||{};await withTimeout(FB.set('ranks/'+d.id,{name:rk.name||docName(d),res:rankRes(out.games),updated:Date.now()}))}catch(e){}}
+    try{const rk=(await withTimeout(FB.get('ranks/'+d.id)))||{};await withTimeout(FB.set('ranks/'+d.id,{name:rk.name||docName(d),res:rankRes(out.games),ld:Array.isArray(out.login)?out.login:(rk.ld||[]),updated:Date.now()}))}catch(e){}}
   renderAdmin()}
 function askDel(title,body,ids){openDlg(`<h2 class="disp"></h2><p class="db"></p><p class="note" style="margin-bottom:14px">지우면 되돌릴 수 없어.</p><div class="acts"><button class="btn sec" type="button" data-close>취소</button><button class="btn danger" type="button" id="dok">삭제</button></div>`);
   $('dlg').querySelector('h2').textContent=title;$('dlg').querySelector('.db').textContent=body;
@@ -121300,7 +121308,7 @@ $('gt').addEventListener('click',e=>{const d=e.target.closest('[data-dg]');if(!d
 let backfilled=false;
 async function backfillRanks(){if(backfilled||!owner)return;backfilled=true;let k=0;
   for(const d of allDocs){const res=rankRes(d.games||[]);if(!Object.keys(res).length)continue;
-    try{await withTimeout(FB.set('ranks/'+d.id,{name:docName(d),res,updated:Date.now()}));k++}catch(e){backfilled=false;toast('랭킹을 못 채웠어. 규칙을 게시했는지 확인해 줘');return}}
+    try{await withTimeout(FB.set('ranks/'+d.id,{name:docName(d),res,ld:Array.isArray(d.login)?d.login:[],updated:Date.now()}));k++}catch(e){backfilled=false;toast('랭킹을 못 채웠어. 규칙을 게시했는지 확인해 줘');return}}
   if(k)toast(`${k}명의 실전 기록을 랭킹에 올렸어`)}
 function openAdmin(){if(!owner||!window.FB){toast('관리자만 볼 수 있어');return}if($('admin').hidden)reveal=false;if($('admin').hidden&&NAV!=='none'){try{history.pushState({s:'admin',m:MODE,n:S?S.len:0},'')}catch(e){}}$('admin').hidden=false;$('aClose').focus();
   ['c5','c6','c7'].forEach((id,i)=>$(id).value=maxOf(5+i));
