@@ -215,7 +215,8 @@ td small{display:block;color:var(--mut);font-size:12px;font-weight:400}
 .pcard{border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 .pc-h{display:flex;align-items:center;gap:14px}
 .pc-av{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:26px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--g),light-dark(#2b6e59,#2f7a62));flex:none}
-.pc-n{font-size:24px;font-weight:800;line-height:1.2}.pc-r{color:var(--mut);font-size:14px;margin-top:3px}.pc-r b{color:var(--ink)}
+.pc-n{font-size:24px;font-weight:800;line-height:1.2;display:flex;align-items:center;min-width:0}.pc-n .pn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pc-n .pn.pn-s{font-size:.86em}.pc-n .pn.pn-xs{font-size:.76em}.pc-h>div:last-child{min-width:0}.pc-r{color:var(--mut);font-size:14px;margin-top:3px}.pc-r b{color:var(--ink)}
 .pc-nums{margin:14px 0 4px}
 .lrs{display:grid;gap:8px}.lr{display:grid;grid-template-columns:5em minmax(0,1fr) 3em 3.4em;gap:8px;align-items:center;font-size:14px}
 .lr i{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.lr i b{display:block;height:100%;background:var(--g);border-radius:99px}
@@ -249,6 +250,11 @@ td small{display:block;color:var(--mut);font-size:12px;font-weight:400}
 .coin::after{content:'';position:absolute;top:-30%;left:-70%;width:45%;height:160%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform:rotate(25deg);animation:coinsh 2.8s ease-in-out infinite}
 @keyframes coinsh{0%,55%{left:-70%}85%,100%{left:130%}}
 @media(prefers-reduced-motion:reduce){.coin::after{animation:none;display:none}}
+.gbox{display:flex;align-items:center;gap:10px;width:100%;margin:14px 0 2px;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,#e6a412 45%,var(--line));background:color-mix(in srgb,#ffd23a 10%,transparent);text-align:left}
+.gbox:hover{border-color:#e6a412}.gbox .gl{font-size:14px;color:var(--mut);font-weight:600}.gbox .gv{font-size:22px}.gbox .gh{margin-left:auto;font-size:13px;color:var(--mut)}
+.gbig{font-size:34px;margin:6px 0 10px}
+.gl2{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}.gl2 li{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+.mgold{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px 10px;margin-bottom:4px;border-bottom:1px solid var(--line);font-weight:700}.mgold:empty{display:none}
 .tinfo{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
 .tinfo li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;padding:4px 12px 4px 4px;border:1px solid var(--line);border-radius:12px}
 .ti-t{display:grid}.ti-t b{font-size:16px}.ti-t small{color:var(--mut);font-size:13px}
@@ -298,6 +304,7 @@ small.dl{display:block;font-size:11px;font-weight:600;color:var(--mut)}
 .rk-v{font-weight:700;font-variant-numeric:tabular-nums}.rk-v small{color:var(--mut);font-weight:500}
 .rk-s{color:var(--mut);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
 .rk-nav{display:flex;align-items:center;gap:6px;margin:4px 0}.rk-nav b{min-width:5em;text-align:center}.rk-nav .ib:disabled{opacity:.3}
+.mute{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin:10px 0 2px;cursor:pointer}.mute input{width:18px;height:18px}
 .rsl{display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;cursor:pointer}
 .rsl input{width:18px;height:18px}
 .tdh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:12px}
@@ -343,7 +350,7 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
     <h2 class="disp">게임에서 쓸 이름을 정해 줘</h2>
     <p class="sub2">기록이랑 친구들 화면에 이 이름이 보여. 다른 사람이 쓰는 이름은 못 써.</p>
     <label for="un" class="lb" style="font-weight:600;font-size:15px">사용자 이름</label>
-    <input class="inp" id="un" maxlength="10" placeholder="예: 동동">
+    <input class="inp" id="un" maxlength="10" placeholder="예: 동동 (2~10자)">
     <p class="err" id="unerr"></p>
     <button class="btn" type="submit">시작하기</button>
   </form>
@@ -404,6 +411,7 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
 </section>
 
 <div class="menu" id="menu" role="menu" hidden>
+  <div class="mgold" id="mgold"></div>
   <button type="button" role="menuitem" data-go="rank"><span>🏆</span>실전 랭킹</button>
   <button type="button" role="menuitem" data-go="people"><span>👥</span>플레이어</button>
   <button type="button" role="menuitem" data-go="me"><span>🙂</span>내 프로필</button>
@@ -120698,7 +120706,7 @@ window.addEventListener('popstate',e=>{const st=e.state;if(!uid||held||!st||!st.
     else if(st.s==='game'){setMode(st.m);startLen(st.n||5)}}finally{NAV='push'}});
 function statusChips(){const d=dayNum();return [5,6,7].map(n=>{const s=dailyState(n,d);return s.done?`<span class="${s.won?'ok':'no'}">${n}개 ${s.won?s.tries+'/'+s.max:'X/'+s.max}</span>`:s.going?`<span>${n}개 하는 중</span>`:`<span>${n}개 도전 전</span>`}).join('')}
 function renderMode(){}
-function showMode(){showScreen('mode');renderMode();const b=$('mode').querySelector('[data-mode]');if(b)b.focus()}
+function showMode(){setTimeout(()=>showAchPending(),700);showScreen('mode');renderMode();const b=$('mode').querySelector('[data-mode]');if(b)b.focus()}
 function setMode(m){MODE=m;ls.set('kd_mode',m)}
 function renderPick(){const c=getSt('kd_cur');const ex={5:'사과',6:'연필',7:'고양이'};
   const D=MODE==='d',day=dayNum();
@@ -120927,25 +120935,25 @@ ${opt.locked?'':holoLayer(id)}<g transform="translate(60 56) scale(.78)">${bEmbl
 /* ===== 업적 정의 (전부 실전 기준) ===== */
 /* steps: [기준값, 등급(0 브론즈 ~ 6 레전드)] · lower:true 는 작을수록 좋은 값(초) */
 const ACH=[
- {id:'att',name:'연속 출석',rib:'연속 출석',icon:'cal',desc:'실전을 며칠 연속으로 풀었는지 (최고 기록)',unit:'일',steps:[[3,0],[7,1],[14,2],[30,3],[60,4],[100,5],[200,6]],v:s=>s.bestAtt},
+ {id:'att',name:'연속 출석',rib:'연속 출석',icon:'cal',desc:'실전을 며칠 연속으로 풀었는지 (최고 기록)',unit:'일',steps:[[3,0],[7,1],[14,2],[30,3],[60,4],[100,5],[200,6]],v:s=>s.bestAtt,cur:s=>s.att},
  {id:'solved',name:'푼 문제',rib:'푼 문제',icon:'tile',desc:'실전에서 맞힌 문제 수',unit:'문제',steps:[[10,0],[30,1],[60,2],[100,3],[200,4],[400,5],[700,6]],v:s=>s.solved},
- {id:'sk5',name:'연속 성공 · 자모 5개',rib:'연속 성공 5',icon:'flame',desc:'자모 5개 실전을 몇 번 연속으로 맞혔는지 (최고 기록). 중간에 안 푼 날이 있어도 이어져.',unit:'번',steps:[[3,0],[5,1],[10,2],[15,3],[25,4],[40,5],[60,6]],v:s=>s.sk[5]},
- {id:'sk6',name:'연속 성공 · 자모 6개',rib:'연속 성공 6',icon:'flame',desc:'자모 6개 실전을 몇 번 연속으로 맞혔는지 (최고 기록). 중간에 안 푼 날이 있어도 이어져.',unit:'번',steps:[[3,0],[5,1],[10,2],[15,3],[25,4],[40,5],[60,6]],v:s=>s.sk[6]},
- {id:'sk7',name:'연속 성공 · 자모 7개',rib:'연속 성공 7',icon:'flame',desc:'자모 7개 실전을 몇 번 연속으로 맞혔는지 (최고 기록). 중간에 안 푼 날이 있어도 이어져.',unit:'번',steps:[[3,0],[5,1],[10,2],[15,3],[25,4],[40,5],[60,6]],v:s=>s.sk[7]},
+ {id:'sk5',name:'연속 성공 · 자모 5개',rib:'연속 성공 5',icon:'flame',desc:'자모 5개 실전을 몇 번 연속으로 맞혔는지 (최고 기록). 중간에 안 푼 날이 있어도 이어져.',unit:'번',steps:[[3,0],[5,1],[10,2],[15,3],[25,4],[40,5],[60,6]],v:s=>s.sk[5],cur:s=>s.skc[5]},
+ {id:'sk6',name:'연속 성공 · 자모 6개',rib:'연속 성공 6',icon:'flame',desc:'자모 6개 실전을 몇 번 연속으로 맞혔는지 (최고 기록). 중간에 안 푼 날이 있어도 이어져.',unit:'번',steps:[[3,0],[5,1],[10,2],[15,3],[25,4],[40,5],[60,6]],v:s=>s.sk[6],cur:s=>s.skc[6]},
+ {id:'sk7',name:'연속 성공 · 자모 7개',rib:'연속 성공 7',icon:'flame',desc:'자모 7개 실전을 몇 번 연속으로 맞혔는지 (최고 기록). 중간에 안 푼 날이 있어도 이어져.',unit:'번',steps:[[3,0],[5,1],[10,2],[15,3],[25,4],[40,5],[60,6]],v:s=>s.sk[7],cur:s=>s.skc[7]},
  {id:'sp5',name:'번개 손 · 자모 5개',rib:'속도 5',icon:'bolt',desc:'자모 5개 실전을 빨리 맞힌 최고 기록',unit:'초',lower:true,steps:[[60,0],[30,1],[20,2],[10,4]],v:s=>s.sp[5]},
  {id:'sp6',name:'번개 손 · 자모 6개',rib:'속도 6',icon:'bolt',desc:'자모 6개 실전을 빨리 맞힌 최고 기록',unit:'초',lower:true,steps:[[60,1],[30,2],[20,3],[10,5]],v:s=>s.sp[6]},
  {id:'sp7',name:'번개 손 · 자모 7개',rib:'속도 7',icon:'bolt',desc:'자모 7개 실전을 빨리 맞힌 최고 기록',unit:'초',lower:true,steps:[[60,2],[30,3],[20,4],[10,6]],v:s=>s.sp[7]},
- {id:'w5',name:'1등 · 자모 5개',rib:'1등 5',icon:'crown',desc:'자모 5개 날짜별 랭킹 1등 횟수 (그날이 끝나야 확정)',unit:'번',steps:[[1,0],[3,1],[5,2],[10,3],[20,4],[40,5],[70,6]],v:s=>s.win1[5]},
- {id:'w6',name:'1등 · 자모 6개',rib:'1등 6',icon:'crown',desc:'자모 6개 날짜별 랭킹 1등 횟수 (그날이 끝나야 확정)',unit:'번',steps:[[1,0],[3,1],[5,2],[10,3],[20,4],[40,5],[70,6]],v:s=>s.win1[6]},
- {id:'w7',name:'1등 · 자모 7개',rib:'1등 7',icon:'crown',desc:'자모 7개 날짜별 랭킹 1등 횟수 (그날이 끝나야 확정)',unit:'번',steps:[[1,0],[3,1],[5,2],[10,3],[20,4],[40,5],[70,6]],v:s=>s.win1[7]},
- {id:'ws5',name:'연속 1등 · 자모 5개',rib:'연속 1등 5',icon:'crowns',desc:'자모 5개에서 며칠 연속 1등을 했는지 (최고 기록)',unit:'일',steps:[[2,0],[3,1],[5,2],[7,3],[10,4],[15,5],[20,6]],v:s=>s.win1s[5]},
- {id:'ws6',name:'연속 1등 · 자모 6개',rib:'연속 1등 6',icon:'crowns',desc:'자모 6개에서 며칠 연속 1등을 했는지 (최고 기록)',unit:'일',steps:[[2,0],[3,1],[5,2],[7,3],[10,4],[15,5],[20,6]],v:s=>s.win1s[6]},
- {id:'ws7',name:'연속 1등 · 자모 7개',rib:'연속 1등 7',icon:'crowns',desc:'자모 7개에서 며칠 연속 1등을 했는지 (최고 기록)',unit:'일',steps:[[2,0],[3,1],[5,2],[7,3],[10,4],[15,5],[20,6]],v:s=>s.win1s[7]},
+ {id:'w5',name:'1등 · 자모 5개',rib:'1등 5',icon:'crown',desc:'자모 5개 날짜별 랭킹 1등 횟수 (그날이 끝나야 확정)',unit:'번',steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.win1[5]},
+ {id:'w6',name:'1등 · 자모 6개',rib:'1등 6',icon:'crown',desc:'자모 6개 날짜별 랭킹 1등 횟수 (그날이 끝나야 확정)',unit:'번',steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.win1[6]},
+ {id:'w7',name:'1등 · 자모 7개',rib:'1등 7',icon:'crown',desc:'자모 7개 날짜별 랭킹 1등 횟수 (그날이 끝나야 확정)',unit:'번',steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.win1[7]},
+ {id:'ws5',name:'연속 1등 · 자모 5개',rib:'연속 1등 5',icon:'crowns',desc:'자모 5개에서 며칠 연속 1등을 했는지 (최고 기록)',unit:'일',steps:[[2,0],[3,1],[5,2],[7,3],[10,4],[15,5],[20,6]],v:s=>s.win1s[5],cur:s=>s.win1c[5]},
+ {id:'ws6',name:'연속 1등 · 자모 6개',rib:'연속 1등 6',icon:'crowns',desc:'자모 6개에서 며칠 연속 1등을 했는지 (최고 기록)',unit:'일',steps:[[2,0],[3,1],[5,2],[7,3],[10,4],[15,5],[20,6]],v:s=>s.win1s[6],cur:s=>s.win1c[6]},
+ {id:'ws7',name:'연속 1등 · 자모 7개',rib:'연속 1등 7',icon:'crowns',desc:'자모 7개에서 며칠 연속 1등을 했는지 (최고 기록)',unit:'일',steps:[[2,0],[3,1],[5,2],[7,3],[10,4],[15,5],[20,6]],v:s=>s.win1s[7],cur:s=>s.win1c[7]},
  {id:'lv0',name:'쉬움 단어 정복',rib:'쉬움',icon:'leaf',desc:'난이도 쉬움 단어를 맞힌 수',unit:'개',steps:[[10,0],[30,1],[60,2],[100,3],[150,4],[250,5],[400,6]],v:s=>s.lv[0]},
  {id:'lv1',name:'보통 단어 정복',rib:'보통',icon:'tile',desc:'난이도 보통 단어를 맞힌 수',unit:'개',steps:[[10,0],[30,1],[60,2],[100,3],[150,4],[250,5],[400,6]],v:s=>s.lv[1]},
  {id:'lv2',name:'어려움 단어 정복',rib:'어려움',icon:'mountain',desc:'난이도 어려움 단어를 맞힌 수',unit:'개',steps:[[5,0],[15,1],[30,2],[50,3],[80,4],[130,5],[200,6]],v:s=>s.lv[2]},
  {id:'lv3',name:'매우 어려움 단어 정복',rib:'매우 어려움',icon:'gem',desc:'난이도 매우 어려움 단어를 맞힌 수',unit:'개',steps:[[1,0],[5,1],[10,2],[20,3],[35,4],[60,5],[100,6]],v:s=>s.lv[3]},
- {id:'clutch',name:'클러치',rib:'클러치',icon:'hg',desc:'마지막 기회에 맞힌 횟수',unit:'번',steps:[[1,0],[5,1],[10,2],[20,3],[35,4],[60,5],[100,6]],v:s=>s.clutch},
+ {id:'clutch',name:'클러치',rib:'클러치',icon:'hg',desc:'마지막 기회에 맞힌 횟수',unit:'번',steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.clutch},
  {id:'allc',name:'올클리어',rib:'올클리어',icon:'tiles',desc:'하루에 자모 5·6·7개를 전부 맞힌 날 수',unit:'일',steps:[[1,0],[5,1],[10,2],[20,3],[35,4],[60,5],[100,6]],v:s=>s.allc},
  {id:'fb',name:'퍼스트 블러드',rib:'퍼스트',icon:'flag',desc:'자정 이후 그 문제를 가장 먼저 맞힌 횟수',unit:'번',steps:[[1,0],[3,1],[5,2],[10,3],[20,4],[40,5],[70,6]],v:s=>s.fb},
  {id:'perf',name:'퍼펙트 데이',rib:'퍼펙트',icon:'star',desc:'하루에 자모 5·6·7개를 전부 3번 이내로 맞힌 날 수',unit:'일',steps:[[1,2],[3,3],[5,4],[10,5],[20,6]],v:s=>s.perf},
@@ -120960,21 +120968,26 @@ function achCtx(){if(ACXsrc===rankDocs&&ACX)return ACX;const td=dayNum(),best={}
     const f=first[k];if(r.t&&(!f||r.t<f.t))first[k]={id:d.id,t:r.t}}));
   ACXsrc=rankDocs;return ACX={best,first}}
 function achStats(d){const rs=Object.values((d&&d.res)||{}).filter(r=>r&&r.d),x=pstat(d||{res:{}}),C=achCtx();
-  const sp={5:null,6:null,7:null},win1={5:0,6:0,7:0},win1s={5:0,6:0,7:0},sk={5:0,6:0,7:0},lv={0:0,1:0,2:0,3:0};
-  [5,6,7].forEach(n=>{let c=0;rs.filter(r=>r.n===n).sort((a,b)=>(a.d-b.d)||((a.t||0)-(b.t||0))).forEach(r=>{c=r.w?c+1:0;sk[n]=Math.max(sk[n],c)})});let clutch=0,fb=0,one=0,owl=0,noy=0;const byDay={};
+  const sp={5:null,6:null,7:null},win1={5:0,6:0,7:0},win1s={5:0,6:0,7:0},sk={5:0,6:0,7:0},skc={5:0,6:0,7:0},win1c={5:0,6:0,7:0},lv={0:0,1:0,2:0,3:0};
+  [5,6,7].forEach(n=>{let c=0;rs.filter(r=>r.n===n).sort((a,b)=>(a.d-b.d)||((a.t||0)-(b.t||0))).forEach(r=>{c=r.w?c+1:0;sk[n]=Math.max(sk[n],c)});skc[n]=c});let clutch=0,fb=0,one=0,owl=0,noy=0;const byDay={};
   rs.forEach(r=>{(byDay[r.d]=byDay[r.d]||{})[r.n]=r;if(!r.w)return;
     if(r.s>0&&(sp[r.n]===null||r.s<sp[r.n]))sp[r.n]=r.s;if(r.lv!=null&&lv[r.lv]!=null)lv[r.lv]++;
     if(r.tr===r.mx&&r.mx>1)clutch++;if(r.tr===1)one++;if(r.ny)noy++;
     if(r.t){const h=new Date(r.t+KST).getUTCHours();if(h===0)owl++}
     const k=r.d+'-'+r.n;if(C.first[k]&&C.first[k].id===d.id)fb++});
   [5,6,7].forEach(n=>{const ds=Object.keys(C.best).filter(k=>k.endsWith('-'+n)&&C.best[k].id===d.id).map(k=>+k.split('-')[0]).sort((a,b)=>a-b);
-    win1[n]=ds.length;let run=0,bst=0,prev=null;ds.forEach(v=>{run=prev!==null&&v===prev+1?run+1:1;bst=Math.max(bst,run);prev=v});win1s[n]=bst});
+    win1[n]=ds.length;let run=0,bst=0,prev=null;ds.forEach(v=>{run=prev!==null&&v===prev+1?run+1:1;bst=Math.max(bst,run);prev=v});win1s[n]=bst;win1c[n]=prev===dayNum()-1?run:0});
   let allc=0,perf=0;Object.values(byDay).forEach(m=>{if([5,6,7].every(n=>m[n]&&m[n].w)){allc++;if([5,6,7].every(n=>m[n].tr<=3))perf++}});
-  return {...x,sp,win1,win1s,sk,lv,clutch,allc,fb,one,perf,owl,noy}}
+  return {...x,sp,win1,win1s,win1c,sk,skc,lv,clutch,allc,fb,one,perf,owl,noy}}
 /* 업적별 진행 상황 */
 function achState(a,S){const v=a.v(S);let tier=-1,gi=-1,next=null;
   a.steps.forEach(([th,t],i)=>{const ok=v!=null&&(a.lower?v<=th:v>=th);if(ok){tier=t;gi=i}else if(!next)next={th,t,i}});
-  return {v,tier,gi,next,gold:a.steps.slice(0,gi+1).reduce((s,[,t])=>s+TGOLD[t],0)}}
+  return {v,cur:a.cur?a.cur(S):v,tier,gi,next,gold:a.steps.slice(0,gi+1).reduce((s,[,t])=>s+TGOLD[t],0)}}
+/* 골드: 기록에서 매번 계산 (첫 실전 환영 100 + 업적 + 실전 성공 보상 − 사용) */
+const WELCOME_G=100,DAILY_G=[3,4,5,6];
+function goldOf(d){const rs=Object.values((d&&d.res)||{}).filter(r=>r&&r.d);if(!rs.length)return {total:0,welcome:0,ach:0,daily:0,spent:0};
+  const ach=achAll(d).reduce((s,x)=>s+(x.st.tier>=0?x.st.gold:0),0),daily=rs.reduce((s,r)=>s+(r.w?DAILY_G[r.lv!=null?r.lv:0]||3:0),0),spent=0;
+  return {total:WELCOME_G+ach+daily-spent,welcome:WELCOME_G,ach,daily,spent}}
 function achAll(d){const S=achStats(d);return ACH.map(a=>({a,st:achState(a,S)}))}
 function achBadge(a,st,size){const locked=st.tier<0;const t=locked?(st.next?st.next.t:a.steps[0][1]):st.tier;
   const icon=locked&&a.hidden?'q':a.icon,lab=locked&&a.hidden?'???':a.rib;return badgeSVG(t,icon,lab,{locked})}
@@ -120986,28 +120999,41 @@ function achGrid(id,mine){const d=(rankDocs||[]).find(x=>x.id===id)||{id,res:{}}
 function fmtV(a,v){if(v==null)return '–';return a.lower?`${v}초`:`${v}${a.unit}`}
 function showAch(aid,who,back){const a=ACH.find(x=>x.id===aid);const d=(rankDocs||[]).find(x=>x.id===who)||{id:who,res:{}};const st=achState(a,achStats(d));
   const hid=a.hidden&&st.tier<0;const me=who===uid;
-  let prog='';if(!hid){if(st.next){const cur=st.v==null?0:st.v;const pct=a.lower?(st.v==null?0:Math.max(0,Math.min(100,Math.round(st.next.th/Math.max(st.next.th,cur)*100)))):Math.min(100,Math.round(cur/st.next.th*100));
-      prog=`<div class="apg"><div class="apg-t"><span>다음 등급 <b>${TIERS[st.next.t][0]}</b></span><span>${a.lower?`최고 ${fmtV(a,st.v)} → 목표 ${st.next.th}초 이내`:`<b>${cur}</b> / ${st.next.th}${a.unit}`}</span></div><div class="pg"><b style="width:${pct}%"></b></div></div>`}
+  let prog='';if(!hid){if(st.next){const cur=a.cur?(st.cur||0):(st.v==null?0:st.v);const pct=a.lower?(st.v==null?0:Math.max(0,Math.min(100,Math.round(st.next.th/Math.max(st.next.th,cur)*100)))):Math.min(100,Math.round(cur/st.next.th*100));
+      prog=`<div class="apg"><div class="apg-t"><span>다음 등급 <b>${TIERS[st.next.t][0]}</b></span><span>${a.lower?`최고 ${fmtV(a,st.v)} → 목표 ${st.next.th}초 이내`:a.cur?`지금 연속 <b>${cur}</b> / ${st.next.th}${a.unit}`:`<b>${cur}</b> / ${st.next.th}${a.unit}`}</span></div><div class="pg"><b style="width:${pct}%"></b></div></div>`}
     else prog=`<p class="adone">🎉 최고 등급까지 다 땄어!</p>`}
   openDlg(`${back?'<button type="button" class="back" id="aBack">← 돌아가기</button>':''}
   <div class="ad-top"><div class="ad-b">${achBadge(a,st)}</div><div><h2 class="disp" style="margin:0">${hid?'숨겨진 업적':esc(a.name)}</h2>
   <p class="ad-d">${hid?'조건은 비밀이야. 달성하면 공개돼.':esc(a.desc)}</p>
-  <p class="ad-s">${st.tier>=0?`현재 <b>${TIERS[st.tier][0]}</b> 등급`:'아직 못 땄어'}${hid?'':` · 기록 <b>${fmtV(a,st.v)}</b>`}</p></div></div>
-  ${prog}
+  <p class="ad-s">${st.tier>=0?`현재 <b>${TIERS[st.tier][0]}</b> 등급`:'아직 못 땄어'}${hid?'':a.cur?` · 최고 기록 <b>${fmtV(a,st.v)}</b> · 지금 연속 <b>${fmtV(a,st.cur)}</b>`:` · 기록 <b>${fmtV(a,st.v)}</b>`}</p></div></div>
+  ${prog}${a.cur&&!hid?'<p class="note" style="margin:0 0 6px">연속이 끊기면 진행도는 0부터 다시 쌓여. 이미 딴 등급은 그대로야.</p>':''}
   ${hid?'':`<ol class="atl">${a.steps.map(([th,t],i)=>`<li class="${i<=st.gi?'ok':''}"><span class="atl-b">${badgeSVG(t,a.icon,TIERS[t][0],{locked:i>st.gi})}</span><span class="atl-c">${a.lower?`${th}초 이내`:`${th}${a.unit}`}</span><span class="atl-g">${coinTag(TGOLD[t])}</span><span class="atl-k">${i<=st.gi?'✓':''}</span></li>`).join('')}</ol>`}
   <p class="note">${me?'골드는 다음 업데이트(상점)부터 쓸 수 있어. 지금까지 딴 업적 골드도 그때 한꺼번에 들어와.':'실전 기록 기준이야.'}</p>`);
   const b=$('aBack');if(b)b.onclick=back}
 /* 새로 딴 업적 알림 */
 function achKey(){return 'kd_ach2_'+uid}
-function checkNewAch(){if(!uid||!rankDocs)return;const d=rankDocs.find(x=>x.id===uid);if(!d)return;const L=achAll(d);
-  const now={};L.forEach(({a,st})=>{if(st.tier>=0)now[a.id]=st.gi});const seen=ls.get(achKey(),null);ls.set(achKey(),now);
+/* 업적 알림: 본 기록·끄기 설정은 서버(내 플레이 문서)에도 저장해서 기기끼리 맞춤 */
+function achMuted(){return !!(myDoc&&myDoc.achMute)||ls.get('kd_achmute_'+uid,false)}
+function saveMine(patch){if(!window.FB||!uid)return;const me=uid;if(myDoc)Object.assign(myDoc,patch);
+  writing=writing.then(async()=>{const ref='plays/'+me;const m=(await withTimeout(FB.get(ref)))||{};const out={...m,...patch};await withTimeout(FB.set(ref,out));if(me===uid&&myDoc)Object.assign(myDoc,patch,{games:out.games||myDoc.games})}).catch(()=>{})}
+function setAchMute(v){ls.set('kd_achmute_'+uid,!!v);saveMine({achMute:!!v})}
+function checkNewAch(){if(!uid||!rankDocs||!myDoc)return;const d=rankDocs.find(x=>x.id===uid);if(!d)return;const L=achAll(d);
+  const now={};L.forEach(({a,st})=>{if(st.tier>=0)now[a.id]=st.gi});
+  const lsSeen=ls.get(achKey(),null),svSeen=myDoc.achSeen&&typeof myDoc.achSeen==='object'?myDoc.achSeen:null;
+  let seen=null;if(lsSeen||svSeen){seen={};[lsSeen,svSeen].forEach(s=>{if(s)Object.keys(s).forEach(k=>{seen[k]=Math.max(seen[k]??-1,s[k])})})}
+  const merged={...(seen||{})};Object.keys(now).forEach(k=>{merged[k]=Math.max(merged[k]??-1,now[k])});
+  ls.set(achKey(),merged);if(JSON.stringify(svSeen||{})!==JSON.stringify(merged))saveMine({achSeen:merged});
+  if(achMuted())return;
   if(seen===null){const n=Object.keys(now).length;if(n){achPending={first:true,re:ls.get('kd_ach_'+uid,null)!==null,list:L.filter(x=>x.st.tier>=0)};showAchPending()}return}
   const nw=L.filter(({a,st})=>st.tier>=0&&(seen[a.id]==null||seen[a.id]<st.gi));if(nw.length){achPending={first:false,list:nw};showAchPending()}}
 let achPending=null;
-function showAchPending(){if(!achPending)return;if(S&&S.over&&!$('game').hidden&&lastResultId!==S.id&&Date.now()-(S.t1||0)<8000){setTimeout(showAchPending,600);return}if(!$('ov').hidden||!$('admin').hidden){return}const p=achPending;achPending=null;
+function showAchPending(){if(!achPending)return;if(held||!$('login').hidden||!$('setname').hidden)return;if(S&&S.over&&!$('game').hidden&&lastResultId!==S.id&&Date.now()-(S.t1||0)<8000){setTimeout(showAchPending,600);return}if(!$('ov').hidden||!$('admin').hidden){return}const p=achPending;achPending=null;
   openDlg(`<h2 class="disp">${p.re?'업적이 개편됐어!':p.first?'업적이 열렸어!':'새 업적 달성!'}</h2><p class="sub2">${p.first?`${p.re?'등급이 늘어나고 새 업적이 생겼어. ':''}지금까지 실전 기록으로 업적 <b>${p.list.length}개</b>를 땄어.`:'축하해! 이번에 딴 업적이야.'}</p>
   <div class="achg">${p.list.map(({a,st})=>`<button type="button" class="achb" data-ach="${a.id}" data-who="${esc(uid)}">${achBadge(a,st)}</button>`).join('')}</div>
-  <div class="acts"><button class="btn" type="button" id="achOk">좋아!</button></div>`);$('achOk').onclick=closeDlg}
+  <label class="mute"><input type="checkbox" id="achMute"> 다음부터 업적 알림 안 보기</label>
+  <div class="acts"><button class="btn" type="button" id="achOk">좋아!</button></div>`);
+  const fin=()=>{if($('achMute')&&$('achMute').checked){setAchMute(true);setTimeout(()=>toast('업적 알림을 껐어. 내 프로필에서 다시 켤 수 있어'),50)}};
+  $('achOk').onclick=()=>{fin();closeDlg()};$('dlg').querySelector('[data-close]').addEventListener('click',fin,{capture:true})}
 
 /* 플레이어 목록 · 프로필 (실전 기록 기준) */
 const PSORT=[['solved','푼 문제'],['days','출석일'],['played','도전'],['rate','승률'],['recent','최근']];
@@ -121021,7 +121047,8 @@ function psorted(key){const L=(rankDocs||[]).map(pstat).filter(x=>x.played);
   const f={solved:(a,b)=>(b.solved-a.solved)||(b.played-a.played)||(b.days-a.days),days:(a,b)=>(b.days-a.days)||(b.solved-a.solved),played:(a,b)=>(b.played-a.played)||(b.solved-a.solved),
     rate:(a,b)=>(b.rate-a.rate)||(b.played-a.played),recent:(a,b)=>b.last-a.last}[key];return L.sort(f)}
 const pval=(x,k)=>k==='solved'?`${x.solved}<small>문제</small>`:k==='days'?`${x.days}<small>일</small>`:k==='played'?`${x.played}<small>판</small>`:k==='rate'?`${x.rate}<small>%</small>`:`<small>${x.last?fmtT(x.last):'–'}</small>`;
-const nameHTML=x=>`<span class="pn skin-${esc(x.skin||'base')}">${esc(x.name)}</span>`;
+const nameLen=s=>[...String(s||'')].reduce((t,c)=>t+(/[가-힣]/.test(c)?1:.6),0);
+const nameHTML=x=>{const L=nameLen(x.name);return `<span class="pn skin-${esc(x.skin||'base')}${L>8.5?' pn-xs':L>6.5?' pn-s':''}">${esc(x.name)}</span>`};
 let pSort='solved',PV={v:'list',pid:null};
 function showPeople(v='list',pid=null){PV={v,pid,draw:null};startRanks();showScreen('people');renderPeople();$('pp').scrollTop=0}
 function showPlayers(tab='list'){showPeople(tab==='me'?'me':'list')}
@@ -121045,29 +121072,36 @@ function showTierInfo(){openDlg(`<h2 class="disp">등급 설명</h2>
   <p class="sub2">업적마다 조건을 더 채울수록 배지가 다음 등급으로 바뀌어. 등급이 하나 오를 때마다 그 등급의 골드를 받아.</p>
   <ol class="tinfo">${TIERS.map((T,i)=>`<li><span class="ti-b">${badgeSVG(i,'star',T[0])}</span><span class="ti-t"><b>${T[0]}</b><small>${['시작하면 금방 딸 수 있어','조금만 꾸준히 하면 돼','꽤 오래 해야 돼','실력이 필요해','상위권만 딸 수 있어','진짜 고수 인증','전설의 영역'][i]}</small></span><span class="ti-g">${coinTag(TGOLD[i])}</span></li>`).join('')}</ol>
   <p class="note">원샷, 퍼펙트 데이, 속도처럼 어려운 업적은 처음부터 높은 등급으로 시작해. 숨겨진 업적은 따기 전까지 조건이 안 보여.</p>`)}
+function goldBox(d){const g=goldOf(d||{res:{}});return `<button type="button" class="gbox" id="goldBtn"><span class="gl">보유 골드</span><span class="gv">${coinTag(g.total.toLocaleString())}</span><span class="gh">내역 보기 ›</span></button>`}
+function showGold(){const d=(rankDocs||[]).find(x=>x.id===uid);const g=goldOf(d||{res:{}});
+  openDlg(`<h2 class="disp">보유 골드</h2><p class="gbig">${coinTag(g.total.toLocaleString())}</p>
+  <ul class="gl2"><li><span>🎉 첫 실전 환영 골드</span>${coinTag(g.welcome)}</li><li><span>🏅 업적 보상</span>${coinTag(g.ach)}</li><li><span>📅 실전 성공 보상</span>${coinTag(g.daily)}</li>${g.spent?`<li><span>🛒 사용</span><span class="gold">−${g.spent}</span></li>`:''}</ul>
+  <p class="note">실전을 맞힐 때마다 단어 난이도에 따라 쉬움 3, 보통 4, 어려움 5, 매우 어려움 6골드를 받아. 업적 등급이 오를 때마다 그 등급의 골드도 들어와. 골드는 다음 업데이트의 상점에서 스킨을 사는 데 쓸 수 있어. 보유 골드는 나만 볼 수 있어.</p>`)}
 function profileHTML(id,mine){const d=(rankDocs||[]).find(x=>x.id===id);const x=pstat(d||{id,name:mine?name:'',res:{}});if(mine&&name)x.name=name;
   const L=psorted('solved');const rank=L.findIndex(y=>y.id===id)+1;
   const bar=n=>{const b=x.by[n],r=b.p?Math.round(b.w/b.p*100):0;return `<div class="lr"><span>자모 ${n}개</span><i><b style="width:${r}%"></b></i><em>${b.p?r+'%':'–'}</em><small>${b.w}/${b.p}</small></div>`};
   return `<div class="pcard">
     <div class="pc-h"><div class="pc-av" aria-hidden="true">${esc((x.name||'?').slice(0,1))}</div><div><div class="pc-n">${nameHTML(x)}${mine?'<span class="mechip">나</span>':''}</div>
       <div class="pc-r">${rankDocs===null?'불러오는 중…':rank?`전체 <b>${rank}위</b> / ${L.length}명 · 푼 문제 기준`:'아직 실전 기록이 없어'}</div></div></div>
+    ${mine&&rankDocs!==null?goldBox(d):''}
     <div class="nums pc-nums"><div><b>${x.solved}</b><span>푼 문제</span></div><div><b>${x.rate}%</b><span>승률</span></div><div><b>${x.days}</b><span>출석일</span></div><div><b>${x.best}</b><span>최고 연승</span></div></div>
     <h3 class="h3s">길이별 승률</h3><div class="lrs">${[5,6,7].map(bar).join('')}</div>
     <div class="pc-meta"><span>🔥 연속 출석 <b>${x.att}일</b> (최고 ${x.bestAtt}일)</span><span>🎯 성공 평균 <b>${x.solved?x.avg.toFixed(1)+'번':'–'}</b></span><span>🕒 마지막 실전 <b>${x.lastDay?dayLabel(x.lastDay):'–'}</b></span></div>
     <div class="pc-ach">${rankDocs===null?'':achGrid(id,mine)}</div>
     <div class="pc-skins"><span class="lb">보유 스킨</span><span class="skinchip">기본</span><span class="note">스킨은 다음 업데이트에서 열려</span></div></div>`}
 function settingsHTML(){const t=ls.get('kd_theme','system');return `<h3 class="h3s">프로필 편집</h3>
-  <form class="set" id="sf"><label for="sn">사용자 이름</label><div class="row2"><input class="inp" id="sn" maxlength="10" autocomplete="off"><button class="btn" type="submit">저장</button></div><p class="err" id="snerr"></p></form>
+  <form class="set" id="sf"><label for="sn">사용자 이름 <span class="note" style="font-weight:400">2~10자</span></label><div class="row2"><input class="inp" id="sn" maxlength="10" autocomplete="off"><button class="btn" type="submit">저장</button></div><p class="err" id="snerr"></p></form>
   <div class="set"><span class="lb">화면</span><div class="seg" id="thm">${THEMES.map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${k===t}">${l}</button>`).join('')}</div></div>
+  <div class="set"><span class="lb">새 업적 알림</span><div class="seg" id="amu"><button type="button" data-am2="on" aria-pressed="${!achMuted()}">켜기</button><button type="button" data-am2="off" aria-pressed="${achMuted()}">끄기</button></div><p class="note" style="margin:4px 0 0">꺼도 업적은 그대로 쌓이고 프로필에서 볼 수 있어.</p></div>
   <div class="set"><span class="lb">계정</span><p class="acct"></p><button class="btn sec" type="button" id="lo">로그아웃</button></div>`}
-function bindSettings(){$('sn').value=name;$('pp').querySelector('.acct').textContent=email||'';
+function bindSettings(){$('sn').value=name;$('amu').onclick=e=>{const b=e.target.closest('[data-am2]');if(!b)return;setAchMute(b.dataset.am2==='off');$('amu').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));toast(b.dataset.am2==='off'?'업적 알림을 껐어':'업적 알림을 켰어')};$('pp').querySelector('.acct').textContent=email||'';
   $('thm').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;applyTheme(b.dataset.t);$('thm').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))};
   $('sf').onsubmit=async e=>{e.preventDefault();const r=await setUsername($('sn').value,$('snerr'));if(r){syncRank();updAv();toast('이름을 바꿨어');const d=(rankDocs||[]).find(x=>x.id===uid);if(d)d.name=name;renderPeople();if(!$('pick').hidden)renderPick();if(!$('mode').hidden)renderMode()}};
   $('lo').onclick=()=>{giveUpThen(async()=>{S=null;try{await FB.signOut()}catch(e){}})}}
 function showSettings(){showPeople('list')}
 /* 메뉴 */
 function closeMenu(){$('menu').hidden=true;document.querySelectorAll('[data-menu]').forEach(b=>b.setAttribute('aria-expanded','false'))}
-function openMenu(btn){const r=btn.getBoundingClientRect(),m=$('menu');m.hidden=false;m.style.top=(r.bottom+6)+'px';m.style.right=Math.max(8,window.innerWidth-r.right)+'px';btn.setAttribute('aria-expanded','true');const f=m.querySelector('button:not([hidden])');if(f)f.focus()}
+function openMenu(btn){const r=btn.getBoundingClientRect(),m=$('menu');const md=(rankDocs||[]).find(x=>x.id===uid);$('mgold').innerHTML=md?`<span>${esc(name)}</span>${coinTag(goldOf(md).total.toLocaleString())}`:`<span>${esc(name||'')}</span>`;m.hidden=false;m.style.top=(r.bottom+6)+'px';m.style.right=Math.max(8,window.innerWidth-r.right)+'px';btn.setAttribute('aria-expanded','true');const f=m.querySelector('button:not([hidden])');if(f)f.focus()}
 document.querySelectorAll('[data-menu]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(!$('menu').hidden){closeMenu();return}openMenu(b)});
 $('menu').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;closeMenu();const g=b.dataset.go;
   if(g==='rank')showRank();else if(g==='people')showPeople('list');else if(g==='me')showPeople('me');else if(g==='stats')showStats();else if(g==='help')showHelp()});
@@ -121075,7 +121109,7 @@ document.addEventListener('click',e=>{if(!$('menu').hidden&&!e.target.closest('#
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden)closeMenu()});
 window.addEventListener('resize',closeMenu);
 function updAv(){document.querySelectorAll('[data-menu] .av').forEach(e=>e.textContent=(name||'?').slice(0,1))}$('logoBtn4').onclick=()=>showMode();
-$('pp').addEventListener('click',e=>{const ab=e.target.closest('[data-ach]');if(ab)showAch(ab.dataset.ach,ab.dataset.who,null)});
+$('pp').addEventListener('click',e=>{if(e.target.closest('#goldBtn')){showGold();return}const ab=e.target.closest('[data-ach]');if(ab)showAch(ab.dataset.ach,ab.dataset.who,null)});
 
 /* 사용자 이름 */
 const NAME_RE=/^[가-힣a-zA-Z0-9_]{2,10}$/;
@@ -121199,7 +121233,7 @@ function applyTries(t){tries={...DEF,...t};
 /* 계정 상태 */
 let held=false,signingIn=false,firstAuth=true;
 function setG(t){$('gbtn').querySelector('span').textContent=t}
-function proceed(){held=false;$('other').hidden=true;if(!name){showScreen('setname');$('un').value='';$('un').focus()}else showMode()}
+function proceed(){held=false;$('other').hidden=true;setTimeout(()=>showAchPending(),700);if(!name){showScreen('setname');$('un').value='';$('un').focus()}else showMode()}
 async function onUser(u,hold){NAV='replace';try{await onUser0(u,hold)}finally{NAV='push'}}
 async function onUser0(u,hold){held=false;if(unsubRank){try{unsubRank()}catch(e){}unsubRank=null;rankDocs=null}if(unsubAll){try{unsubAll()}catch(e){}unsubAll=null}if(unsubCfg){try{unsubCfg()}catch(e){}unsubCfg=null}$('admin').hidden=true;closeDlg();
   if(!u){uid=null;name='';email='';owner=false;myDoc=null;S=null;showScreen('login');$('gbtn').disabled=false;$('other').hidden=true;setG('Google로 시작하기');return}
