@@ -202,6 +202,42 @@ td small{display:block;color:var(--mut);font-size:12px;font-weight:400}
 .cal-g button.td{font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .cal-g button.has::after{content:'';position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--g)}
 .cal-g button.sel{background:var(--ink);color:var(--bg)}.cal-g button.sel::after{background:var(--bg)}
+.mlinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.mlinks .btn{flex:1 1 auto;height:48px}
+.psort{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+.psort button{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600}
+.psort button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pl{list-style:none;margin:8px 0 10px;padding:0;display:grid;gap:6px}
+.pl button{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;min-height:48px;text-align:left;font-size:16px}
+.pl button:hover{border-color:var(--ink)}.pl button.me{border-color:var(--g);background:color-mix(in srgb,var(--g) 9%,transparent)}
+.pl .rk-i{width:2em;flex:none}.pl .pn{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pl .pv{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.pl .pv small,.pc-nums small{font-size:12px;font-weight:600;color:var(--mut);margin-left:2px}
+.mechip{flex:none;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--g);color:#fff;margin-left:6px;vertical-align:2px}
+.pcard{border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.pc-h{display:flex;align-items:center;gap:14px}
+.pc-av{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:26px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--g),light-dark(#2b6e59,#2f7a62));flex:none}
+.pc-n{font-size:24px;font-weight:800;line-height:1.2}.pc-r{color:var(--mut);font-size:14px;margin-top:3px}.pc-r b{color:var(--ink)}
+.pc-nums{margin:14px 0 4px}
+.lrs{display:grid;gap:8px}.lr{display:grid;grid-template-columns:5em minmax(0,1fr) 3em 3.4em;gap:8px;align-items:center;font-size:14px}
+.lr i{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.lr i b{display:block;height:100%;background:var(--g);border-radius:99px}
+.lr em{font-style:normal;font-weight:800;text-align:right}.lr small{color:var(--mut);text-align:right}
+.pc-meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:14px;color:var(--mut)}.pc-meta b{color:var(--ink)}
+.pc-skins{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.skinchip{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.bsvg{width:100%;height:auto;display:block}
+@media(prefers-reduced-motion:reduce){.holo-s{display:none}}.bsvg.locked{filter:grayscale(1) brightness(.8);opacity:.42}
+.ach-h{display:flex;align-items:baseline;justify-content:space-between;margin:14px 0 6px;padding-top:12px;border-top:1px dashed var(--line)}.ach-c{color:var(--mut);font-size:14px}.ach-c b{color:var(--ink);font-size:17px}
+.achg{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:4px 6px}
+.achb{padding:2px;border-radius:12px;transition:transform .12s}.achb:hover{transform:translateY(-2px)}.achb:active{transform:scale(.96)}
+.ad-top{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;margin-top:6px}
+.ad-d{margin:6px 0 4px;color:var(--mut);font-size:15px}.ad-s{margin:0;font-size:14px}
+.apg{margin:14px 0 6px}.apg-t{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:6px;flex-wrap:wrap}
+.apg .pg{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.apg .pg b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--g),#5fd3a8)}
+.adone{font-weight:700;margin:12px 0}
+.atl{list-style:none;margin:10px 0;padding:0;display:grid;gap:4px}
+.atl li{display:grid;grid-template-columns:44px minmax(0,1fr) auto 20px;gap:10px;align-items:center;padding:4px 10px 4px 4px;border-radius:10px;border:1px solid var(--line);font-size:14px}
+.atl li.ok{border-color:color-mix(in srgb,var(--g) 45%,var(--line));background:color-mix(in srgb,var(--g) 7%,transparent)}
+.atl-c{font-weight:700}.atl-g{color:#b07a00;font-weight:800;font-variant-numeric:tabular-nums}.atl-k{color:var(--g);font-weight:800}
+@media(max-width:420px){.ad-top{grid-template-columns:92px minmax(0,1fr)}}
 .dstat{text-align:center;font-size:14px;color:var(--mut);margin:4px 0 0}.dstat b{color:var(--ink)}
 small.dl{display:block;font-size:11px;font-weight:600;color:var(--mut)}
 .lnk{justify-self:center;min-height:44px;font-size:15px;font-weight:600;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
@@ -293,7 +329,7 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
   <div class="bar">
     <button class="logo disp" type="button" id="logoBtn3"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="lt">꼬들 플러스</span></button>
     <button class="ib" type="button" data-adm aria-label="관리자 기록" hidden><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg></button>
-    <button class="ib" type="button" data-set aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    <button class="ib" type="button" data-set aria-label="플레이어 · 내 프로필"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c.5-.1 1-.2 1.5-.2 2.8 0 5 2.2 5 5"/></svg></button>
   </div>
   <div class="pk">
     <h2 class="disp">모드 선택</h2>
@@ -301,6 +337,7 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
       <button type="button" class="mo" data-mode="d"><b class="disp">실전</b><span class="ds">매일 자정마다 모든 사람에게 같은 단어가 나와. 자모 5·6·7개 길이마다 하루 한 번씩.</span><span class="ds">다음 문제까지 <span class="cd" data-cd></span></span></button>
       <button type="button" class="mo" data-mode="p"><b class="disp">연습</b><span class="ds">단어가 랜덤으로 나와. 몇 판이든 마음껏 해도 돼.</span></button>
     </div>
+    <div class="mlinks"><button type="button" class="btn sec" id="mPlayers">👥 플레이어 목록</button><button type="button" class="btn sec" id="mMe">내 프로필</button></div>
   </div>
 </section>
 
@@ -308,7 +345,7 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
   <div class="bar">
     <button class="logo disp" type="button" id="logoBtn2"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="lt">꼬들 플러스</span></button>
     <button class="ib" type="button" data-adm aria-label="관리자 기록" hidden><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg></button>
-    <button class="ib" type="button" data-set aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    <button class="ib" type="button" data-set aria-label="플레이어 · 내 프로필"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c.5-.1 1-.2 1.5-.2 2.8 0 5 2.2 5 5"/></svg></button>
   </div>
   <div class="pk">
     <div class="pkh"><button type="button" class="back" id="toMode">← 모드 선택으로</button></div>
@@ -333,7 +370,7 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
     <button class="ib" id="helpBtn" type="button" aria-label="규칙"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.3a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.3-2.6 4"/><path d="M12 17.6h.01"/></svg></button>
     <button class="ib" id="statBtn" type="button" aria-label="내 기록"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></button>
     <button class="ib" type="button" data-adm aria-label="관리자 기록" hidden><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg></button>
-    <button class="ib" type="button" data-set aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    <button class="ib" type="button" data-set aria-label="플레이어 · 내 프로필"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c.5-.1 1-.2 1.5-.2 2.8 0 5 2.2 5 5"/></svg></button>
   </div>
   <div class="info" id="info"></div>
   <div class="bw" id="bw"><div class="board" id="board"></div></div>
@@ -120588,8 +120625,9 @@ const withTimeout=(p,ms=10000)=>Promise.race([p,new Promise((_,rej)=>setTimeout(
 
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)}
 function openDlg(html){$('dlg').innerHTML='<button class="ib x" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+html;$('ov').hidden=false;const f=$('dlg').querySelector('.btn');if(f)f.focus()}
-function closeDlg(){$('ov').hidden=true}
-$('ov').addEventListener('click',e=>{if(e.target===$('ov')||e.target.closest('[data-close]'))closeDlg()});
+function closeDlg(){$('ov').hidden=true;setTimeout(()=>{if(typeof showAchPending==='function')showAchPending()},350)}
+$('ov').addEventListener('click',e=>{if(e.target===$('ov')||e.target.closest('[data-close]')){closeDlg();return}
+  const ab=e.target.closest('[data-ach]');if(ab){const prev=rankDraw,inPend=!!$('achOk');rankDraw=null;showAch(ab.dataset.ach,ab.dataset.who,inPend?null:(prev?()=>{rankDraw=prev;prev()}:null))}});
 
 /* 로그인 화면 장면 */
 (function demo(){const a=decomp('꼬들');$('demo').innerHTML=['도라지','꼬막','꼬들'].map(w=>{const g=decomp(w),r=evalG(g,a);return '<div class="r">'+g.map((j,i)=>`<div class="t ${r[i]}">${j}</div>`).join('')+'</div>'}).join('')})();
@@ -120686,7 +120724,7 @@ function push(){if(!window.FB||!uid)return;const me=uid;
     await withTimeout(FB.set(ref,out));ls.set(pk,[]);if(me===uid)myDoc=out}).catch(()=>toast('기록을 서버에 못 올렸어. 다음 접속 때 다시 올릴게'));syncRank()}
 
 /* 실전 랭킹: ranks/{uid} 에 단어 없이 결과만 올림 */
-function rankRes(games){const r={};(games||[]).forEach(g=>{if(modeOf(g)==='d'&&g.day&&g.answer)r[g.day+'-'+g.len]={d:g.day,n:g.len,w:!!g.won,tr:g.tries,mx:g.max,s:Math.max(0,Math.round(((g.t1||0)-(g.t0||0))/1000)),t:g.t1||0}});return r}
+function rankRes(games){const r={};(games||[]).forEach(g=>{if(modeOf(g)==='d'&&g.day&&g.answer)r[g.day+'-'+g.len]={d:g.day,n:g.len,w:!!g.won,tr:g.tries,mx:g.max,s:Math.max(0,Math.round(((g.t1||0)-(g.t0||0))/1000)),t:g.t1||0,lv:diffOf(g.answer).lv,ny:!!g.won&&(g.gs||[]).every(x=>!String(x.r||'').includes('y'))}});return r}
 function syncRank(){if(!window.FB||!uid||!name)return;const me=uid,res=rankRes(myGames());
   writing=writing.then(()=>withTimeout(FB.set('ranks/'+me,{name,res,updated:Date.now()}))).catch(()=>{})}
 function stats(n,m=MODE){const gs=myGames().filter(g=>modeOf(g)===m&&(!n||g.len===n));const win=gs.filter(g=>g.won);let cur=0,best=0;gs.forEach(g=>{if(g.won){cur++;best=Math.max(best,cur)}else cur=0});
@@ -120695,7 +120733,8 @@ function statsHTML(n,hl,m=MODE){const s=stats(n,m),mx=n?(+tries[n]||DEF[n]):Math
   return `<div class="nums"><div><b>${s.n}</b><span>판</span></div><div><b>${s.rate}%</b><span>승률</span></div><div><b>${s.cur}</b><span>연승</span></div><div><b>${s.best}</b><span>최고 연승</span></div></div>
   <div class="dist">${cnt.map((c,i)=>`<div class="dr${hl===i+1?' on':''}"><span>${i+1}번</span><i style="width:${Math.max(8,c/top*100)}%">${c}</i></div>`).join('')}<div class="dr"><span>실패</span><i class="fl" style="width:${Math.max(8,fail/top*100)}%">${fail}</i></div></div>`}
 function shareText(){return `꼬들 플러스 ${S.mode==='d'?dayLabel(S.day)+' 실전 ':''}자모${S.len} ${S.won?S.gs.length:'X'}/${S.max}\n`+S.gs.map(g=>g.r.map(x=>x==='g'?'🟩':x==='y'?'🟨':'⬜').join('')).join('\n')}
-function showResult(){const a=S.a.map(j=>`<div class="t ${S.won?'g':'b'}">${j}</div>`).join('');
+let lastResultId=null;
+function showResult(){lastResultId=S.id;const a=S.a.map(j=>`<div class="t ${S.won?'g':'b'}">${j}</div>`).join('');
   openDlg(`<h2 class="disp">${S.won?(S.gs.length<=2?'말도 안 돼!':S.gs.length<=4?'잘했어!':'아슬아슬 성공'):'아깝다'}</h2><p>정답은 <b>${esc(S.answer)}</b>${S.won?` · ${S.gs.length}번 만에`:''}</p><div class="ans">${a}</div>${diffHTML(S.answer)}${S.mode==='d'?'<p class="dstat" id="dstat"></p>':''}
   ${S.mode==='d'?`<div class="cdbox">다음 문제까지<span class="cd" data-cd></span></div>`:''}
   <h3 class="h3s">${S.mode==='d'?'실전':'연습'} · 자모 ${S.len}개 내 기록</h3>${statsHTML(S.len,S.won?S.gs.length:0,S.mode==='d'?'d':'p')}
@@ -120748,7 +120787,7 @@ function showRank(opt={}){let tab=opt.tab||'today',day=opt.day||dayNum(),n=opt.n
   rankDraw=draw;draw();
   startRanks()}
 let rankDraw=null;
-function onRanks(){if(!$('ov').hidden&&rankDraw&&$('dlg').querySelector('[data-rt]'))rankDraw();fillDstat()}
+function onRanks(){try{checkNewAch()}catch(e){console.error(e)}if(!$('ov').hidden&&rankDraw&&($('dlg').querySelector('[data-rt]')||$('dlg').querySelector('[data-pt]')||$('dlg').querySelector('.pcard'))&&!(document.activeElement&&document.activeElement.id==='sn'))rankDraw();fillDstat()}
 function startRanks(){if(unsubRank||!window.FB)return;try{unsubRank=FB.listen('ranks',docs=>{rankDocs=docs;onRanks()},()=>{rankDocs=rankDocs||[];onRanks()})}catch(e){rankDocs=[]}}
 function fillDstat(){const el=$('dstat');if(!el||!S||S.mode!=='d')return;if(rankDocs===null){el.textContent='다른 사람들 결과 불러오는 중…';return}
   const rs=(rankDocs||[]).map(d=>(d.res||{})[S.day+'-'+S.len]).filter(Boolean);const w=rs.filter(r=>r.w);
@@ -120772,7 +120811,7 @@ function showStats(o={}){let n=o.n!=null?o.n:(S?S.len:0),m=o.m||(S?(S.mode==='d'
 function showHelp(){const ex=decomp('사과'),ea=decomp('과자'),er=evalG(ex,ea);
   openDlg(`<h2 class="disp">이렇게 해</h2><p>명사를 자모 단위로 풀어서 맞히는 게임이야. 칸 수만큼 자모를 넣고 <b>입력</b>을 누르면 색으로 알려 줘.</p>
   <div class="ans">${ex.map((j,i)=>`<div class="t ${er[i]}">${j}</div>`).join('')}</div><p class="note" style="margin-bottom:12px">정답이 ‘과자’일 때 ‘사과’를 넣으면: 초록은 자리까지 맞음, 노랑은 들어가긴 하는데 자리가 다름, 회색은 없음.</p>
-  <ul class="rules"><li>쌍자음은 둘로 나눠: ㄲ → ㄱㄱ, ㅆ → ㅅㅅ</li><li>복합 모음도 나눠: ㅐ → ㅏㅣ, ㅘ → ㅗㅏ, ㅙ → ㅗㅏㅣ, ㅢ → ㅡㅣ</li><li>겹받침도 나눠: ㄺ → ㄹㄱ, ㅄ → ㅂㅅ</li><li>정답은 명사야. 입력도 표준국어대사전에 있는 단어만 되고, 동사·형용사(먹다, 예쁘다 같은 것)는 안 돼.</li><li>기회: 자모 5개는 ${maxOf(5)}번, 6개는 ${maxOf(6)}번, 7개는 ${maxOf(7)}번.</li><li><b>실전</b>은 매일 자정(한국 시간)에 모든 사람에게 같은 단어가 나와. 길이마다 하루 한 번이고, 다른 길이로 갔다 와도 하던 판이 그대로 남아 있어.</li><li><b>연습</b>은 단어가 랜덤이라 몇 판이든 할 수 있어.</li><li>판이 끝나면 그 단어의 <b>난이도</b>(쉬움·보통·어려움·매우 어려움)가 나와. 국립국어원 한국어기초사전의 어휘 등급에 쌍자음·겹받침·이중모음·같은 자모 반복 같은 까다로운 자모 구조를 더해서 매겨.</li><li>같은 자모로 여러 단어가 될 때(예: ㅎㅡㄱㄱㅣㅅㅏ → 흑기사, 흐끼사)는 그중 사전에 있는 단어로 알아서 인정돼.</li><li>키보드로도 돼. 두벌식 자리 그대로 치면 되고, 한/영 상태는 상관없어.</li></ul>
+  <ul class="rules"><li>쌍자음은 둘로 나눠: ㄲ → ㄱㄱ, ㅆ → ㅅㅅ</li><li>복합 모음도 나눠: ㅐ → ㅏㅣ, ㅘ → ㅗㅏ, ㅙ → ㅗㅏㅣ, ㅢ → ㅡㅣ</li><li>겹받침도 나눠: ㄺ → ㄹㄱ, ㅄ → ㅂㅅ</li><li>정답은 명사야. 입력도 표준국어대사전에 있는 단어만 되고, 동사·형용사(먹다, 예쁘다 같은 것)는 안 돼.</li><li>기회: 자모 5개는 ${maxOf(5)}번, 6개는 ${maxOf(6)}번, 7개는 ${maxOf(7)}번.</li><li><b>실전</b>은 매일 자정(한국 시간)에 모든 사람에게 같은 단어가 나와. 길이마다 하루 한 번이고, 다른 길이로 갔다 와도 하던 판이 그대로 남아 있어.</li><li><b>연습</b>은 단어가 랜덤이라 몇 판이든 할 수 있어.</li><li><b>업적</b>은 실전 기록으로만 쌓여. 내 프로필에서 배지를 누르면 조건이랑 진행도를 볼 수 있어. 1등 업적은 그날이 끝나야 확정돼.</li><li>판이 끝나면 그 단어의 <b>난이도</b>(쉬움·보통·어려움·매우 어려움)가 나와. 국립국어원 한국어기초사전의 어휘 등급에 쌍자음·겹받침·이중모음·같은 자모 반복 같은 까다로운 자모 구조를 더해서 매겨.</li><li>같은 자모로 여러 단어가 될 때(예: ㅎㅡㄱㄱㅣㅅㅏ → 흑기사, 흐끼사)는 그중 사전에 있는 단어로 알아서 인정돼.</li><li>키보드로도 돼. 두벌식 자리 그대로 치면 되고, 한/영 상태는 상관없어.</li></ul>
   <div class="acts"><button class="btn" type="button" data-close>알겠어</button></div>`)}
 
 /* 테마 */
@@ -120783,16 +120822,198 @@ applyTheme(ls.get('kd_theme','system'));
 document.querySelectorAll('[data-theme-tg]').forEach(b=>b.onclick=()=>applyTheme(curDark()?'light':'dark'));
 
 /* 설정 */
-function showSettings(){const t=ls.get('kd_theme','system');
-  openDlg(`<h2 class="disp">설정</h2>
+/* ===== 업적 배지 (SVG) ===== */
+const BO='#1d1530';
+const TIERS=[['브론즈','#ffd2a3','#c9772f','#6b3210','#f0a565','#8a4515'],['실버','#ffffff','#b9c6d4','#4f5b6b','#e4ecf5','#6d7a8b'],['골드','#fff6b8','#ffc21a','#9a5a00','#ffe066','#b97800'],['플래티넘','#e8fffa','#4fd6c0','#0f6458','#9ff2e2','#1d8a7a'],['다이아','#eaf6ff','#4ea8ff','#173a9e','#a6d6ff','#2a5fd0'],['마스터','#f6e8ff','#b26cff','#3d0f80','#d9b3ff','#6a2bc0'],['레전드','#fff3c2','#ff6b2c','#8a1208','#ffc04d','#c22d10']];
+const TGOLD=[5,10,20,30,50,80,120];
+function bStar(cx,cy,R,r,n){let p='';for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2,rr=i%2?r:R;p+=(i?'L':'M')+(cx+rr*Math.sin(a)).toFixed(1)+' '+(cy-rr*Math.cos(a)).toFixed(1)}return p+'Z'}
+function bPoly(cx,cy,R,n,rot){let p='';for(let i=0;i<n;i++){const a=rot+i/n*Math.PI*2;p+=(i?'L':'M')+(cx+R*Math.sin(a)).toFixed(1)+' '+(cy-R*Math.cos(a)).toFixed(1)}return p+'Z'}
+function bFrame(t){const c=60,y=54;
+  if(t===0)return `M${c} ${y-44}a44 44 0 1 1 0 88a44 44 0 1 1 0-88Z`;if(t===1)return bStar(c,y,47,42,12);
+  if(t===2)return `M${c} ${y-47}L${c+38} ${y-34}V${y+4}C${c+38} ${y+28} ${c+20} ${y+42} ${c} ${y+50}C${c-20} ${y+42} ${c-38} ${y+28} ${c-38} ${y+4}V${y-34}Z`;
+  if(t===3)return bPoly(c,y,48,6,0);if(t===4)return bPoly(c,y,48,8,Math.PI/8);if(t===5)return bStar(c,y,50,40,10);return bStar(c,y,50,43,14)}
+function bWings(t,fill){if(t<3)return '';const w=t===6?1.45:t>=5?1.25:1;
+  const L=`M38 52C${(38-26*w).toFixed(1)} ${(40-6*w).toFixed(1)} ${(38-34*w).toFixed(1)} 58 ${(38-30*w).toFixed(1)} 72C${(38-20*w).toFixed(1)} 64 ${(38-14*w).toFixed(1)} 70 40 70Z`;
+  const mir=p=>p.replace(/(-?[\d.]+) (-?[\d.]+)/g,(m,x,yv)=>(120-parseFloat(x)).toFixed(1)+' '+yv);
+  return `<path d="${L}" fill="${fill}" stroke="${BO}" stroke-width="3.5" stroke-linejoin="round"/><path d="${mir(L)}" fill="${fill}" stroke="${BO}" stroke-width="3.5" stroke-linejoin="round"/>`}
+function bFlames(t){if(t!==6)return '';return `<path d="M60 2C66 14 80 10 82 24C90 16 98 22 96 36C104 34 108 46 100 56L20 56C12 46 16 34 24 36C22 22 30 16 38 24C40 10 54 14 60 2Z" fill="#ff8a1f" stroke="${BO}" stroke-width="3.5" stroke-linejoin="round"/><path d="M60 12C64 20 72 18 74 28C80 24 86 30 84 40L36 40C34 30 40 24 46 28C48 18 56 20 60 12Z" fill="#ffd54a"/>`}
+function bGem(t){if(t<2)return '';const y=t===2?8:6,col=t>=4?'#ff4d8d':'#4de0ff';return `<path d="M60 ${y-8}L70 ${y+2}L60 ${y+14}L50 ${y+2}Z" fill="${col}" stroke="${BO}" stroke-width="3" stroke-linejoin="round"/><path d="M60 ${y-4}L64 ${y+2}L60 ${y+2}Z" fill="#fff" opacity=".8"/>`}
+function bEmblem(k){const s=`stroke="${BO}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"`,W='#fffaf0';
+  switch(k){
+  case 'flame':return `<path d="M0 -26C6 -14 18 -8 18 6C18 18 9 26 0 26C-9 26 -18 18 -18 6C-18 -4 -10 -8 -8 -18C-4 -10 -2 -8 0 -26Z" fill="#ff8a1f" ${s}/><path d="M0 -2C4 4 8 8 8 14C8 19 4 22 0 22C-4 22 -8 19 -8 14C-8 9 -3 6 0 -2Z" fill="#ffe066"/>`;
+  case 'bolt':return `<path d="M6 -26L-14 4H-2L-8 26L14 -6H2Z" fill="#ffe14d" ${s}/><path d="M4 -20L-8 0H0" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>`;
+  case 'crown':return `<path d="M-22 14L-24 -12L-11 0L0 -20L11 0L24 -12L22 14Z" fill="#ffd23a" ${s}/><path d="M-22 14H22V22H-22Z" fill="#f0a500" ${s}/><circle cx="0" cy="4" r="4" fill="#ff4d6d" stroke="${BO}" stroke-width="2.5"/>`;
+  case 'crowns':return `<g transform="translate(-7 -6) scale(.7)"><path d="M-22 14L-24 -12L-11 0L0 -20L11 0L24 -12L22 14Z" fill="#ffe680" ${s}/></g><g transform="translate(6 6) scale(.8)"><path d="M-22 14L-24 -12L-11 0L0 -20L11 0L24 -12L22 14Z" fill="#ffd23a" ${s}/><path d="M-22 14H22V22H-22Z" fill="#f0a500" ${s}/></g>`;
+  case 'cal':return `<path d="M-20 -14H20V22H-20Z" fill="${W}" ${s}/><path d="M-20 -14H20V-4H-20Z" fill="#ff5a5a" ${s}/><path d="M-10 8L-3 15L11 1" fill="none" stroke="#2fb36f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-11 -19V-9M11 -19V-9" ${s}/>`;
+  case 'target':return `<circle r="24" fill="${W}" ${s}/><circle r="15" fill="#ff4d4d" stroke="${BO}" stroke-width="2.5"/><circle r="7" fill="${W}" stroke="${BO}" stroke-width="2.5"/><circle r="2.5" fill="#ff4d4d"/>`;
+  case 'hg':return `<path d="M-14 -22H14V-16L3 0L14 16V22H-14V16L-3 0L-14 -16V-22Z" fill="#cfe9ff" ${s}/><path d="M-8 16L0 6L8 16Z" fill="#ffc21a"/><path d="M-16 -22H16M-16 22H16" stroke="${BO}" stroke-width="6" stroke-linecap="round"/><path d="M-16 -22H16M-16 22H16" stroke="#a86a2c" stroke-width="3" stroke-linecap="round"/>`;
+  case 'moon':return `<path d="M6 -24A24 24 0 1 0 22 10A18 18 0 1 1 6 -24Z" fill="#ffe680" ${s}/><circle cx="-6" cy="-4" r="3" fill="#f0c94a"/><circle cx="2" cy="10" r="4" fill="#f0c94a"/><path d="M18 -20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/>`;
+  case 'tile':return `<rect x="-20" y="-20" width="40" height="40" rx="8" fill="#3fbf8f" ${s}/><path d="M-9 -9H8V12" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  case 'tiles':return `<rect x="-27" y="-9" width="18" height="18" rx="4" fill="#3fbf8f" ${s}/><rect x="-9" y="-9" width="18" height="18" rx="4" fill="#3fbf8f" ${s}/><rect x="9" y="-9" width="18" height="18" rx="4" fill="#3fbf8f" ${s}/><path d="M-22 0l3 3 5-6M-4 0l3 3 5-6M14 0l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  case 'leaf':return `<path d="M-18 18C-20 -6 0 -22 22 -22C22 2 6 20 -18 18Z" fill="#7ad65a" ${s}/><path d="M-14 14L12 -12" stroke="${BO}" stroke-width="3" stroke-linecap="round"/>`;
+  case 'mountain':return `<path d="M-26 20L-6 -14L4 2L10 -6L26 20Z" fill="#8a9bb0" ${s}/><path d="M-6 -14L-12 -4L-8 -2L-4 -6L0 -6Z" fill="#fff"/><path d="M10 -6L6 0L10 1L14 0Z" fill="#fff"/>`;
+  case 'gem':return `<path d="M-22 -8L-12 -20H12L22 -8L0 22Z" fill="#ff5fa2" ${s}/><path d="M-22 -8H22M-12 -20L-6 -8L0 22M12 -20L6 -8L0 22M-6 -8L0 -20L6 -8" fill="none" stroke="${BO}" stroke-width="2"/><path d="M-12 -16L-8 -10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
+  case 'star':return `<path d="${bStar(0,2,26,11,5)}" fill="#ffd23a" ${s}/><path d="M-5 -6L0 -16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>`;
+  case 'flag':return `<path d="M-14 24V-24" stroke="${BO}" stroke-width="5" stroke-linecap="round"/><path d="M-14 -22H20L12 -10L20 2H-14Z" fill="#ff4d4d" ${s}/><path d="M-14 24V-24" stroke="#a86a2c" stroke-width="2" stroke-linecap="round"/>`;
+  case 'eye':return `<path d="M-26 0C-16 -16 16 -16 26 0C16 16 -16 16 -26 0Z" fill="${W}" ${s}/><circle r="9" fill="#2fb36f" stroke="${BO}" stroke-width="2.5"/><circle r="3.5" fill="${BO}"/><path d="M-24 22L24 -22" stroke="#ff4d4d" stroke-width="5" stroke-linecap="round"/>`;
+  case 'lock':return `<rect x="-16" y="-4" width="32" height="26" rx="5" fill="#c9ced6" ${s}/><path d="M-10 -4V-12A10 10 0 0 1 10 -12V-4" fill="none" ${s}/><circle cy="8" r="4" fill="${BO}"/>`;
+  case 'q':return `<text y="12" text-anchor="middle" font-size="40" font-weight="700" fill="#fff" stroke="${BO}" stroke-width="3" paint-order="stroke" font-family="IBM Plex Sans KR,sans-serif">?</text>`;}
+  return ''}
+let BID=0;
+/* 홀로그램: 무지갯빛 막이 흐르고, 가끔 빛줄기가 지나감 */
+function holoDefs(id,F){const dl=((BID*0.37)%3).toFixed(2);
+  return `<clipPath id="c${id}"><path d="${F}"/></clipPath>
+<linearGradient id="h${id}" x1="0" y1="0" x2="1" y2="1" spreadMethod="repeat"><stop offset="0" stop-color="#ff7ad9"/><stop offset=".2" stop-color="#7ae8ff"/><stop offset=".4" stop-color="#b6ff8a"/><stop offset=".6" stop-color="#fff07a"/><stop offset=".8" stop-color="#c49bff"/><stop offset="1" stop-color="#ff7ad9"/>
+<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1 1" dur="5s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="s${id}" x1="0" y1="0" x2="1" y2=".55"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/>
+<animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1.2 0;1.2 0" keyTimes="0;.45;1" dur="3.6s" begin="${dl}s" repeatCount="indefinite"/></linearGradient>`}
+function holoLayer(id){return `<g clip-path="url(#c${id})" class="holo-l"><rect width="120" height="130" fill="url(#h${id})" opacity=".3" style="mix-blend-mode:overlay"/><rect width="120" height="130" fill="url(#h${id})" opacity=".05"/><rect class="holo-s" width="120" height="130" fill="url(#s${id})" opacity=".7" style="mix-blend-mode:soft-light"/></g>`}
+function badgeSVG(t,icon,label,opt={}){const [nm,l,m,d,gl,gd]=TIERS[t];const id='bg'+(++BID);const lab=label||nm;const fs=lab.length>5?10.5:lab.length>4?12:13;
+  const F=bFrame(t);
+  return `<svg viewBox="0 0 120 130" class="bsvg${opt.locked?' locked':''}" role="img" aria-label="${esc(lab)} ${opt.locked?'아직 못 딴 ':''}${nm} 배지"><defs>
+<linearGradient id="r${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".45" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient>
+<radialGradient id="f${id}" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="${gl}"/><stop offset=".6" stop-color="${m}"/><stop offset="1" stop-color="${gd}"/></radialGradient>
+<linearGradient id="b${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient>${opt.locked?'':holoDefs(id,F)}</defs>
+<ellipse cx="60" cy="121" rx="34" ry="5" fill="#000" opacity=".18"/>${bFlames(t)}${bWings(t,`url(#b${id})`)}
+<path d="${F}" fill="url(#r${id})" stroke="${BO}" stroke-width="4.5" stroke-linejoin="round"/>
+<circle cx="60" cy="54" r="31" fill="${d}" stroke="${BO}" stroke-width="3"/><circle cx="60" cy="55" r="28" fill="url(#f${id})"/>
+<path d="M36 46C40 32 52 26 64 27C54 31 44 38 40 50Z" fill="#fff" opacity=".45"/>${bGem(t)}
+${opt.locked?'':holoLayer(id)}<g transform="translate(60 56) scale(.78)">${bEmblem(icon)}</g>
+<path d="M14 98L24 92H96L106 98L96 104L106 112H82V108H38V112H14L24 104Z" fill="${d}" stroke="${BO}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M24 90H96V108H24Z" fill="url(#b${id})" stroke="${BO}" stroke-width="3.5" stroke-linejoin="round"/><path d="M27 93H93" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+<text x="60" y="104" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-weight="700" font-size="${fs}" fill="#fff" stroke="${BO}" stroke-width="3" paint-order="stroke">${esc(lab)}</text></svg>`}
+
+/* ===== 업적 정의 (전부 실전 기준) ===== */
+/* steps: [기준값, 등급(0 브론즈 ~ 6 레전드)] · lower:true 는 작을수록 좋은 값(초) */
+const ACH=[
+ {id:'att',name:'연속 출석',rib:'연속 출석',icon:'cal',desc:'실전을 며칠 연속으로 풀었는지',unit:'일',steps:[[3,0],[7,1],[14,2],[30,3],[60,4],[100,5],[200,6]],v:s=>s.bestAtt},
+ {id:'solved',name:'푼 문제',rib:'푼 문제',icon:'tile',desc:'실전에서 맞힌 문제 수',unit:'문제',steps:[[10,0],[30,1],[60,2],[100,3],[200,4],[400,5],[700,6]],v:s=>s.solved},
+ {id:'streak',name:'연속 성공',rib:'연속 성공',icon:'flame',desc:'실전을 몇 판 연속으로 맞혔는지 (최고 기록)',unit:'판',steps:[[3,0],[5,1],[10,2],[15,3],[25,4],[40,5],[60,6]],v:s=>s.best},
+ {id:'sp5',name:'번개 손 · 자모 5개',rib:'속도 5',icon:'bolt',desc:'자모 5개 실전을 빨리 맞힌 최고 기록',unit:'초',lower:true,steps:[[60,0],[30,1],[20,2],[10,4]],v:s=>s.sp[5]},
+ {id:'sp6',name:'번개 손 · 자모 6개',rib:'속도 6',icon:'bolt',desc:'자모 6개 실전을 빨리 맞힌 최고 기록',unit:'초',lower:true,steps:[[60,1],[30,2],[20,3],[10,5]],v:s=>s.sp[6]},
+ {id:'sp7',name:'번개 손 · 자모 7개',rib:'속도 7',icon:'bolt',desc:'자모 7개 실전을 빨리 맞힌 최고 기록',unit:'초',lower:true,steps:[[60,2],[30,3],[20,4],[10,6]],v:s=>s.sp[7]},
+ {id:'w5',name:'1등 · 자모 5개',rib:'1등 5',icon:'crown',desc:'자모 5개 날짜별 랭킹 1등 횟수 (그날이 끝나야 확정)',unit:'번',steps:[[1,0],[3,1],[5,2],[10,3],[20,4],[40,5]],v:s=>s.win1[5]},
+ {id:'w6',name:'1등 · 자모 6개',rib:'1등 6',icon:'crown',desc:'자모 6개 날짜별 랭킹 1등 횟수 (그날이 끝나야 확정)',unit:'번',steps:[[1,0],[3,1],[5,2],[10,3],[20,4],[40,5]],v:s=>s.win1[6]},
+ {id:'w7',name:'1등 · 자모 7개',rib:'1등 7',icon:'crown',desc:'자모 7개 날짜별 랭킹 1등 횟수 (그날이 끝나야 확정)',unit:'번',steps:[[1,0],[3,1],[5,2],[10,3],[20,4],[40,5]],v:s=>s.win1[7]},
+ {id:'ws5',name:'연속 1등 · 자모 5개',rib:'연속1등 5',icon:'crowns',desc:'자모 5개에서 며칠 연속 1등을 했는지',unit:'일',steps:[[2,1],[3,2],[5,4],[10,6]],v:s=>s.win1s[5]},
+ {id:'ws6',name:'연속 1등 · 자모 6개',rib:'연속1등 6',icon:'crowns',desc:'자모 6개에서 며칠 연속 1등을 했는지',unit:'일',steps:[[2,1],[3,2],[5,4],[10,6]],v:s=>s.win1s[6]},
+ {id:'ws7',name:'연속 1등 · 자모 7개',rib:'연속1등 7',icon:'crowns',desc:'자모 7개에서 며칠 연속 1등을 했는지',unit:'일',steps:[[2,1],[3,2],[5,4],[10,6]],v:s=>s.win1s[7]},
+ {id:'easy',name:'쉬운 단어 정복',rib:'쉬운 단어',icon:'leaf',desc:'난이도 쉬움 단어를 맞힌 수',unit:'개',steps:[[10,0],[30,1],[60,2],[100,3],[200,4]],v:s=>s.lv[0]},
+ {id:'hard',name:'어려운 단어 정복',rib:'어려운 단어',icon:'mountain',desc:'난이도 어려움 단어를 맞힌 수',unit:'개',steps:[[5,1],[15,2],[30,3],[60,4],[100,5]],v:s=>s.lv[2]},
+ {id:'vhard',name:'극악 단어 정복',rib:'극악 단어',icon:'gem',desc:'난이도 매우 어려움 단어를 맞힌 수',unit:'개',steps:[[1,1],[5,2],[10,3],[20,4],[40,5],[70,6]],v:s=>s.lv[3]},
+ {id:'clutch',name:'클러치',rib:'클러치',icon:'hg',desc:'마지막 기회에 맞힌 횟수',unit:'번',steps:[[1,0],[5,1],[15,2],[30,3]],v:s=>s.clutch},
+ {id:'allc',name:'올클리어',rib:'올클리어',icon:'tiles',desc:'하루에 자모 5·6·7개를 전부 맞힌 날 수',unit:'일',steps:[[1,1],[5,2],[15,3],[30,4],[60,5]],v:s=>s.allc},
+ {id:'fb',name:'퍼스트 블러드',rib:'퍼스트',icon:'flag',desc:'자정 이후 그 문제를 가장 먼저 맞힌 횟수',unit:'번',steps:[[1,1],[5,2],[20,3],[50,4]],v:s=>s.fb},
+ {id:'one',name:'원샷',rib:'원샷',icon:'target',desc:'실전을 첫 번째 시도에 바로 맞히기',unit:'번',steps:[[1,5]],v:s=>s.one},
+ {id:'perf',name:'퍼펙트 데이',rib:'퍼펙트',icon:'star',desc:'하루에 자모 5·6·7개를 전부 3번 이내로 맞히기',unit:'일',steps:[[1,4],[5,6]],v:s=>s.perf},
+ {id:'owl',name:'올빼미',rib:'올빼미',icon:'moon',desc:'자정~새벽 1시 사이에 실전 맞히기',unit:'번',hidden:true,steps:[[1,0],[10,2]],v:s=>s.owl},
+ {id:'noy',name:'노란색은 사치',rib:'노랑 금지',icon:'eye',desc:'노란 칸을 한 번도 안 띄우고 맞히기',unit:'번',hidden:true,steps:[[1,2],[5,4]],v:s=>s.noy}];
+/* 날짜별 1등 · 퍼스트 블러드 (랭킹 점수판 전체로 계산, 1등은 지난 날만 확정) */
+let ACX=null,ACXsrc=null;
+function achCtx(){if(ACXsrc===rankDocs&&ACX)return ACX;const td=dayNum(),best={},first={};
+  (rankDocs||[]).forEach(d=>Object.values(d.res||{}).forEach(r=>{if(!r||!r.w||!r.d)return;const k=r.d+'-'+r.n;
+    if(r.d<td){const b=best[k];if(!b||r.tr<b.tr||(r.tr===b.tr&&(r.s<b.s||(r.s===b.s&&r.t<b.t))))best[k]={id:d.id,tr:r.tr,s:r.s,t:r.t}}
+    const f=first[k];if(r.t&&(!f||r.t<f.t))first[k]={id:d.id,t:r.t}}));
+  ACXsrc=rankDocs;return ACX={best,first}}
+function achStats(d){const rs=Object.values((d&&d.res)||{}).filter(r=>r&&r.d),x=pstat(d||{res:{}}),C=achCtx();
+  const sp={5:null,6:null,7:null},win1={5:0,6:0,7:0},win1s={5:0,6:0,7:0},lv={0:0,1:0,2:0,3:0};let clutch=0,fb=0,one=0,owl=0,noy=0;const byDay={};
+  rs.forEach(r=>{(byDay[r.d]=byDay[r.d]||{})[r.n]=r;if(!r.w)return;
+    if(r.s>0&&(sp[r.n]===null||r.s<sp[r.n]))sp[r.n]=r.s;if(r.lv!=null&&lv[r.lv]!=null)lv[r.lv]++;
+    if(r.tr===r.mx&&r.mx>1)clutch++;if(r.tr===1)one++;if(r.ny)noy++;
+    if(r.t){const h=new Date(r.t+KST).getUTCHours();if(h===0)owl++}
+    const k=r.d+'-'+r.n;if(C.first[k]&&C.first[k].id===d.id)fb++});
+  [5,6,7].forEach(n=>{const ds=Object.keys(C.best).filter(k=>k.endsWith('-'+n)&&C.best[k].id===d.id).map(k=>+k.split('-')[0]).sort((a,b)=>a-b);
+    win1[n]=ds.length;let run=0,bst=0,prev=null;ds.forEach(v=>{run=prev!==null&&v===prev+1?run+1:1;bst=Math.max(bst,run);prev=v});win1s[n]=bst});
+  let allc=0,perf=0;Object.values(byDay).forEach(m=>{if([5,6,7].every(n=>m[n]&&m[n].w)){allc++;if([5,6,7].every(n=>m[n].tr<=3))perf++}});
+  return {...x,sp,win1,win1s,lv,clutch,allc,fb,one,perf,owl,noy}}
+/* 업적별 진행 상황 */
+function achState(a,S){const v=a.v(S);let tier=-1,gi=-1,next=null;
+  a.steps.forEach(([th,t],i)=>{const ok=v!=null&&(a.lower?v<=th:v>=th);if(ok){tier=t;gi=i}else if(!next)next={th,t,i}});
+  return {v,tier,gi,next,gold:a.steps.slice(0,gi+1).reduce((s,[,t])=>s+TGOLD[t],0)}}
+function achAll(d){const S=achStats(d);return ACH.map(a=>({a,st:achState(a,S)}))}
+function achBadge(a,st,size){const locked=st.tier<0;const t=locked?(st.next?st.next.t:a.steps[0][1]):st.tier;
+  const icon=locked&&a.hidden?'q':a.icon,lab=locked&&a.hidden?'???':a.rib;return badgeSVG(t,icon,lab,{locked})}
+function achGrid(id,mine){const d=(rankDocs||[]).find(x=>x.id===id)||{id,res:{}};const L=achAll(d);const got=L.filter(x=>x.st.tier>=0);
+  const order=L.slice().sort((p,q)=>(q.st.tier>=0)-(p.st.tier>=0)||(q.st.tier-p.st.tier));
+  const show=mine?order:order;
+  return `<div class="ach-h"><span class="lb">업적</span><span class="ach-c"><b>${got.length}</b> / ${L.length}</span></div>
+  <div class="achg">${show.map(({a,st})=>`<button type="button" class="achb" data-ach="${a.id}" data-who="${esc(id)}" aria-label="${esc(a.hidden&&st.tier<0?'숨겨진 업적':a.name)}">${achBadge(a,st)}</button>`).join('')}</div>`}
+function fmtV(a,v){if(v==null)return '–';return a.lower?`${v}초`:`${v}${a.unit}`}
+function showAch(aid,who,back){const a=ACH.find(x=>x.id===aid);const d=(rankDocs||[]).find(x=>x.id===who)||{id:who,res:{}};const st=achState(a,achStats(d));
+  const hid=a.hidden&&st.tier<0;const me=who===uid;
+  let prog='';if(!hid){if(st.next){const cur=st.v==null?0:st.v;const pct=a.lower?(st.v==null?0:Math.max(0,Math.min(100,Math.round(st.next.th/Math.max(st.next.th,cur)*100)))):Math.min(100,Math.round(cur/st.next.th*100));
+      prog=`<div class="apg"><div class="apg-t"><span>다음 등급 <b>${TIERS[st.next.t][0]}</b></span><span>${a.lower?`최고 ${fmtV(a,st.v)} → 목표 ${st.next.th}초 이내`:`<b>${cur}</b> / ${st.next.th}${a.unit}`}</span></div><div class="pg"><b style="width:${pct}%"></b></div></div>`}
+    else prog=`<p class="adone">🎉 최고 등급까지 다 땄어!</p>`}
+  openDlg(`${back?'<button type="button" class="back" id="aBack">← 돌아가기</button>':''}
+  <div class="ad-top"><div class="ad-b">${achBadge(a,st)}</div><div><h2 class="disp" style="margin:0">${hid?'숨겨진 업적':esc(a.name)}</h2>
+  <p class="ad-d">${hid?'조건은 비밀이야. 달성하면 공개돼.':esc(a.desc)}</p>
+  <p class="ad-s">${st.tier>=0?`현재 <b>${TIERS[st.tier][0]}</b> 등급`:'아직 못 땄어'}${hid?'':` · 기록 <b>${fmtV(a,st.v)}</b>`}</p></div></div>
+  ${prog}
+  ${hid?'':`<ol class="atl">${a.steps.map(([th,t],i)=>`<li class="${i<=st.gi?'ok':''}"><span class="atl-b">${badgeSVG(t,a.icon,TIERS[t][0],{locked:i>st.gi})}</span><span class="atl-c">${a.lower?`${th}초 이내`:`${th}${a.unit}`}</span><span class="atl-g">${TGOLD[t]}G</span><span class="atl-k">${i<=st.gi?'✓':''}</span></li>`).join('')}</ol>`}
+  <p class="note">${me?'골드는 다음 업데이트(상점)부터 쓸 수 있어. 지금까지 딴 업적 골드도 그때 한꺼번에 들어와.':'실전 기록 기준이야.'}</p>`);
+  const b=$('aBack');if(b)b.onclick=back}
+/* 새로 딴 업적 알림 */
+function achKey(){return 'kd_ach_'+uid}
+function checkNewAch(){if(!uid||!rankDocs)return;const d=rankDocs.find(x=>x.id===uid);if(!d)return;const L=achAll(d);
+  const now={};L.forEach(({a,st})=>{if(st.tier>=0)now[a.id]=st.gi});const seen=ls.get(achKey(),null);ls.set(achKey(),now);
+  if(seen===null){const n=Object.keys(now).length;if(n){achPending={first:true,list:L.filter(x=>x.st.tier>=0)};showAchPending()}return}
+  const nw=L.filter(({a,st})=>st.tier>=0&&(seen[a.id]==null||seen[a.id]<st.gi));if(nw.length){achPending={first:false,list:nw};showAchPending()}}
+let achPending=null;
+function showAchPending(){if(!achPending)return;if(S&&S.over&&!$('game').hidden&&lastResultId!==S.id&&Date.now()-(S.t1||0)<8000){setTimeout(showAchPending,600);return}if(!$('ov').hidden||!$('admin').hidden){return}const p=achPending;achPending=null;
+  openDlg(`<h2 class="disp">${p.first?'업적이 열렸어!':'새 업적 달성!'}</h2><p class="sub2">${p.first?`지금까지 실전 기록으로 업적 <b>${p.list.length}개</b>를 땄어.`:'축하해! 이번에 딴 업적이야.'}</p>
+  <div class="achg">${p.list.map(({a,st})=>`<button type="button" class="achb" data-ach="${a.id}" data-who="${esc(uid)}">${achBadge(a,st)}</button>`).join('')}</div>
+  <div class="acts"><button class="btn" type="button" id="achOk">좋아!</button></div>`);$('achOk').onclick=closeDlg}
+
+/* 플레이어 목록 · 프로필 (실전 기록 기준) */
+const PSORT=[['solved','푼 문제'],['days','출석일'],['played','도전'],['rate','승률'],['recent','최근']];
+function pstat(d){const rs=Object.values(d.res||{}).filter(r=>r&&r.d);const win=rs.filter(r=>r.w);const days=[...new Set(rs.map(r=>r.d))].sort((a,b)=>a-b);
+  const by={};[5,6,7].forEach(n=>{const x=rs.filter(r=>r.n===n);by[n]={p:x.length,w:x.filter(r=>r.w).length}});
+  const seq=rs.slice().sort((a,b)=>(a.d-b.d)||((a.t||0)-(b.t||0)));let cur=0,best=0;seq.forEach(r=>{cur=r.w?cur+1:0;best=Math.max(best,cur)});
+  let att=0,bestAtt=0,run=0,prev=null;days.forEach(x=>{run=prev!==null&&x===prev+1?run+1:1;bestAtt=Math.max(bestAtt,run);prev=x});
+  const td=dayNum();if(days.length&&(days[days.length-1]===td||days[days.length-1]===td-1)){att=1;for(let k=days.length-1;k>0&&days[k-1]===days[k]-1;k--)att++}
+  return {id:d.id,name:d.name||'이름 없음',skin:d.skin||'',played:rs.length,solved:win.length,rate:rs.length?Math.round(win.length/rs.length*100):0,days:days.length,att,bestAtt,best,by,last:Math.max(0,...rs.map(r=>r.t||0)),lastDay:days.length?days[days.length-1]:0,avg:win.length?win.reduce((s,r)=>s+r.tr,0)/win.length:0}}
+function psorted(key){const L=(rankDocs||[]).map(pstat).filter(x=>x.played);
+  const f={solved:(a,b)=>(b.solved-a.solved)||(b.played-a.played)||(b.days-a.days),days:(a,b)=>(b.days-a.days)||(b.solved-a.solved),played:(a,b)=>(b.played-a.played)||(b.solved-a.solved),
+    rate:(a,b)=>(b.rate-a.rate)||(b.played-a.played),recent:(a,b)=>b.last-a.last}[key];return L.sort(f)}
+const pval=(x,k)=>k==='solved'?`${x.solved}<small>문제</small>`:k==='days'?`${x.days}<small>일</small>`:k==='played'?`${x.played}<small>판</small>`:k==='rate'?`${x.rate}<small>%</small>`:`<small>${x.last?fmtT(x.last):'–'}</small>`;
+const nameHTML=x=>`<span class="pn skin-${esc(x.skin||'base')}">${esc(x.name)}</span>`;
+let pSort='solved';
+function showPlayers(tab='list'){startRanks();let t=tab;const draw=()=>{rankDraw=draw;
+  const tabs=`<div class="chips seg" style="display:inline-flex">${[['list','👥 플레이어'],['me','내 프로필']].map(([k,l])=>`<button type="button" data-pt="${k}" aria-pressed="${k===t}">${l}</button>`).join('')}</div>`;
+  if(t==='me'){openDlg(`<h2 class="disp">내 프로필</h2>${tabs}${profileHTML(uid,true)}${settingsHTML()}`);bindSettings()}
+  else{const L=rankDocs===null?null:psorted(pSort);
+    openDlg(`<h2 class="disp">플레이어</h2>${tabs}
+    <div class="psort" role="group" aria-label="정렬">${PSORT.map(([k,l])=>`<button type="button" data-ps="${k}" aria-pressed="${k===pSort}">${l}</button>`).join('')}</div>
+    ${L===null?'<p class="empty">불러오는 중…</p>':L.length?`<ol class="pl">${L.map((x,i)=>`<li><button type="button" data-pid="${esc(x.id)}" class="${x.id===uid?'me':''}"><span class="rk-i">${pSort==='recent'?'':medal(i)}</span>${nameHTML(x)}${x.id===uid?'<span class="mechip">나</span>':''}<span class="pv">${pval(x,pSort)}</span></button></li>`).join('')}</ol>`:'<p class="empty">아직 실전을 푼 사람이 없어.</p>'}
+    <p class="note">실전 기록 기준이야. 실전을 한 번이라도 푼 사람이 목록에 올라와.</p>`);
+    $('dlg').querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{pSort=b.dataset.ps;draw()});
+    $('dlg').querySelectorAll('[data-pid]').forEach(b=>b.onclick=()=>showProfile(b.dataset.pid,()=>showPlayers('list')))}
+  $('dlg').querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{t=b.dataset.pt;draw()})};
+  draw()}
+function profileHTML(id,mine){const d=(rankDocs||[]).find(x=>x.id===id);const x=pstat(d||{id,name:mine?name:'',res:{}});if(mine&&name)x.name=name;
+  const L=psorted('solved');const rank=L.findIndex(y=>y.id===id)+1;
+  const bar=n=>{const b=x.by[n],r=b.p?Math.round(b.w/b.p*100):0;return `<div class="lr"><span>자모 ${n}개</span><i><b style="width:${r}%"></b></i><em>${b.p?r+'%':'–'}</em><small>${b.w}/${b.p}</small></div>`};
+  return `<div class="pcard">
+    <div class="pc-h"><div class="pc-av" aria-hidden="true">${esc((x.name||'?').slice(0,1))}</div><div><div class="pc-n">${nameHTML(x)}${mine?'<span class="mechip">나</span>':''}</div>
+      <div class="pc-r">${rankDocs===null?'불러오는 중…':rank?`전체 <b>${rank}위</b> / ${L.length}명 · 푼 문제 기준`:'아직 실전 기록이 없어'}</div></div></div>
+    <div class="nums pc-nums"><div><b>${x.solved}</b><span>푼 문제</span></div><div><b>${x.rate}%</b><span>승률</span></div><div><b>${x.days}</b><span>출석일</span></div><div><b>${x.best}</b><span>최고 연승</span></div></div>
+    <h3 class="h3s">길이별 승률</h3><div class="lrs">${[5,6,7].map(bar).join('')}</div>
+    <div class="pc-meta"><span>🔥 연속 출석 <b>${x.att}일</b> (최고 ${x.bestAtt}일)</span><span>🎯 성공 평균 <b>${x.solved?x.avg.toFixed(1)+'번':'–'}</b></span><span>🕒 마지막 실전 <b>${x.lastDay?dayLabel(x.lastDay):'–'}</b></span></div>
+    <div class="pc-ach">${rankDocs===null?'':achGrid(id,mine)}</div>
+    <div class="pc-skins"><span class="lb">보유 스킨</span><span class="skinchip">기본</span><span class="note">스킨은 다음 업데이트에서 열려</span></div></div>`}
+function showProfile(id,back){const draw=()=>{rankDraw=draw;const me=id===uid;openDlg(`<button type="button" class="back" id="pBack">← 플레이어 목록</button>${profileHTML(id,me)}${me?'<div class="acts"><button class="btn sec" type="button" id="pEdit">내 프로필 편집</button></div>':''}`);
+  $('pBack').onclick=back;const e=$('pEdit');if(e)e.onclick=()=>showPlayers('me')};draw()}
+function settingsHTML(){const t=ls.get('kd_theme','system');return `<h3 class="h3s">프로필 편집</h3>
   <form class="set" id="sf"><label for="sn">사용자 이름</label><div class="row2"><input class="inp" id="sn" maxlength="10" autocomplete="off"><button class="btn" type="submit">저장</button></div><p class="err" id="snerr"></p></form>
   <div class="set"><span class="lb">화면</span><div class="seg" id="thm">${THEMES.map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${k===t}">${l}</button>`).join('')}</div></div>
-  <div class="set"><span class="lb">계정</span><p class="acct"></p><button class="btn sec" type="button" id="lo">로그아웃</button></div>`);
-  $('sn').value=name;$('dlg').querySelector('.acct').textContent=email||'';
+  <div class="set"><span class="lb">계정</span><p class="acct"></p><button class="btn sec" type="button" id="lo">로그아웃</button></div>`}
+function bindSettings(){$('sn').value=name;$('dlg').querySelector('.acct').textContent=email||'';
   $('thm').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;applyTheme(b.dataset.t);$('thm').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))};
-  $('sf').onsubmit=async e=>{e.preventDefault();const r=await setUsername($('sn').value,$('snerr'));if(r){syncRank();closeDlg();toast('이름을 바꿨어');if(!$('pick').hidden)renderPick();if(!$('mode').hidden)renderMode()}};
+  $('sf').onsubmit=async e=>{e.preventDefault();const r=await setUsername($('sn').value,$('snerr'));if(r){syncRank();toast('이름을 바꿨어');const d=(rankDocs||[]).find(x=>x.id===uid);if(d)d.name=name;showPlayers('me');if(!$('pick').hidden)renderPick();if(!$('mode').hidden)renderMode()}};
   $('lo').onclick=()=>{closeDlg();giveUpThen(async()=>{S=null;try{await FB.signOut()}catch(e){}})}}
-document.querySelectorAll('[data-set]').forEach(b=>b.onclick=showSettings);
+function showSettings(){showPlayers('list')}
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>showPlayers('list'));
+$('mPlayers').onclick=()=>showPlayers('list');$('mMe').onclick=()=>showPlayers('me');
 
 /* 사용자 이름 */
 const NAME_RE=/^[가-힣a-zA-Z0-9_]{2,10}$/;
@@ -120911,8 +121132,8 @@ async function onUser0(u,hold){held=false;if(unsubRank){try{unsubRank()}catch(e)
   if(unsubCfg){try{unsubCfg()}catch(e){}}try{unsubCfg=FB.listenDoc('config/main',c=>{if(c&&c.tries)applyTries(c.tries)})}catch(e){unsubCfg=null}
   try{const m=await withTimeout(FB.get('plays/'+uid));myDoc={games:[],del:[],...(m||{})};if(!Array.isArray(myDoc.games))myDoc.games=[]}catch(e){myDoc={games:[],del:[]}}
   name=myDoc.name||'';if(ls.get('kd_pend_'+uid,[]).length)push();else syncRank();
-  if(hold){held=true;showScreen('login');setG(`${name||email} 계정으로 계속하기`);$('gbtn').disabled=false;$('other').hidden=false;$('gbtn').focus();return}
-  proceed()}
+  if(hold){held=true;startRanks();showScreen('login');setG(`${name||email} 계정으로 계속하기`);$('gbtn').disabled=false;$('other').hidden=false;$('gbtn').focus();return}
+  proceed();startRanks()}
 let booted=false;
 const unsplash=()=>{const sp=$('splash');if(sp)sp.hidden=true};
 window.__onUser=async u=>{const hold=!!u&&firstAuth&&!signingIn;firstAuth=false;booted=true;await onUser(u,hold);unsplash()};
