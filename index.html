@@ -120906,6 +120906,9 @@ function bEmblem(k){const s=`stroke="${BO}" stroke-width="3.5" stroke-linejoin="
   case 'q':return `<text y="12" text-anchor="middle" font-size="40" font-weight="700" fill="#fff" stroke="${BO}" stroke-width="3" paint-order="stroke" font-family="IBM Plex Sans KR,sans-serif">?</text>`;}
   return ''}
 const coinTag=n=>`<span class="gold"><span class="coin" aria-hidden="true"></span>${n}<span class="sr-only">골드</span></span>`;
+const NUMC={5:['#3fbf8f','#1f6e52'],6:['#ffb020','#9a5f00'],7:['#9a6bff','#4b23a8']};
+const numChip=n=>{const [c,dk]=NUMC[n]||['#888','#333'];return `<g transform="translate(90 26)"><circle r="15" fill="${dk}" stroke="${BO}" stroke-width="3.5"/><circle r="11.5" fill="${c}"/><path d="M-8 -5A9.5 9.5 0 0 1 6 -9" stroke="#fff" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/><text y="6" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-weight="800" font-size="17" fill="#fff" stroke="${BO}" stroke-width="3" paint-order="stroke">${n}</text></g>`};
+const achNum=a=>/^(sk|sp|w|ws)[567]$/.test(a.id)?a.id.slice(-1):'';
 let BID=0;
 /* 홀로그램: 무지갯빛 막이 흐르고, 가끔 빛줄기가 지나감 */
 function holoDefs(id,F){const dl=((BID*0.37)%3).toFixed(2);
@@ -120928,6 +120931,7 @@ function badgeSVG(t,icon,label,opt={}){const [nm,l,m,d,gl,gd]=TIERS[t];const id=
 <circle cx="60" cy="54" r="31" fill="${d}" stroke="${BO}" stroke-width="3"/><circle cx="60" cy="55" r="28" fill="url(#f${id})"/>
 <path d="M36 46C40 32 52 26 64 27C54 31 44 38 40 50Z" fill="#fff" opacity=".45"/>${bGem(t)}
 ${opt.locked?'':holoLayer(id)}<g transform="translate(60 56) scale(.78)">${bEmblem(icon)}</g>
+${opt.num?numChip(opt.num):''}
 <path d="M14 98L24 92H96L106 98L96 104L106 112H82V108H38V112H14L24 104Z" fill="${d}" stroke="${BO}" stroke-width="3" stroke-linejoin="round"/>
 <path d="M24 90H96V108H24Z" fill="url(#b${id})" stroke="${BO}" stroke-width="3.5" stroke-linejoin="round"/><path d="M27 93H93" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
 <text x="60" y="104" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-weight="700" font-size="${fs}" fill="#fff" stroke="${BO}" stroke-width="3" paint-order="stroke">${esc(lab)}</text></svg>`}
@@ -120955,10 +120959,10 @@ const ACH=[
  {id:'lv3',name:'매우 어려움 단어 정복',rib:'매우 어려움',icon:'gem',desc:'난이도 매우 어려움 단어를 맞힌 수',unit:'개',steps:[[1,0],[5,1],[10,2],[20,3],[35,4],[60,5],[100,6]],v:s=>s.lv[3]},
  {id:'clutch',name:'클러치',rib:'클러치',icon:'hg',desc:'마지막 기회에 맞힌 횟수',unit:'번',steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.clutch},
  {id:'allc',name:'올클리어',rib:'올클리어',icon:'tiles',desc:'하루에 자모 5·6·7개를 전부 맞힌 날 수',unit:'일',steps:[[1,0],[5,1],[10,2],[20,3],[35,4],[60,5],[100,6]],v:s=>s.allc},
- {id:'fb',name:'퍼스트 블러드',rib:'퍼스트',icon:'flag',desc:'자정 이후 그 문제를 가장 먼저 맞힌 횟수',unit:'번',steps:[[1,0],[3,1],[5,2],[10,3],[20,4],[40,5],[70,6]],v:s=>s.fb},
+ {id:'fb',name:'퍼스트 블러드',rib:'퍼스트',icon:'flag',desc:'자정 이후 그 문제를 가장 먼저 맞힌 횟수. 자모 5·6·7개를 따로 세서, 하루에 최대 3번까지 쌓을 수 있어.',unit:'번',steps:[[10,0],[20,1],[40,2],[60,3],[100,4],[160,5],[240,6]],v:s=>s.fb},
  {id:'perf',name:'퍼펙트 데이',rib:'퍼펙트',icon:'star',desc:'하루에 자모 5·6·7개를 전부 3번 이내로 맞힌 날 수',unit:'일',steps:[[1,2],[3,3],[5,4],[10,5],[20,6]],v:s=>s.perf},
  {id:'one',name:'원샷',rib:'원샷',icon:'target',desc:'실전을 첫 번째 시도에 바로 맞힌 횟수',unit:'번',steps:[[1,4],[3,5],[5,6]],v:s=>s.one},
- {id:'owl',name:'올빼미',rib:'올빼미',icon:'moon',desc:'자정~새벽 1시 사이에 실전을 맞힌 횟수',unit:'번',hidden:true,steps:[[1,0],[5,1],[10,2],[20,3],[35,4],[60,5],[100,6]],v:s=>s.owl},
+ {id:'owl',name:'올빼미',rib:'올빼미',icon:'moon',desc:'자정~새벽 1시 사이에 실전을 맞힌 횟수',unit:'번',hidden:true,steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.owl},
  {id:'noy',name:'노란색은 사치',rib:'노랑 금지',icon:'eye',desc:'노란 칸을 한 번도 안 띄우고 맞힌 횟수',unit:'번',hidden:true,steps:[[1,0],[3,1],[5,2],[10,3],[20,4],[35,5],[60,6]],v:s=>s.noy}];
 /* 날짜별 1등 · 퍼스트 블러드 (랭킹 점수판 전체로 계산, 1등은 지난 날만 확정) */
 let ACX=null,ACXsrc=null;
@@ -120990,7 +120994,7 @@ function goldOf(d){const rs=Object.values((d&&d.res)||{}).filter(r=>r&&r.d);if(!
   return {total:WELCOME_G+ach+daily-spent,welcome:WELCOME_G,ach,daily,spent}}
 function achAll(d){const S=achStats(d);return ACH.map(a=>({a,st:achState(a,S)}))}
 function achBadge(a,st,size){const locked=st.tier<0;const t=locked?(st.next?st.next.t:a.steps[0][1]):st.tier;
-  const icon=locked&&a.hidden?'q':a.icon,lab=locked&&a.hidden?'???':a.rib;return badgeSVG(t,icon,lab,{locked})}
+  const icon=locked&&a.hidden?'q':a.icon,lab=locked&&a.hidden?'???':a.rib;return badgeSVG(t,icon,lab,{locked,num:achNum(a)})}
 function achGrid(id,mine){const d=(rankDocs||[]).find(x=>x.id===id)||{id,res:{}};const L=achAll(d);const got=L.filter(x=>x.st.tier>=0);
   const order=L.slice().sort((p,q)=>(q.st.tier>=0)-(p.st.tier>=0)||(q.st.tier-p.st.tier));
   const show=mine?order:order;
@@ -121007,7 +121011,7 @@ function showAch(aid,who,back){const a=ACH.find(x=>x.id===aid);const d=(rankDocs
   <p class="ad-d">${hid?'조건은 비밀이야. 달성하면 공개돼.':esc(a.desc)}</p>
   <p class="ad-s">${st.tier>=0?`현재 <b>${TIERS[st.tier][0]}</b> 등급`:'아직 못 땄어'}${hid?'':a.cur?` · 최고 기록 <b>${fmtV(a,st.v)}</b> · 지금 연속 <b>${fmtV(a,st.cur)}</b>`:` · 기록 <b>${fmtV(a,st.v)}</b>`}</p></div></div>
   ${prog}${a.cur&&!hid?'<p class="note" style="margin:0 0 6px">연속이 끊기면 진행도는 0부터 다시 쌓여. 이미 딴 등급은 그대로야.</p>':''}
-  ${hid?'':`<ol class="atl">${a.steps.map(([th,t],i)=>`<li class="${i<=st.gi?'ok':''}"><span class="atl-b">${badgeSVG(t,a.icon,TIERS[t][0],{locked:i>st.gi})}</span><span class="atl-c">${a.lower?`${th}초 이내`:`${th}${a.unit}`}</span><span class="atl-g">${coinTag(TGOLD[t])}</span><span class="atl-k">${i<=st.gi?'✓':''}</span></li>`).join('')}</ol>`}
+  ${hid?'':`<ol class="atl">${a.steps.map(([th,t],i)=>`<li class="${i<=st.gi?'ok':''}"><span class="atl-b">${badgeSVG(t,a.icon,TIERS[t][0],{locked:i>st.gi,num:achNum(a)})}</span><span class="atl-c">${a.lower?`${th}초 이내`:`${th}${a.unit}`}</span><span class="atl-g">${coinTag(TGOLD[t])}</span><span class="atl-k">${i<=st.gi?'✓':''}</span></li>`).join('')}</ol>`}
   <p class="note">${me?'골드는 다음 업데이트(상점)부터 쓸 수 있어. 지금까지 딴 업적 골드도 그때 한꺼번에 들어와.':'실전 기록 기준이야.'}</p>`);
   const b=$('aBack');if(b)b.onclick=back}
 /* 새로 딴 업적 알림 */
