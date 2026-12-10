@@ -299,7 +299,7 @@ small.dl{display:block;font-size:11px;font-weight:600;color:var(--mut)}
 #rankBtn{justify-self:start;height:48px;font-size:15px}
 .rk{list-style:none;margin:8px 0 12px;padding:0;display:grid;gap:6px}
 .rk li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto 5.6em;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px}
-.rk li.me{border-color:var(--g);background:color-mix(in srgb,var(--g) 10%,transparent)}
+.rk li[data-rpid]{cursor:pointer}.rk li[data-rpid]:hover{border-color:var(--ink)}.rk li.me{border-color:var(--g);background:color-mix(in srgb,var(--g) 10%,transparent)}
 .rk-i{font-weight:700;text-align:center;font-size:17px}.rk-n{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rk-v{font-weight:700;font-variant-numeric:tabular-nums}.rk-v small{color:var(--mut);font-weight:500}
 .rk-s{color:var(--mut);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
@@ -120698,7 +120698,7 @@ function startDaily(n){const d=dayNum(),r=dailyRec(n,d);
   const w=dailyAnswer(n,d);S={id:'d'+d+'-'+n+'-'+Date.now().toString(36),mode:'d',day:d,len:n,answer:w,a:decomp(w),who:uid,max:maxOf(n),gs:[],cur:[],over:false,won:false,t0:Date.now()};save();renderAll()}
 function myGames(){return (myDoc&&myDoc.games)||[]}
 let NAV='push';
-function navMark(id){if(NAV==='none')return;const st={s:id,m:MODE,n:S?S.len:0},cur=history.state;if(id==='people'){st.v=PV.v;st.pid=PV.pid||null}
+function navMark(id){if(NAV==='none')return;const st={s:id,m:MODE,n:S?S.len:0},cur=history.state;if(id==='people'){st.v=PV.v;st.pid=PV.pid||null;if(PV.from)st.f=PV.from}
   const rep=NAV==='replace'||!cur||!cur.s||(cur.s===id&&cur.v===st.v&&(cur.pid||null)===(st.pid||null))||id==='login'||id==='setname'||cur.s==='login'||cur.s==='setname';
   if(id==='people')st.pd=cur&&cur.s==='people'?(cur.pd||1)+(rep?0:1):1;
   try{if(rep)history.replaceState(st,'');else history.pushState(st,'')}catch(e){}}
@@ -120706,7 +120706,7 @@ function showScreen(id){closeMenu&&$('menu')&&closeMenu();updAv();['login','setn
 window.addEventListener('popstate',e=>{const st=e.state;if(!uid||held||!st||!st.s)return;closeDlg();NAV='none';
   try{if(st.s==='admin'){if(owner)openAdmin();return}$('admin').hidden=true;
     if(st.s==='mode'||st.s==='login'||st.s==='setname'){if(name)showMode()}
-    else if(st.s==='people'){if(st.v==='rank')showRank();else if(st.v==='stats')showStats();else showPeople(st.v||'list',st.pid||null)}
+    else if(st.s==='people'){if(st.v==='rank')showRank(RKO||{});else if(st.v==='stats')showStats();else showPeople(st.v||'list',st.pid||null,st.f||null)}
     else if(st.s==='pick'){setMode(st.m);showPick()}
     else if(st.s==='game'){setMode(st.m);startLen(st.n||5)}}finally{NAV='push'}});
 function statusChips(){const d=dayNum();return [5,6,7].map(n=>{const s=dailyState(n,d);return s.done?`<span class="${s.won?'ok':'no'}">${n}개 ${s.won?s.tries+'/'+s.max:'X/'+s.max}</span>`:s.going?`<span>${n}개 하는 중</span>`:`<span>${n}개 도전 전</span>`}).join('')}
@@ -120821,15 +120821,16 @@ function showRank(opt={}){closeDlg();PV={v:'rank',pid:null};showScreen('people')
       body=`<div class="rk-nav"><button type="button" class="ib" id="rkPrev" aria-label="전날" ${day<=FIRST_DAY?'disabled':''}><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="rk-date" id="rkDate" aria-expanded="${calOpen}">📅 ${(()=>{const t=new Date(day*DAYMS);return `${t.getUTCFullYear()}년 ${t.getUTCMonth()+1}월 ${t.getUTCDate()}일`})()}${day===today?' (오늘)':''}</button><button type="button" class="ib" id="rkNext" aria-label="다음 날" ${day>=today?'disabled':''}><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
       ${calOpen?calHTML(day,cy,cm,n):''}
       <div class="chips seg" style="display:inline-flex">${[5,6,7].map(k=>`<button type="button" data-rn="${k}" aria-pressed="${k===n}">자모 ${k}개</button>`).join('')}</div>
-      ${rows.length?`<ol class="rk">${rows.map((x,i)=>`<li class="${x.id===uid?'me':''}"><span class="rk-i">${x.r.w?medal(rows.filter(y=>y.r.w).indexOf(x)):'–'}</span><span class="rk-n">${esc(x.name)}</span><span class="rk-v ${x.r.w?'ok':'no'}">${x.r.w?`${x.r.tr}/${x.r.mx}`:`X/${x.r.mx}`}</span><span class="rk-s">${fmtD(x.r.s*1000)}</span></li>`).join('')}</ol>`:`<p class="empty">${day===today?'아직 아무도 안 풀었어. 1등 해 봐!':'이날은 푼 사람이 없어.'}</p>`}
+      ${rows.length?`<ol class="rk">${rows.map((x,i)=>`<li class="${x.id===uid?'me':''}" data-rpid="${esc(x.id)}" role="button" tabindex="0" aria-label="${esc(x.name)} 프로필 보기"><span class="rk-i">${x.r.w?medal(rows.filter(y=>y.r.w).indexOf(x)):'–'}</span><span class="rk-n">${esc(x.name)}</span><span class="rk-v ${x.r.w?'ok':'no'}">${x.r.w?`${x.r.tr}/${x.r.mx}`:`X/${x.r.mx}`}</span><span class="rk-s">${fmtD(x.r.s*1000)}</span></li>`).join('')}</ol>`:`<p class="empty">${day===today?'아직 아무도 안 풀었어. 1등 해 봐!':'이날은 푼 사람이 없어.'}</p>`}
       <p class="note">시도 횟수가 적은 순, 같으면 빨리 푼 순이야.</p>`}
     else{const rows=rankRowsAll(an);
       body=`<div class="chips seg" style="display:inline-flex">${[0,5,6,7].map(k=>`<button type="button" data-ra="${k}" aria-pressed="${k===an}">${k?'자모 '+k+'개':'전체'}</button>`).join('')}</div>
-      ${rows.length?`<ol class="rk">${rows.map((x,i)=>`<li class="${x.id===uid?'me':''}"><span class="rk-i">${medal(i)}</span><span class="rk-n">${esc(x.name)}</span><span class="rk-v">${x.w}승 <small>/ ${x.p}판</small></span><span class="rk-s">${x.w?'평균 '+x.avg.toFixed(1)+'번':'–'}</span></li>`).join('')}</ol>`:'<p class="empty">아직 기록이 없어.</p>'}
+      ${rows.length?`<ol class="rk">${rows.map((x,i)=>`<li class="${x.id===uid?'me':''}" data-rpid="${esc(x.id)}" role="button" tabindex="0" aria-label="${esc(x.name)} 프로필 보기"><span class="rk-i">${medal(i)}</span><span class="rk-n">${esc(x.name)}</span><span class="rk-v">${x.w}승 <small>/ ${x.p}판</small></span><span class="rk-s">${x.w?'평균 '+x.avg.toFixed(1)+'번':'–'}</span></li>`).join('')}</ol>`:'<p class="empty">아직 기록이 없어.</p>'}
       <p class="note">성공한 판 수가 많은 순, 같으면 평균 시도가 적은 순이야.</p>`}
     pageSet('실전 랭킹',`<div class="chips seg" style="display:inline-flex">${[['today','날짜별'],['all','누적']].map(([k,l])=>`<button type="button" data-rt="${k}" aria-pressed="${k===tab}">${l}</button>`).join('')}</div>${body}`);
     const q=s=>$('pp').querySelectorAll(s);
     q('[data-rt]').forEach(b=>b.onclick=()=>{tab=b.dataset.rt;draw()});q('[data-rn]').forEach(b=>b.onclick=()=>{n=+b.dataset.rn;draw()});q('[data-ra]').forEach(b=>b.onclick=()=>{an=+b.dataset.ra;draw()});
+    RKO={tab,day,n};q('[data-rpid]').forEach(li=>{const go=()=>showPeople('prof',li.dataset.rpid,'rank');li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
     const p=$('rkPrev'),x=$('rkNext');if(p)p.onclick=()=>{if(day>FIRST_DAY){day--;setCal(day);draw()}};if(x)x.onclick=()=>{if(day<today){day++;setCal(day);draw()}};
     const dt=$('rkDate');if(dt)dt.onclick=()=>{calOpen=!calOpen;setCal(day);draw()};
     q("[data-cday]").forEach(b=>b.onclick=()=>{day=+b.dataset.cday;calOpen=false;draw()});
@@ -120837,7 +120838,7 @@ function showRank(opt={}){closeDlg();PV={v:'rank',pid:null};showScreen('people')
     const sy=$('cy'),sm=$('cmo');if(sy)sy.onchange=()=>{cy=+sy.value;const t=new Date(dayNum()*DAYMS);if(cy*12+cm>t.getUTCFullYear()*12+t.getUTCMonth())cm=t.getUTCMonth();const f=new Date(FIRST_DAY*DAYMS);if(cy*12+cm<f.getUTCFullYear()*12+f.getUTCMonth())cm=f.getUTCMonth();draw()};if(sm)sm.onchange=()=>{cm=+sm.value;draw()}};
   PV.draw=draw;rankDraw=null;draw();
   startRanks()}
-let rankDraw=null;
+let rankDraw=null,RKO=null;
 function onRanks(){try{checkNewAch()}catch(e){console.error(e)}if(!$('people').hidden&&!(document.activeElement&&document.activeElement.id==='sn'))renderPeople();if(!$('ov').hidden&&rankDraw&&($('dlg').querySelector('[data-rt]')||$('dlg').querySelector('[data-pt]')||$('dlg').querySelector('.pcard'))&&!(document.activeElement&&document.activeElement.id==='sn'))rankDraw();fillDstat()}
 function startRanks(){if(unsubRank||!window.FB)return;try{unsubRank=FB.listen('ranks',docs=>{rankDocs=docs;onRanks()},()=>{rankDocs=rankDocs||[];onRanks()})}catch(e){rankDocs=[]}}
 function fillDstat(){const el=$('dstat');if(!el||!S||S.mode!=='d')return;if(rankDocs===null){el.textContent='다른 사람들 결과 불러오는 중…';return}
@@ -121111,7 +121112,7 @@ const pval=(x,k)=>k==='solved'?`${x.solved}<small>문제</small>`:k==='days'?`${
 const nameLen=s=>[...String(s||'')].reduce((t,c)=>t+(/[가-힣]/.test(c)?1:.6),0);
 const nameHTML=x=>{const L=nameLen(x.name);return `<span class="pn skin-${esc(x.skin||'base')}${L>8.5?' pn-xs':L>6.5?' pn-s':''}">${esc(x.name)}</span>`};
 let pSort='solved',PV={v:'list',pid:null};
-function showPeople(v='list',pid=null){PV={v,pid,draw:null};startRanks();showScreen('people');renderPeople();$('pp').scrollTop=0}
+function showPeople(v='list',pid=null,from=null){PV={v,pid,draw:null,from};startRanks();showScreen('people');renderPeople();$('pp').scrollTop=0}
 function showPlayers(tab='list'){showPeople(tab==='me'?'me':'list')}
 function showProfile(id){showPeople(id===uid?'me':'prof',id)}
 function peopleBack(){const pd=history.state&&history.state.s==='people'?history.state.pd||0:0;if(pd>0&&history.length>pd)history.go(-pd);else showMode()}
@@ -121119,7 +121120,7 @@ function pageSet(title,html){$('pp').innerHTML=`<div class="pp-h"><button type="
 function renderPeople(){const el=$('pp');if(!el||$('people').hidden)return;if((PV.v==='rank'||PV.v==='stats')&&PV.draw){PV.draw();return}rankDraw=null;const v=PV.v;
   const tabs=`<div class="pp-h"><button type="button" class="back" id="ppBack">← 돌아가기</button><div class="chips seg" style="display:inline-flex">${[['list','👥 플레이어'],['me','내 프로필']].map(([k,l])=>`<button type="button" data-pt="${k}" aria-pressed="${k===(v==='prof'?'list':v)}">${l}</button>`).join('')}</div></div>`;
   if(v==='me'){el.innerHTML=`${tabs}<h2 class="disp">내 프로필</h2>${profileHTML(uid,true)}<div class="acts" style="margin-top:0"><button class="btn sec" type="button" id="tierBtn">🏅 등급 설명</button></div>${settingsHTML()}`;bindSettings();$('tierBtn').onclick=showTierInfo}
-  else if(v==='prof'){const me=PV.pid===uid;el.innerHTML=`${tabs}<button type="button" class="back" id="pBack">← 플레이어 목록</button>${profileHTML(PV.pid,me)}`;$('pBack').onclick=()=>{if(history.state&&history.state.v==='prof')history.back();else showPeople('list')}}
+  else if(v==='prof'){const me=PV.pid===uid;el.innerHTML=`${tabs}<button type="button" class="back" id="pBack">${PV.from==='rank'?'← 실전 랭킹':'← 플레이어 목록'}</button>${profileHTML(PV.pid,me)}`;$('pBack').onclick=()=>{const fr=PV.from;if(history.state&&history.state.v==='prof'&&history.state.pd>1)history.back();else if(fr==='rank')showRank(RKO||{});else showPeople('list')}}
   else{const L=rankDocs===null?null:psorted(pSort);
     el.innerHTML=`${tabs}<h2 class="disp">플레이어</h2>
     <div class="psort" role="group" aria-label="정렬">${PSORT.map(([k,l])=>`<button type="button" data-ps="${k}" aria-pressed="${k===pSort}">${l}</button>`).join('')}</div>
