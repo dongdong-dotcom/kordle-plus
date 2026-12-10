@@ -304,6 +304,10 @@ small.dl{display:block;font-size:11px;font-weight:600;color:var(--mut)}
 .rk-v{font-weight:700;font-variant-numeric:tabular-nums}.rk-v small{color:var(--mut);font-weight:500}
 .rk-s{color:var(--mut);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
 .rk-nav{display:flex;align-items:center;gap:6px;margin:4px 0}.rk-nav b{min-width:5em;text-align:center}.rk-nav .ib:disabled{opacity:.3}
+.pch{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}.pch.new{border-color:var(--g)}
+.pch-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pch-v{font-weight:800;font-size:13px;color:#fff;background:var(--g);border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums}
+.pch:not(.new) .pch-v{background:var(--mut)}.pch-d{margin-left:auto;color:var(--mut);font-size:13px;white-space:nowrap}
+.pch ul{margin:8px 0 0;padding-left:1.15em;display:grid;gap:5px;font-size:14.5px;line-height:1.5}
 .mute{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin:10px 0 2px;cursor:pointer}.mute input{width:18px;height:18px}
 .rsl{display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;cursor:pointer}
 .rsl input{width:18px;height:18px}
@@ -417,6 +421,7 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
   <button type="button" role="menuitem" data-go="me"><span>🙂</span>내 프로필</button>
   <button type="button" role="menuitem" data-go="stats"><span>📊</span>내 기록</button>
   <button type="button" role="menuitem" data-go="help"><span>❓</span>게임 방법</button>
+  <button type="button" role="menuitem" data-go="patch"><span>📜</span>패치 내역</button>
   <button type="button" role="menuitem" data-go="admin" data-adm hidden><span>🛡</span>관리자</button>
 </div>
 
@@ -120902,13 +120907,15 @@ function bEmblem(k){const s=`stroke="${BO}" stroke-width="3.5" stroke-linejoin="
   case 'star':return `<path d="${bStar(0,2,26,11,5)}" fill="#ffd23a" ${s}/><path d="M-5 -6L0 -16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>`;
   case 'flag':return `<path d="M-14 24V-24" stroke="${BO}" stroke-width="5" stroke-linecap="round"/><path d="M-14 -22H20L12 -10L20 2H-14Z" fill="#ff4d4d" ${s}/><path d="M-14 24V-24" stroke="#a86a2c" stroke-width="2" stroke-linecap="round"/>`;
   case 'eye':return `<path d="M-26 0C-16 -16 16 -16 26 0C16 16 -16 16 -26 0Z" fill="${W}" ${s}/><circle r="9" fill="#2fb36f" stroke="${BO}" stroke-width="2.5"/><circle r="3.5" fill="${BO}"/><path d="M-24 22L24 -22" stroke="#ff4d4d" stroke-width="5" stroke-linecap="round"/>`;
+case 'rows2':return `<rect x="-24" y="-15" width="14" height="14" rx="3" fill="#c9ced6" ${s}/><rect x="-7" y="-15" width="14" height="14" rx="3" fill="#ffc21a" ${s}/><rect x="10" y="-15" width="14" height="14" rx="3" fill="#c9ced6" ${s}/><rect x="-24" y="3" width="14" height="14" rx="3" fill="#3fbf8f" ${s}/><rect x="-7" y="3" width="14" height="14" rx="3" fill="#3fbf8f" ${s}/><rect x="10" y="3" width="14" height="14" rx="3" fill="#3fbf8f" ${s}/>`;
+case 'rows3':return `<rect x="-24" y="-24" width="14" height="14" rx="3" fill="#c9ced6" ${s}/><rect x="-7" y="-24" width="14" height="14" rx="3" fill="#c9ced6" ${s}/><rect x="10" y="-24" width="14" height="14" rx="3" fill="#ffc21a" ${s}/><rect x="-24" y="-7" width="14" height="14" rx="3" fill="#ffc21a" ${s}/><rect x="-7" y="-7" width="14" height="14" rx="3" fill="#3fbf8f" ${s}/><rect x="10" y="-7" width="14" height="14" rx="3" fill="#c9ced6" ${s}/><rect x="-24" y="10" width="14" height="14" rx="3" fill="#3fbf8f" ${s}/><rect x="-7" y="10" width="14" height="14" rx="3" fill="#3fbf8f" ${s}/><rect x="10" y="10" width="14" height="14" rx="3" fill="#3fbf8f" ${s}/>`;
   case 'lock':return `<rect x="-16" y="-4" width="32" height="26" rx="5" fill="#c9ced6" ${s}/><path d="M-10 -4V-12A10 10 0 0 1 10 -12V-4" fill="none" ${s}/><circle cy="8" r="4" fill="${BO}"/>`;
   case 'q':return `<text y="12" text-anchor="middle" font-size="40" font-weight="700" fill="#fff" stroke="${BO}" stroke-width="3" paint-order="stroke" font-family="IBM Plex Sans KR,sans-serif">?</text>`;}
   return ''}
 const coinTag=n=>`<span class="gold"><span class="coin" aria-hidden="true"></span>${n}<span class="sr-only">골드</span></span>`;
 const NUMC={5:['#3fbf8f','#1f6e52'],6:['#ffb020','#9a5f00'],7:['#9a6bff','#4b23a8']};
 const numChip=n=>{const [c,dk]=NUMC[n]||['#888','#333'];return `<g transform="translate(90 26)"><circle r="15" fill="${dk}" stroke="${BO}" stroke-width="3.5"/><circle r="11.5" fill="${c}"/><path d="M-8 -5A9.5 9.5 0 0 1 6 -9" stroke="#fff" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/><text y="6" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-weight="800" font-size="17" fill="#fff" stroke="${BO}" stroke-width="3" paint-order="stroke">${n}</text></g>`};
-const achNum=a=>/^(sk|sp|w|ws)[567]$/.test(a.id)?a.id.slice(-1):'';
+const achNum=a=>/^(sk|sp|w|ws|t2|t3)[567]$/.test(a.id)?a.id.slice(-1):'';
 let BID=0;
 /* 홀로그램: 무지갯빛 막이 흐르고, 가끔 빛줄기가 지나감 */
 function holoDefs(id,F){const dl=((BID*0.37)%3).toFixed(2);
@@ -120962,6 +120969,12 @@ const ACH=[
  {id:'fb',name:'퍼스트 블러드',rib:'퍼스트',icon:'flag',desc:'자정 이후 그 문제를 가장 먼저 맞힌 횟수. 자모 5·6·7개를 따로 세서, 하루에 최대 3번까지 쌓을 수 있어.',unit:'번',steps:[[10,0],[20,1],[40,2],[60,3],[100,4],[160,5],[240,6]],v:s=>s.fb},
  {id:'perf',name:'퍼펙트 데이',rib:'퍼펙트',icon:'star',desc:'하루에 자모 5·6·7개를 전부 3번 이내로 맞힌 날 수',unit:'일',steps:[[1,2],[3,3],[5,4],[10,5],[20,6]],v:s=>s.perf},
  {id:'one',name:'원샷',rib:'원샷',icon:'target',desc:'실전을 첫 번째 시도에 바로 맞힌 횟수',unit:'번',steps:[[1,4],[3,5],[5,6]],v:s=>s.one},
+ {id:'t25',name:'2트 성공 · 자모 5개',rib:'2트 5',icon:'rows2',desc:'자모 5개 실전을 딱 2번째 시도에 맞힌 횟수',unit:'번',steps:[[3,0],[5,1],[10,2],[15,3],[25,4],[40,5],[60,6]],v:s=>s.tr2[5]},
+ {id:'t26',name:'2트 성공 · 자모 6개',rib:'2트 6',icon:'rows2',desc:'자모 6개 실전을 딱 2번째 시도에 맞힌 횟수',unit:'번',steps:[[3,0],[5,1],[10,2],[15,3],[25,4],[40,5],[60,6]],v:s=>s.tr2[6]},
+ {id:'t27',name:'2트 성공 · 자모 7개',rib:'2트 7',icon:'rows2',desc:'자모 7개 실전을 딱 2번째 시도에 맞힌 횟수',unit:'번',steps:[[3,0],[5,1],[10,2],[15,3],[25,4],[40,5],[60,6]],v:s=>s.tr2[7]},
+ {id:'t35',name:'3트 성공 · 자모 5개',rib:'3트 5',icon:'rows3',desc:'자모 5개 실전을 딱 3번째 시도에 맞힌 횟수',unit:'번',steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.tr3[5]},
+ {id:'t36',name:'3트 성공 · 자모 6개',rib:'3트 6',icon:'rows3',desc:'자모 6개 실전을 딱 3번째 시도에 맞힌 횟수',unit:'번',steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.tr3[6]},
+ {id:'t37',name:'3트 성공 · 자모 7개',rib:'3트 7',icon:'rows3',desc:'자모 7개 실전을 딱 3번째 시도에 맞힌 횟수',unit:'번',steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.tr3[7]},
  {id:'owl',name:'올빼미',rib:'올빼미',icon:'moon',desc:'자정~새벽 1시 사이에 실전을 맞힌 횟수',unit:'번',hidden:true,steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.owl},
  {id:'noy',name:'노란색은 사치',rib:'노랑 금지',icon:'eye',desc:'노란 칸을 한 번도 안 띄우고 맞힌 횟수',unit:'번',hidden:true,steps:[[1,0],[3,1],[5,2],[10,3],[20,4],[35,5],[60,6]],v:s=>s.noy}];
 /* 날짜별 1등 · 퍼스트 블러드 (랭킹 점수판 전체로 계산, 1등은 지난 날만 확정) */
@@ -120973,16 +120986,16 @@ function achCtx(){if(ACXsrc===rankDocs&&ACX)return ACX;const td=dayNum(),best={}
   ACXsrc=rankDocs;return ACX={best,first}}
 function achStats(d){const rs=Object.values((d&&d.res)||{}).filter(r=>r&&r.d),x=pstat(d||{res:{}}),C=achCtx();
   const sp={5:null,6:null,7:null},win1={5:0,6:0,7:0},win1s={5:0,6:0,7:0},sk={5:0,6:0,7:0},skc={5:0,6:0,7:0},win1c={5:0,6:0,7:0},lv={0:0,1:0,2:0,3:0};
-  [5,6,7].forEach(n=>{let c=0;rs.filter(r=>r.n===n).sort((a,b)=>(a.d-b.d)||((a.t||0)-(b.t||0))).forEach(r=>{c=r.w?c+1:0;sk[n]=Math.max(sk[n],c)});skc[n]=c});let clutch=0,fb=0,one=0,owl=0,noy=0;const byDay={};
+  [5,6,7].forEach(n=>{let c=0;rs.filter(r=>r.n===n).sort((a,b)=>(a.d-b.d)||((a.t||0)-(b.t||0))).forEach(r=>{c=r.w?c+1:0;sk[n]=Math.max(sk[n],c)});skc[n]=c});const tr2={5:0,6:0,7:0},tr3={5:0,6:0,7:0};let clutch=0,fb=0,one=0,owl=0,noy=0;const byDay={};
   rs.forEach(r=>{(byDay[r.d]=byDay[r.d]||{})[r.n]=r;if(!r.w)return;
     if(r.s>0&&(sp[r.n]===null||r.s<sp[r.n]))sp[r.n]=r.s;if(r.lv!=null&&lv[r.lv]!=null)lv[r.lv]++;
-    if(r.tr===r.mx&&r.mx>1)clutch++;if(r.tr===1)one++;if(r.ny)noy++;
+    if(r.tr===r.mx&&r.mx>1)clutch++;if(r.tr===1)one++;if(r.tr===2)tr2[r.n]++;if(r.tr===3)tr3[r.n]++;if(r.ny)noy++;
     if(r.t){const h=new Date(r.t+KST).getUTCHours();if(h===0)owl++}
     const k=r.d+'-'+r.n;if(C.first[k]&&C.first[k].id===d.id)fb++});
   [5,6,7].forEach(n=>{const ds=Object.keys(C.best).filter(k=>k.endsWith('-'+n)&&C.best[k].id===d.id).map(k=>+k.split('-')[0]).sort((a,b)=>a-b);
     win1[n]=ds.length;let run=0,bst=0,prev=null;ds.forEach(v=>{run=prev!==null&&v===prev+1?run+1:1;bst=Math.max(bst,run);prev=v});win1s[n]=bst;win1c[n]=prev===dayNum()-1?run:0});
   let allc=0,perf=0;Object.values(byDay).forEach(m=>{if([5,6,7].every(n=>m[n]&&m[n].w)){allc++;if([5,6,7].every(n=>m[n].tr<=3))perf++}});
-  return {...x,sp,win1,win1s,win1c,sk,skc,lv,clutch,allc,fb,one,perf,owl,noy}}
+  return {...x,sp,win1,win1s,win1c,sk,skc,lv,clutch,allc,fb,one,perf,owl,noy,tr2,tr3}}
 /* 업적별 진행 상황 */
 function achState(a,S){const v=a.v(S);let tier=-1,gi=-1,next=null;
   a.steps.forEach(([th,t],i)=>{const ok=v!=null&&(a.lower?v<=th:v>=th);if(ok){tier=t;gi=i}else if(!next)next={th,t,i}});
@@ -121031,13 +121044,72 @@ function checkNewAch(){if(!uid||!rankDocs||!myDoc)return;const d=rankDocs.find(x
   if(seen===null){const n=Object.keys(now).length;if(n){achPending={first:true,re:ls.get('kd_ach_'+uid,null)!==null,list:L.filter(x=>x.st.tier>=0)};showAchPending()}return}
   const nw=L.filter(({a,st})=>st.tier>=0&&(seen[a.id]==null||seen[a.id]<st.gi));if(nw.length){achPending={first:false,list:nw};showAchPending()}}
 let achPending=null;
-function showAchPending(){if(!achPending)return;if(held||!$('login').hidden||!$('setname').hidden)return;if(S&&S.over&&!$('game').hidden&&lastResultId!==S.id&&Date.now()-(S.t1||0)<8000){setTimeout(showAchPending,600);return}if(!$('ov').hidden||!$('admin').hidden){return}const p=achPending;achPending=null;
+function showAchPending(){if(!achPending&&!patchPending)return;if(held||!$('login').hidden||!$('setname').hidden)return;if(S&&S.over&&!$('game').hidden&&lastResultId!==S.id&&Date.now()-(S.t1||0)<8000){setTimeout(showAchPending,600);return}if(!$('ov').hidden||!$('admin').hidden){return}if(showPatchPending())return;if(!achPending)return;const p=achPending;achPending=null;
   openDlg(`<h2 class="disp">${p.re?'업적이 개편됐어!':p.first?'업적이 열렸어!':'새 업적 달성!'}</h2><p class="sub2">${p.first?`${p.re?'등급이 늘어나고 새 업적이 생겼어. ':''}지금까지 실전 기록으로 업적 <b>${p.list.length}개</b>를 땄어.`:'축하해! 이번에 딴 업적이야.'}</p>
   <div class="achg">${p.list.map(({a,st})=>`<button type="button" class="achb" data-ach="${a.id}" data-who="${esc(uid)}">${achBadge(a,st)}</button>`).join('')}</div>
   <label class="mute"><input type="checkbox" id="achMute"> 다음부터 업적 알림 안 보기</label>
   <div class="acts"><button class="btn" type="button" id="achOk">좋아!</button></div>`);
   const fin=()=>{if($('achMute')&&$('achMute').checked){setAchMute(true);setTimeout(()=>toast('업적 알림을 껐어. 내 프로필에서 다시 켤 수 있어'),50)}};
   $('achOk').onclick=()=>{fin();closeDlg()};$('dlg').querySelector('[data-close]').addEventListener('click',fin,{capture:true})}
+
+/* 패치 내역 (맨 위가 최신) */
+const PATCHES=[
+ {v:'2.3',d:'2026-12-10',t:'뱃지 숫자 · 2트/3트 업적',it:[
+  '자모 개수별 업적 뱃지에 숫자 칩이 붙었어 (5 초록 · 6 주황 · 7 보라)',
+  '새 업적: <b>2트 성공</b>, <b>3트 성공</b> (자모 5·6·7개 따로)',
+  '올빼미 업적 기준을 5·10·20·30·50·80·120번으로 바꿨어',
+  '퍼스트 블러드 기준을 2배로 올렸어 (10번부터)',
+  '<b>패치 내역</b>이 생겼어. 메뉴에서 언제든 볼 수 있어']},
+ {v:'2.2',d:'2026-12-10',t:'골드',it:[
+  '<b>골드</b>가 생겼어. 첫 실전 환영 100골드, 실전 성공(난이도별 3~6골드), 업적 등급마다 골드를 받아. 지난 기록도 다 계산돼',
+  '내 골드는 나만 볼 수 있어',
+  '새 업적 알림이 모든 기기에서 한 번만 떠. 알림 끄기도 생겼어',
+  '연속 기록이 끊기면 진행도가 0부터 다시 시작해 (딴 등급은 그대로)',
+  '1등 · 클러치 업적 기준을 골드 개수와 같게 맞췄어',
+  '이름을 최대 10자까지 쓸 수 있어']},
+ {v:'2.1',d:'2026-12-10',t:'메뉴 정리',it:[
+  '오른쪽 위 메뉴 하나로 랭킹 · 플레이어 · 프로필 · 내 기록 · 게임 방법을 모았어',
+  '랭킹 · 내 기록 · 플레이어 · 프로필이 팝업 대신 전체 화면으로 열려',
+  '업적 등급이 7단계로 늘었어: 브론즈 · 실버 · 골드 · 플래티넘 · 다이아 · 마스터 · 레전드',
+  '난이도별 업적 4개, 등급 설명 화면 추가']},
+ {v:'2.0',d:'2026-12-10',t:'업적 업데이트',it:[
+  '<b>플레이어 목록</b>과 <b>프로필</b>: 다른 사람 기록과 업적을 볼 수 있어',
+  '<b>업적과 뱃지</b>: 연속 출석, 연속 성공, 속도, 1등, 원샷, 퍼펙트 데이 등. 지난 기록도 소급 적용',
+  '딴 뱃지에는 홀로그램이 반짝여']},
+ {v:'1.3',d:'2026-12-03',t:'지난 판 다시 보기',it:[
+  '내 기록에서 지난 실전 판을 한 줄씩 다시 볼 수 있어',
+  '랭킹에서 달력으로 날짜를 골라 볼 수 있어']},
+ {v:'1.2',d:'2026-12-02',t:'단어 난이도',it:[
+  '문제를 끝내면 그 단어의 <b>난이도</b>(쉬움 · 보통 · 어려움 · 매우 어려움)와 이유가 나와',
+  '결과 창에 오늘 그 문제를 몇 명이 풀었는지 나와',
+  '폰에서 지우기 버튼을 빨리 누르면 화면이 확대되던 문제를 고쳤어']},
+ {v:'1.1',d:'2026-11-28',t:'꼬들 플러스',it:[
+  '이름이 <b>꼬들 플러스</b>로 바뀌었어',
+  '<b>실전 모드</b>: 매일 자정에 모두에게 같은 문제가 나와. <b>연습 모드</b>는 무제한',
+  '<b>실전 랭킹</b> 추가',
+  '구글 로그인과 이름 설정, 다크 모드',
+  '정답 단어와 입력 가능한 단어를 크게 늘렸어']},
+ {v:'1.0',d:'2026-11-28',t:'첫 출시',it:[
+  '자모 5 · 6 · 7개 중에 골라서 하는 한글 자모 단어 게임',
+  '사전에 있는 단어만 입력 가능']}];
+const PATCH_V=PATCHES[0].v;
+const pdate=s=>{const [y,m,d]=s.split('-').map(Number);return `${y}년 ${m}월 ${d}일`};
+const patchCard=(p,open)=>`<section class="pch${open?' new':''}"><div class="pch-h"><span class="pch-v">v${p.v}</span><b>${p.t}</b><span class="pch-d">${pdate(p.d)}</span></div><ul>${p.it.map(x=>`<li>${x}</li>`).join('')}</ul></section>`;
+function showPatches(){openDlg(`<h2 class="disp">패치 내역</h2><p class="sub2">지금 버전은 <b>v${PATCH_V}</b>이야.</p>${PATCHES.map((p,i)=>patchCard(p,i===0)).join('')}<div class="acts"><button class="btn" type="button" data-close>닫기</button></div>`);$('dlg').scrollTop=0}
+function patchMuted(){return !!(myDoc&&myDoc.patchMute)||ls.get('kd_patchmute_'+uid,false)}
+function setPatchMute(v){ls.set('kd_patchmute_'+uid,!!v);saveMine({patchMute:!!v})}
+const vnum=v=>v?v.split('.').reduce((s,x)=>s*100+(+x||0),0):0;
+let patchPending=false;
+function checkPatch(){if(!uid||!myDoc)return;const a=ls.get('kd_patch_'+uid,''),b=myDoc.patchSeen||'';const seen=vnum(a)>=vnum(b)?a:b;
+  if(vnum(seen)>=vnum(PATCH_V)){if(a!==seen)ls.set('kd_patch_'+uid,seen);return}
+  if(!(myDoc.games||[]).length||patchMuted()){markPatch();return}patchPending=true}
+function markPatch(){ls.set('kd_patch_'+uid,PATCH_V);if(myDoc&&myDoc.patchSeen!==PATCH_V)saveMine({patchSeen:PATCH_V})}
+function showPatchPending(){if(!patchPending)return false;patchPending=false;markPatch();
+  openDlg(`<h2 class="disp">업데이트 소식</h2><p class="sub2">꼬들 플러스가 <b>v${PATCH_V}</b>로 업데이트됐어!</p>${patchCard(PATCHES[0],true)}
+  <label class="mute"><input type="checkbox" id="patchMute"> 다음부터 패치 알림 안 보기</label>
+  <div class="acts"><button class="btn sec" type="button" id="patchAll">지난 패치 보기</button><button class="btn" type="button" id="patchOk">확인</button></div>`);
+  const fin=()=>{if($('patchMute')&&$('patchMute').checked){setPatchMute(true);setTimeout(()=>toast('패치 알림을 껐어. 설정에서 다시 켤 수 있어'),50)}};
+  $('patchOk').onclick=()=>{fin();closeDlg()};$('patchAll').onclick=()=>{fin();showPatches()};$('dlg').querySelector('[data-close]').addEventListener('click',fin,{capture:true});return true}
 
 /* 플레이어 목록 · 프로필 (실전 기록 기준) */
 const PSORT=[['solved','푼 문제'],['days','출석일'],['played','도전'],['rate','승률'],['recent','최근']];
@@ -121097,8 +121169,9 @@ function settingsHTML(){const t=ls.get('kd_theme','system');return `<h3 class="h
   <form class="set" id="sf"><label for="sn">사용자 이름 <span class="note" style="font-weight:400">2~10자</span></label><div class="row2"><input class="inp" id="sn" maxlength="10" autocomplete="off"><button class="btn" type="submit">저장</button></div><p class="err" id="snerr"></p></form>
   <div class="set"><span class="lb">화면</span><div class="seg" id="thm">${THEMES.map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${k===t}">${l}</button>`).join('')}</div></div>
   <div class="set"><span class="lb">새 업적 알림</span><div class="seg" id="amu"><button type="button" data-am2="on" aria-pressed="${!achMuted()}">켜기</button><button type="button" data-am2="off" aria-pressed="${achMuted()}">끄기</button></div><p class="note" style="margin:4px 0 0">꺼도 업적은 그대로 쌓이고 프로필에서 볼 수 있어.</p></div>
+  <div class="set"><span class="lb">패치 알림</span><div class="seg" id="pmu"><button type="button" data-pm="on" aria-pressed="${!patchMuted()}">켜기</button><button type="button" data-pm="off" aria-pressed="${patchMuted()}">끄기</button></div><p class="note" style="margin:4px 0 0">꺼도 메뉴의 패치 내역에서 언제든 볼 수 있어.</p></div>
   <div class="set"><span class="lb">계정</span><p class="acct"></p><button class="btn sec" type="button" id="lo">로그아웃</button></div>`}
-function bindSettings(){$('sn').value=name;$('amu').onclick=e=>{const b=e.target.closest('[data-am2]');if(!b)return;setAchMute(b.dataset.am2==='off');$('amu').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));toast(b.dataset.am2==='off'?'업적 알림을 껐어':'업적 알림을 켰어')};$('pp').querySelector('.acct').textContent=email||'';
+function bindSettings(){$('sn').value=name;$('pmu').onclick=e=>{const b=e.target.closest('[data-pm]');if(!b)return;setPatchMute(b.dataset.pm==='off');$('pmu').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));toast(b.dataset.pm==='off'?'패치 알림을 껐어':'패치 알림을 켰어')};$('amu').onclick=e=>{const b=e.target.closest('[data-am2]');if(!b)return;setAchMute(b.dataset.am2==='off');$('amu').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));toast(b.dataset.am2==='off'?'업적 알림을 껐어':'업적 알림을 켰어')};$('pp').querySelector('.acct').textContent=email||'';
   $('thm').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;applyTheme(b.dataset.t);$('thm').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))};
   $('sf').onsubmit=async e=>{e.preventDefault();const r=await setUsername($('sn').value,$('snerr'));if(r){syncRank();updAv();toast('이름을 바꿨어');const d=(rankDocs||[]).find(x=>x.id===uid);if(d)d.name=name;renderPeople();if(!$('pick').hidden)renderPick();if(!$('mode').hidden)renderMode()}};
   $('lo').onclick=()=>{giveUpThen(async()=>{S=null;try{await FB.signOut()}catch(e){}})}}
@@ -121108,7 +121181,7 @@ function closeMenu(){$('menu').hidden=true;document.querySelectorAll('[data-menu
 function openMenu(btn){const r=btn.getBoundingClientRect(),m=$('menu');const md=(rankDocs||[]).find(x=>x.id===uid);$('mgold').innerHTML=md?`<span>${esc(name)}</span>${coinTag(goldOf(md).total.toLocaleString())}`:`<span>${esc(name||'')}</span>`;m.hidden=false;m.style.top=(r.bottom+6)+'px';m.style.right=Math.max(8,window.innerWidth-r.right)+'px';btn.setAttribute('aria-expanded','true');const f=m.querySelector('button:not([hidden])');if(f)f.focus()}
 document.querySelectorAll('[data-menu]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(!$('menu').hidden){closeMenu();return}openMenu(b)});
 $('menu').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;closeMenu();const g=b.dataset.go;
-  if(g==='rank')showRank();else if(g==='people')showPeople('list');else if(g==='me')showPeople('me');else if(g==='stats')showStats();else if(g==='help')showHelp()});
+  if(g==='rank')showRank();else if(g==='people')showPeople('list');else if(g==='me')showPeople('me');else if(g==='stats')showStats();else if(g==='help')showHelp();else if(g==='patch')showPatches()});
 document.addEventListener('click',e=>{if(!$('menu').hidden&&!e.target.closest('#menu'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden)closeMenu()});
 window.addEventListener('resize',closeMenu);
@@ -121245,7 +121318,7 @@ async function onUser0(u,hold){held=false;if(unsubRank){try{unsubRank()}catch(e)
   $('gbtn').disabled=true;$('gbtn').querySelector('span').textContent='불러오는 중…';
   try{const c=await withTimeout(FB.get('config/main'));if(c&&c.tries)tries={...DEF,...c.tries}}catch(e){}
   if(unsubCfg){try{unsubCfg()}catch(e){}}try{unsubCfg=FB.listenDoc('config/main',c=>{if(c&&c.tries)applyTries(c.tries)})}catch(e){unsubCfg=null}
-  try{const m=await withTimeout(FB.get('plays/'+uid));myDoc={games:[],del:[],...(m||{})};if(!Array.isArray(myDoc.games))myDoc.games=[]}catch(e){myDoc={games:[],del:[]}}
+  try{const m=await withTimeout(FB.get('plays/'+uid));myDoc={games:[],del:[],...(m||{})};if(!Array.isArray(myDoc.games))myDoc.games=[]}catch(e){myDoc={games:[],del:[]}}checkPatch();
   name=myDoc.name||'';if(ls.get('kd_pend_'+uid,[]).length)push();else syncRank();
   if(hold){held=true;startRanks();showScreen('login');setG(`${name||email} 계정으로 계속하기`);$('gbtn').disabled=false;$('other').hidden=false;$('gbtn').focus();return}
   proceed();startRanks()}
