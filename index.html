@@ -120783,7 +120783,7 @@ function push(){if(!window.FB||!uid)return;const me=uid;
     await withTimeout(FB.set(ref,out));ls.set(pk,[]);if(me===uid)myDoc=out}).catch(()=>toast('기록을 서버에 못 올렸어. 다음 접속 때 다시 올릴게'));syncRank()}
 
 /* 실전 랭킹: ranks/{uid} 에 단어 없이 결과만 올림 */
-function rankRes(games){const r={};(games||[]).forEach(g=>{if(modeOf(g)==='d'&&g.day&&g.answer)r[g.day+'-'+g.len]={d:g.day,n:g.len,w:!!g.won,tr:g.tries,mx:g.max,s:Math.max(0,Math.round(((g.t1||0)-(g.t0||0))/1000)),t:g.t1||0,lv:diffOf(g.answer).lv,ny:!!g.won&&(g.gs||[]).every(x=>!String(x.r||'').includes('y'))}});return r}
+function rankRes(games){const r={};(games||[]).forEach(g=>{if(modeOf(g)==='d'&&g.day&&g.answer)r[g.day+'-'+g.len]={d:g.day,n:g.len,w:!!g.won,tr:g.tries,mx:g.max,s:Math.max(0,Math.round(((g.t1||0)-(g.t0||0))/1000)),t:g.t1||0,lv:diffOf(g.answer).lv,ny:!!g.won&&(g.gs||[]).every(x=>!String(x.r||'').includes('y')),ng:!!g.won&&(g.gs||[]).slice(0,-1).every(x=>!String(x.r||'').includes('g'))}});return r}
 function syncRank(){if(!window.FB||!uid||!name)return;const me=uid,res=rankRes(myGames());
   writing=writing.then(()=>withTimeout(FB.set('ranks/'+me,{name,res,ld:(myDoc&&Array.isArray(myDoc.login))?myDoc.login:[],updated:Date.now()}))).catch(()=>{})}
 function stats(n,m=MODE){const gs=myGames().filter(g=>modeOf(g)===m&&(!n||g.len===n));const win=gs.filter(g=>g.won);let cur=0,best=0;gs.forEach(g=>{if(g.won){cur++;best=Math.max(best,cur)}else cur=0});
@@ -120910,6 +120910,8 @@ function bFlames(t){if(t!==6)return '';return `<path d="M60 2C66 14 80 10 82 24C
 function bGem(t){if(t<2)return '';const y=t===2?8:6,col=t>=4?'#ff4d8d':'#4de0ff';return `<path d="M60 ${y-8}L70 ${y+2}L60 ${y+14}L50 ${y+2}Z" fill="${col}" stroke="${BO}" stroke-width="3" stroke-linejoin="round"/><path d="M60 ${y-4}L64 ${y+2}L60 ${y+2}Z" fill="#fff" opacity=".8"/>`}
 function bEmblem(k){const s=`stroke="${BO}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"`,W='#fffaf0';
   switch(k){
+  default:if(String(k).startsWith('emo:'))return `<text x="0" y="13" text-anchor="middle" font-size="38" font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">${String(k).slice(4)}</text>`;return '';
+
   case 'flame':return `<path d="M0 -26C6 -14 18 -8 18 6C18 18 9 26 0 26C-9 26 -18 18 -18 6C-18 -4 -10 -8 -8 -18C-4 -10 -2 -8 0 -26Z" fill="#ff8a1f" ${s}/><path d="M0 -2C4 4 8 8 8 14C8 19 4 22 0 22C-4 22 -8 19 -8 14C-8 9 -3 6 0 -2Z" fill="#ffe066"/>`;
   case 'bolt':return `<path d="M6 -26L-14 4H-2L-8 26L14 -6H2Z" fill="#ffe14d" ${s}/><path d="M4 -20L-8 0H0" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>`;
   case 'crown':return `<path d="M-22 14L-24 -12L-11 0L0 -20L11 0L24 -12L22 14Z" fill="#ffd23a" ${s}/><path d="M-22 14H22V22H-22Z" fill="#f0a500" ${s}/><circle cx="0" cy="4" r="4" fill="#ff4d6d" stroke="${BO}" stroke-width="2.5"/>`;
@@ -120925,6 +120927,12 @@ function bEmblem(k){const s=`stroke="${BO}" stroke-width="3.5" stroke-linejoin="
   case 'gem':return `<path d="M-22 -8L-12 -20H12L22 -8L0 22Z" fill="#ff5fa2" ${s}/><path d="M-22 -8H22M-12 -20L-6 -8L0 22M12 -20L6 -8L0 22M-6 -8L0 -20L6 -8" fill="none" stroke="${BO}" stroke-width="2"/><path d="M-12 -16L-8 -10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
   case 'star':return `<path d="${bStar(0,2,26,11,5)}" fill="#ffd23a" ${s}/><path d="M-5 -6L0 -16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>`;
   case 'flag':return `<path d="M-14 24V-24" stroke="${BO}" stroke-width="5" stroke-linecap="round"/><path d="M-14 -22H20L12 -10L20 2H-14Z" fill="#ff4d4d" ${s}/><path d="M-14 24V-24" stroke="#a86a2c" stroke-width="2" stroke-linecap="round"/>`;
+  case 'sun':return `<path d="M-26 10H26" stroke="${BO}" stroke-width="7" stroke-linecap="round"/><path d="M-26 10H26" stroke="#5ec8ff" stroke-width="3.5" stroke-linecap="round"/><path d="M0 -26V-18M-18 -18L-12 -12M18 -18L12 -12M-26 0H-18M26 0H18" stroke="${BO}" stroke-width="7" stroke-linecap="round"/><path d="M0 -26V-18M-18 -18L-12 -12M18 -18L12 -12M-26 0H-18M26 0H18" stroke="#ffb020" stroke-width="3.5" stroke-linecap="round"/><path d="M-14 8A14 14 0 0 1 14 8Z" fill="#ffd23a" ${s}/>`;
+  case 'turtle':return `<circle cx="21" cy="2" r="7" fill="#8fd16a" ${s}/><path d="M-20 10L-24 18M-8 12L-10 20M8 12L10 20" stroke="${BO}" stroke-width="7" stroke-linecap="round"/><path d="M-20 10L-24 18M-8 12L-10 20M8 12L10 20" stroke="#8fd16a" stroke-width="3.5" stroke-linecap="round"/><path d="M-24 10C-24 -12 16 -12 16 10Z" fill="#3fbf8f" ${s}/><path d="M-4 -6L4 0L0 8H-10L-12 0Z" fill="#2a8f68"/><circle cx="23" cy="0" r="1.6" fill="${BO}"/>`;
+  case 'eq3':return `${[-17,0,17].map(x=>`<rect x="${x-7}" y="-12" width="14" height="24" rx="4" fill="#3fbf8f" ${s}/><text x="${x}" y="5" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="system-ui">3</text>`).join('')}`;
+  case 'watch':return `<path d="M-5 -26H5M0 -26V-19M16 -18L20 -22" stroke="${BO}" stroke-width="5" stroke-linecap="round"/><circle cy="3" r="19" fill="${W}" ${s}/><path d="M0 3L0 -9M0 3L9 8" stroke="${BO}" stroke-width="3.5" stroke-linecap="round"/><path d="M0 3L0 -16A19 19 0 0 1 16 -7Z" fill="#ffc21a" opacity=".55"/><circle cy="3" r="2.5" fill="${BO}"/>`;
+  case 'crown3':return `${[[-15,4,.5,'#ffe680'],[15,4,.5,'#ffe680'],[0,-2,.62,'#ffd23a']].map(([x,y,k,c])=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-22 14L-24 -12L-11 0L0 -20L11 0L24 -12L22 14Z" fill="${c}" ${s}/><path d="M-22 14H22V22H-22Z" fill="#f0a500" ${s}/></g>`).join('')}`;
+  case 'eyey':return `<path d="M-26 0C-16 -16 16 -16 26 0C16 16 -16 16 -26 0Z" fill="${W}" ${s}/><circle r="9" fill="#ffc21a" stroke="${BO}" stroke-width="2.5"/><circle r="3.5" fill="${BO}"/><path d="M-24 22L24 -22" stroke="#ff4d4d" stroke-width="5" stroke-linecap="round"/>`;
   case 'eye':return `<path d="M-26 0C-16 -16 16 -16 26 0C16 16 -16 16 -26 0Z" fill="${W}" ${s}/><circle r="9" fill="#2fb36f" stroke="${BO}" stroke-width="2.5"/><circle r="3.5" fill="${BO}"/><path d="M-24 22L24 -22" stroke="#ff4d4d" stroke-width="5" stroke-linecap="round"/>`;
 case 'rows2':return `<rect x="-24" y="-15" width="14" height="14" rx="3" fill="#c9ced6" ${s}/><rect x="-7" y="-15" width="14" height="14" rx="3" fill="#ffc21a" ${s}/><rect x="10" y="-15" width="14" height="14" rx="3" fill="#c9ced6" ${s}/><rect x="-24" y="3" width="14" height="14" rx="3" fill="#3fbf8f" ${s}/><rect x="-7" y="3" width="14" height="14" rx="3" fill="#3fbf8f" ${s}/><rect x="10" y="3" width="14" height="14" rx="3" fill="#3fbf8f" ${s}/>`;
 case 'rows3':return `<rect x="-24" y="-24" width="14" height="14" rx="3" fill="#c9ced6" ${s}/><rect x="-7" y="-24" width="14" height="14" rx="3" fill="#c9ced6" ${s}/><rect x="10" y="-24" width="14" height="14" rx="3" fill="#ffc21a" ${s}/><rect x="-24" y="-7" width="14" height="14" rx="3" fill="#ffc21a" ${s}/><rect x="-7" y="-7" width="14" height="14" rx="3" fill="#3fbf8f" ${s}/><rect x="10" y="-7" width="14" height="14" rx="3" fill="#c9ced6" ${s}/><rect x="-24" y="10" width="14" height="14" rx="3" fill="#3fbf8f" ${s}/><rect x="-7" y="10" width="14" height="14" rx="3" fill="#3fbf8f" ${s}/><rect x="10" y="10" width="14" height="14" rx="3" fill="#3fbf8f" ${s}/>`;
@@ -120970,9 +120978,9 @@ const ACH=[
  {id:'sk5',name:'연속 성공 · 자모 5개',rib:'연속 성공 5',icon:'flame',desc:'자모 5개 실전을 몇 번 연속으로 맞혔는지 (최고 기록). 중간에 안 푼 날이 있어도 이어져.',unit:'번',steps:[[3,0],[5,1],[10,2],[15,3],[25,4],[40,5],[60,6]],v:s=>s.sk[5],cur:s=>s.skc[5]},
  {id:'sk6',name:'연속 성공 · 자모 6개',rib:'연속 성공 6',icon:'flame',desc:'자모 6개 실전을 몇 번 연속으로 맞혔는지 (최고 기록). 중간에 안 푼 날이 있어도 이어져.',unit:'번',steps:[[3,0],[5,1],[10,2],[15,3],[25,4],[40,5],[60,6]],v:s=>s.sk[6],cur:s=>s.skc[6]},
  {id:'sk7',name:'연속 성공 · 자모 7개',rib:'연속 성공 7',icon:'flame',desc:'자모 7개 실전을 몇 번 연속으로 맞혔는지 (최고 기록). 중간에 안 푼 날이 있어도 이어져.',unit:'번',steps:[[3,0],[5,1],[10,2],[15,3],[25,4],[40,5],[60,6]],v:s=>s.sk[7],cur:s=>s.skc[7]},
- {id:'sp5',name:'번개 손 · 자모 5개',rib:'속도 5',icon:'bolt',desc:'자모 5개 실전을 빨리 맞힌 최고 기록',unit:'초',lower:true,steps:[[60,0],[30,1],[20,2],[10,4]],v:s=>s.sp[5]},
- {id:'sp6',name:'번개 손 · 자모 6개',rib:'속도 6',icon:'bolt',desc:'자모 6개 실전을 빨리 맞힌 최고 기록',unit:'초',lower:true,steps:[[60,1],[30,2],[20,3],[10,5]],v:s=>s.sp[6]},
- {id:'sp7',name:'번개 손 · 자모 7개',rib:'속도 7',icon:'bolt',desc:'자모 7개 실전을 빨리 맞힌 최고 기록',unit:'초',lower:true,steps:[[60,2],[30,3],[20,4],[10,6]],v:s=>s.sp[7]},
+ {id:'sp5',name:'번개 손 · 자모 5개',rib:'속도 5',icon:'bolt',desc:'자모 5개 실전을 빨리 맞힌 최고 기록',unit:'초',lower:true,steps:[[90,0],[60,1],[30,2],[20,3],[10,4]],v:s=>s.sp[5]},
+ {id:'sp6',name:'번개 손 · 자모 6개',rib:'속도 6',icon:'bolt',desc:'자모 6개 실전을 빨리 맞힌 최고 기록',unit:'초',lower:true,steps:[[90,1],[60,2],[30,3],[20,4],[10,5]],v:s=>s.sp[6]},
+ {id:'sp7',name:'번개 손 · 자모 7개',rib:'속도 7',icon:'bolt',desc:'자모 7개 실전을 빨리 맞힌 최고 기록',unit:'초',lower:true,steps:[[90,2],[60,3],[30,4],[20,5],[10,6]],v:s=>s.sp[7]},
  {id:'w5',name:'1등 · 자모 5개',rib:'1등 5',icon:'crown',desc:'자모 5개 날짜별 랭킹 1등 횟수 (그날이 끝나야 확정)',unit:'번',steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.win1[5]},
  {id:'w6',name:'1등 · 자모 6개',rib:'1등 6',icon:'crown',desc:'자모 6개 날짜별 랭킹 1등 횟수 (그날이 끝나야 확정)',unit:'번',steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.win1[6]},
  {id:'w7',name:'1등 · 자모 7개',rib:'1등 7',icon:'crown',desc:'자모 7개 날짜별 랭킹 1등 횟수 (그날이 끝나야 확정)',unit:'번',steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.win1[7]},
@@ -120983,19 +120991,38 @@ const ACH=[
  {id:'lv1',name:'보통 단어 정복',rib:'보통',icon:'tile',desc:'난이도 보통 단어를 맞힌 수',unit:'개',steps:[[10,0],[20,1],[40,2],[60,3],[100,4],[160,5],[240,6]],v:s=>s.lv[1]},
  {id:'lv2',name:'어려움 단어 정복',rib:'어려움',icon:'mountain',desc:'난이도 어려움 단어를 맞힌 수',unit:'개',steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.lv[2]},
  {id:'lv3',name:'매우 어려움 단어 정복',rib:'매우 어려움',icon:'gem',desc:'난이도 매우 어려움 단어를 맞힌 수',unit:'개',steps:[[1,0],[2,1],[4,2],[6,3],[10,4],[16,5],[24,6]],v:s=>s.lv[3]},
+ {id:'ds',name:'된소리 장인',rib:'된소리',icon:'emo:💪',desc:'된소리가 들어간 정답을 맞힌 횟수',unit:'번',steps:[[1,0],[3,1],[7,2],[10,3],[15,4],[25,5],[40,6]],v:s=>s.dsC},
+ {id:'mv',name:'모음 합체 달인',rib:'모음 합체',icon:'emo:🧩',desc:'ㅐ ㅘ처럼 합체한 모음이 들어간 정답을 맞힌 횟수',unit:'번',steps:[[10,0],[20,1],[40,2],[60,3],[100,4],[160,5],[240,6]],v:s=>s.mvC},
+ {id:'loan',name:'글로벌 인재',rib:'외래어',icon:'emo:🌏',desc:'외래어 정답을 맞힌 횟수',unit:'번',steps:[[1,0],[3,1],[7,2],[10,3],[15,4],[25,5],[40,6]],v:s=>s.loanC},
  {id:'clutch',name:'클러치',rib:'클러치',icon:'hg',desc:'마지막 기회에 맞힌 횟수',unit:'번',steps:[[3,0],[5,1],[10,2],[15,3],[25,4],[40,5],[60,6]],v:s=>s.clutch},
- {id:'allc',name:'올클리어',rib:'올클리어',icon:'tiles',desc:'하루에 자모 5·6·7개를 전부 맞힌 날 수',unit:'일',steps:[[1,0],[5,1],[10,2],[20,3],[35,4],[60,5],[100,6]],v:s=>s.allc},
+ {id:'allc',name:'올클리어',rib:'올클리어',icon:'tiles',desc:'하루에 자모 5·6·7개를 전부 맞힌 날 수',unit:'일',steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.allc},
  {id:'fb',name:'퍼스트 블러드',rib:'퍼스트',icon:'flag',desc:'자정 이후 그 문제를 가장 먼저 맞힌 횟수. 자모 5·6·7개를 따로 세서, 하루에 최대 3번까지 쌓을 수 있어.',unit:'번',steps:[[10,0],[20,1],[40,2],[60,3],[100,4],[160,5],[240,6]],v:s=>s.fb},
- {id:'perf',name:'퍼펙트 데이',rib:'퍼펙트',icon:'star',desc:'하루에 자모 5·6·7개를 전부 3번 이내로 맞힌 날 수',unit:'일',steps:[[1,2],[3,3],[5,4],[10,5],[20,6]],v:s=>s.perf},
+ {id:'perf',name:'퍼펙트 데이',rib:'퍼펙트',icon:'star',desc:'하루에 자모 5·6·7개를 전부 3번 이내로 맞힌 날 수',unit:'일',steps:[[1,2],[2,3],[3,4],[5,5],[8,6]],v:s=>s.perf},
  {id:'one',name:'원샷',rib:'원샷',icon:'target',desc:'실전을 첫 번째 시도에 바로 맞힌 횟수',unit:'번',steps:[[1,4],[2,5],[3,6]],v:s=>s.one},
  {id:'t25',name:'2트 성공 · 자모 5개',rib:'2트 5',icon:'rows2',desc:'자모 5개 실전을 딱 2번째 시도에 맞힌 횟수',unit:'번',steps:[[1,0],[2,1],[4,2],[6,3],[10,4],[16,5],[24,6]],v:s=>s.tr2[5]},
  {id:'t26',name:'2트 성공 · 자모 6개',rib:'2트 6',icon:'rows2',desc:'자모 6개 실전을 딱 2번째 시도에 맞힌 횟수',unit:'번',steps:[[1,0],[2,1],[4,2],[6,3],[10,4],[16,5],[24,6]],v:s=>s.tr2[6]},
- {id:'t27',name:'2트 성공 · 자모 7개',rib:'2트 7',icon:'rows2',desc:'자모 7개 실전을 딱 2번째 시도에 맞힌 횟수',unit:'번',steps:[[2,2],[3,3],[5,4],[8,5],[12,6]],v:s=>s.tr2[7]},
+ {id:'t27',name:'2트 성공 · 자모 7개',rib:'2트 7',icon:'rows2',desc:'자모 7개 실전을 딱 2번째 시도에 맞힌 횟수',unit:'번',steps:[[1,2],[2,3],[3,4],[5,5],[8,6]],v:s=>s.tr2[7]},
  {id:'t35',name:'3트 성공 · 자모 5개',rib:'3트 5',icon:'rows3',desc:'자모 5개 실전을 딱 3번째 시도에 맞힌 횟수',unit:'번',steps:[[3,0],[5,1],[10,2],[15,3],[25,4],[40,5],[60,6]],v:s=>s.tr3[5]},
  {id:'t36',name:'3트 성공 · 자모 6개',rib:'3트 6',icon:'rows3',desc:'자모 6개 실전을 딱 3번째 시도에 맞힌 횟수',unit:'번',steps:[[3,0],[5,1],[10,2],[15,3],[25,4],[40,5],[60,6]],v:s=>s.tr3[6]},
  {id:'t37',name:'3트 성공 · 자모 7개',rib:'3트 7',icon:'rows3',desc:'자모 7개 실전을 딱 3번째 시도에 맞힌 횟수',unit:'번',steps:[[1,0],[2,1],[4,2],[6,3],[10,4],[16,5],[24,6]],v:s=>s.tr3[7]},
+ {id:'speedd',name:'스피드런 데이',rib:'스피드런',icon:'watch',desc:'하루에 자모 5·6·7개를 합쳐서 5분 안에 전부 맞힌 날 수',unit:'일',steps:[[1,0],[3,1],[7,2],[10,3],[15,4],[25,5],[40,6]],v:s=>s.speedd},
+ {id:'hat',name:'해트트릭',rib:'해트트릭',icon:'crown3',desc:'같은 날 자모 5·6·7개 실전에서 모두 1등 한 날 수',unit:'일',steps:[[1,0],[2,1],[4,2],[6,3],[10,4],[16,5],[24,6]],v:s=>s.hat},
  {id:'owl',name:'올빼미',rib:'올빼미',icon:'moon',desc:'자정~새벽 1시 사이에 실전을 맞힌 날 수 (하루에 1번만 세)',unit:'일',hidden:true,steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.owl},
- {id:'noy',name:'노란색은 사치',rib:'노랑 금지',icon:'eye',desc:'노란 칸을 한 번도 안 띄우고 맞힌 횟수',unit:'번',hidden:true,steps:[[1,0],[3,1],[7,2],[10,3],[15,4],[25,5],[40,6]],v:s=>s.noy}];
+ {id:'early',name:'일찍 일어난 새',rib:'얼리버드',icon:'sun',desc:'새벽 5~8시 사이에 실전을 맞힌 날 수 (하루에 1번만 세)',unit:'일',hidden:true,steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.early},
+ {id:'turtle',name:'느긋한 거북이',rib:'거북이',icon:'turtle',desc:'10분 넘게 걸려서 실전을 맞힌 날 수 (하루에 1번만 세)',unit:'일',hidden:true,steps:[[1,0],[3,1],[7,2],[10,3],[15,4],[25,5],[40,6]],v:s=>s.turtle},
+ {id:'triple',name:'트리플',rib:'트리플',icon:'eq3',desc:'하루에 자모 5·6·7개를 전부 같은 시도 횟수로 맞힌 날 수',unit:'일',hidden:true,steps:[[1,0],[2,1],[4,2],[6,3],[10,4],[16,5],[24,6]],v:s=>s.triple},
+ {id:'noy',name:'노란색은 사치',rib:'노랑 금지',icon:'eye',desc:'노란 칸을 한 번도 안 띄우고 맞힌 횟수',unit:'번',hidden:true,steps:[[1,0],[2,1],[4,2],[6,3],[10,4],[16,5],[24,6]],v:s=>s.noy},
+ {id:'nog',name:'초록색은 사치',rib:'초록 금지',icon:'eyey',desc:'정답을 맞히기 전까지 초록 칸을 한 번도 안 띄우고 맞힌 횟수',unit:'번',hidden:true,steps:[[1,2],[2,3],[3,4],[5,5],[8,6]],v:s=>s.nog},
+ {id:'a0101',name:'신년 다짐은 꼬들 1등',rib:'새해',icon:'emo:🎍',desc:'새해 첫날부터 꼬들',unit:'일',ann:'01-01',steps:[[1,2]],v:s=>s.ann['01-01']||0},
+ {id:'aseol',name:'세배 대신 꼬들',rib:'설날',icon:'emo:🧧',desc:'꼬들 다 맞히면 세뱃돈이 세 배',unit:'일',ann:'seol',steps:[[1,2]],v:s=>s.ann['seol']||0},
+ {id:'a0401',name:'꼬롬한 꼬들',rib:'만우절',icon:'emo:🤡',desc:'이 업적은 가짜입니다',unit:'일',ann:'04-01',steps:[[1,2]],v:s=>s.ann['04-01']||0},
+ {id:'a0505',name:'어른이날',rib:'어린이날',icon:'emo:🎈',desc:'마음만은 어린이. 어린이날에 실전 성공',unit:'일',ann:'05-05',steps:[[1,2]],v:s=>s.ann['05-05']||0},
+ {id:'a1009',name:'세종대왕님 보고 계신가요',rib:'한글날',icon:'emo:🖌️',desc:'꼬들이 애국이다',unit:'일',ann:'10-09',steps:[[1,2]],v:s=>s.ann['10-09']||0},
+ {id:'achu',name:'송편보다 꼬들',rib:'추석',icon:'emo:🌕',desc:'온 식구가 모여서 꼬들하자',unit:'일',ann:'chu',steps:[[1,2]],v:s=>s.ann['chu']||0},
+ {id:'a1031',name:'트릭 오어 꼬들',rib:'할로윈',icon:'emo:🎃',desc:'할로윈에 실전 성공',unit:'일',ann:'10-31',steps:[[1,2]],v:s=>s.ann['10-31']||0},
+ {id:'a1111',name:'빼빼로 말고 꼬들로',rib:'빼빼로',icon:'emo:🍫',desc:'빼빼로데이에 실전 성공',unit:'일',ann:'11-11',steps:[[1,2]],v:s=>s.ann['11-11']||0},
+ {id:'a1128',name:'생일 축하해 꼬들아',rib:'생일',icon:'emo:🎂',desc:'꼬들 플러스 생일에 실전 성공',unit:'일',ann:'11-28',steps:[[1,2]],v:s=>s.ann['11-28']||0},
+ {id:'a1225',name:'메리 꼬리스마스',rib:'크리스마스',icon:'emo:🎄',desc:'산타할아버지는 꼬들하는 아이에겐 선물을 잘 주신대',unit:'일',ann:'12-25',steps:[[1,2]],v:s=>s.ann['12-25']||0}];
 /* 날짜별 1등 · 퍼스트 블러드 (랭킹 점수판 전체로 계산, 1등은 지난 날만 확정) */
 let ACX=null,ACXsrc=null;
 function achCtx(){if(ACXsrc===rankDocs&&ACX)return ACX;const td=dayNum(),best={},first={};
@@ -121005,16 +121032,31 @@ function achCtx(){if(ACXsrc===rankDocs&&ACX)return ACX;const td=dayNum(),best={}
   ACXsrc=rankDocs;return ACX={best,first}}
 function achStats(d){const rs=Object.values((d&&d.res)||{}).filter(r=>r&&r.d),x=pstat(d||{res:{}}),C=achCtx();
   const sp={5:null,6:null,7:null},win1={5:0,6:0,7:0},win1s={5:0,6:0,7:0},sk={5:0,6:0,7:0},skc={5:0,6:0,7:0},win1c={5:0,6:0,7:0},lv={0:0,1:0,2:0,3:0};
-  [5,6,7].forEach(n=>{let c=0;rs.filter(r=>r.n===n).sort((a,b)=>(a.d-b.d)||((a.t||0)-(b.t||0))).forEach(r=>{c=r.w?c+1:0;sk[n]=Math.max(sk[n],c)});skc[n]=c});const tr2={5:0,6:0,7:0},tr3={5:0,6:0,7:0};const owlD=new Set();let clutch=0,fb=0,one=0,noy=0;const byDay={};
+  [5,6,7].forEach(n=>{let c=0;rs.filter(r=>r.n===n).sort((a,b)=>(a.d-b.d)||((a.t||0)-(b.t||0))).forEach(r=>{c=r.w?c+1:0;sk[n]=Math.max(sk[n],c)});skc[n]=c});const tr2={5:0,6:0,7:0},tr3={5:0,6:0,7:0};const owlD=new Set();let clutch=0,fb=0,one=0,noy=0,nog=0,dsC=0,mvC=0,loanC=0;const ann={};const earlyD=new Set(),turtD=new Set();const byDay={};
   rs.forEach(r=>{(byDay[r.d]=byDay[r.d]||{})[r.n]=r;if(!r.w)return;
     if(r.s>0&&(sp[r.n]===null||r.s<sp[r.n]))sp[r.n]=r.s;if(r.lv!=null&&lv[r.lv]!=null)lv[r.lv]++;
-    if(r.tr===r.mx&&r.mx>1)clutch++;if(r.tr===1)one++;if(r.tr===2)tr2[r.n]++;if(r.tr===3)tr3[r.n]++;if(r.ny)noy++;
-    if(r.t){const h=new Date(r.t+KST).getUTCHours();if(h===0)owlD.add(r.d)}
+    if(r.tr===r.mx&&r.mx>1)clutch++;if(r.tr===1)one++;if(r.tr===2)tr2[r.n]++;if(r.tr===3)tr3[r.n]++;{const wf=wordFlags(dailyAnswer(r.n,r.d));if(wf.ds)dsC++;if(wf.mv)mvC++;if(wf.loan)loanC++}annOf(r.d).forEach(k=>ann[k]=1);if(r.ny)noy++;if(r.ng)nog++;if(r.s>=600)turtD.add(r.d);
+    if(r.t){const h=new Date(r.t+KST).getUTCHours();if(h===0)owlD.add(r.d);if(h>=5&&h<8)earlyD.add(r.d)}
     const k=r.d+'-'+r.n;if(C.first[k]&&C.first[k].id===d.id)fb++});
   [5,6,7].forEach(n=>{const ds=Object.keys(C.best).filter(k=>k.endsWith('-'+n)&&C.best[k].id===d.id).map(k=>+k.split('-')[0]).sort((a,b)=>a-b);
     win1[n]=ds.length;let run=0,bst=0,prev=null;ds.forEach(v=>{run=prev!==null&&v===prev+1?run+1:1;bst=Math.max(bst,run);prev=v});win1s[n]=bst;win1c[n]=prev===dayNum()-1?run:0});
-  let allc=0,perf=0;Object.values(byDay).forEach(m=>{if([5,6,7].every(n=>m[n]&&m[n].w)){allc++;if([5,6,7].every(n=>m[n].tr<=3))perf++}});
-  const owl=owlD.size;return {...x,sp,win1,win1s,win1c,sk,skc,lv,clutch,allc,fb,one,perf,owl,noy,tr2,tr3}}
+  let allc=0,perf=0,triple=0,speedd=0,hat=0;Object.values(byDay).forEach(m=>{if([5,6,7].every(n=>m[n]&&m[n].w)){allc++;if([5,6,7].every(n=>m[n].tr<=3))perf++;if(m[5].tr===m[6].tr&&m[6].tr===m[7].tr)triple++;const ss=[5,6,7].map(n=>m[n].s||0);if(ss.every(v=>v>0)&&ss[0]+ss[1]+ss[2]<=300)speedd++}});
+  {const D={};Object.keys(C.best).forEach(k=>{if(C.best[k].id!==d.id)return;const [dd,n]=k.split('-');(D[dd]=D[dd]||new Set()).add(+n)});hat=Object.values(D).filter(x=>x.size===3).length}
+  const owl=owlD.size;return {...x,sp,win1,win1s,win1c,sk,skc,lv,clutch,allc,fb,one,perf,owl,noy,tr2,tr3,nog,triple,speedd,hat,early:earlyD.size,turtle:turtD.size,dsC,mvC,loanC,ann}}
+/* 단어 성질 (된소리 · 합체 모음 · 외래어) */
+const LOANH=new Set('113e7860,1270ba77,129557ef,1545d9a5,156d1b8,159c6121,15ebc48b,16143e87,1720bae1,17d10b15,17d3ab,18128f54,189601d9,18d265c4,19a0f357,19b486b3,19d4c8f8,1d77da45,1d8318ab,1e54b84f,1f040053,1fd090f,2034c4bd,2157d737,22df46e5,234ff17f,23d3ea4f,244e7f59,25b093df,263c38bc,275e2ae3,27bb4d1b,289bba74,295aa21b,299a7cff,29a17795,2ac292d3,2cb9a737,2d8318dd,2d8d71b9,2ef90b67,2f233ce6,2f973fa6,2fcc77dd,30a87973,30f5ed2d,3168c60b,32f641e,33e6233,3479182b,34c85b79,34f1b2d5,3518113d,37c7110,38ee769d,39a1e7af,3aaf4867,3af9a0f9,3b6ea503,3cc610f1,3ee5381b,3ff349a2,414e08a9,417fb1c5,41809d5d,4186def9,426bd77c,43a850c7,4476017f,455138a7,457f88ae,463cfe2f,467f8a41,46c23f4b,47a34493,48da735d,499a120f,4a924e17,4b26e119,4b8fbbcb,4ca2605,4cdc7e20,4dbedad8,4e5b4d9,530f0142,532c553d,534b92d3,537241f,54344bfb,548fd25f,572a38cf,5771c27b,57946ea7,57c558cc,57d530f3,594c9730,59e6ce8b,5ae158f5,5b20f5c3,5b38865d,5b4d12f1,5cee22f,5d50beb9,5e0c20d7,5f50b17,61366f23,61443054,6144a6d6,6210cf57,624be7e9,62ba0d78,62f99a07,642de87f,64cfedfd,64e3372d,66108bc9,66f07635,66f1c153,67a4ec0b,687682f7,68c11231,69d11975,69f8ce83,6b21c9c3,6d7cc493,6e42a56f,6f24d627,6f4628db,70a45acb,70dc4029,71c3885f,733daa37,73d5c5b4,745f577c,74fbce6a,7503ec9f,7504b815,7740565d,78750fa7,78c68d0f,7968a16d,799994f9,79b5e463,79e128ad,7ae8bc8f,7b1c8807,7ba39f74,7bba0b81,7c657137,7cc808b1,7d0104c9,7d906ef3,7fa1c37a,7fbd37cd,8049c5d3,80cc54c3,81528a65,81c4fdc1,825190bb,838658b4,83f7cd45,84570b13,84b96031,851b6b57,8530ee9b,864eba3f,86bb4333,8778557,883dc2f,8963cd1d,89c11f43,8a0a7e1d,8b0d0abf,8b218bf3,8c45fe23,8cd592b0,8fee50eb,92dff735,9306de3b,93b62417,9432500d,9529fcdf,956905f8,95e8514c,96f3f700,982ab73b,983d1df,98f21e6b,99a085e5,9b1637f0,9be7efb3,9c12d8e7,9c39a9e5,9d84a787,9f584439,9f6fc55,a067b07f,a193383c,a1a2347d,a1fe2869,a210363,a297cbcb,a2a28750,a4440749,a5ad30c9,a63027db,a70aca3b,a7cd696e,aa4d77d7,aa75eb33,aabb8a75,aae55bb5,abe3e31,ac0b997f,ac6f4377,ad5578b,af1b6e6b,af52a1d,af62b237,b0e9af41,b12eb767,b1e09d0b,b26d8506,b31bc6d,b344e5e5,b38d670,b3d3e025,b3f084c7,b52de38f,b5419f60,b5523626,b5561be1,b67b8c65,b712164f,b76592df,b829e467,b855b2b,b85b0898,b86703f7,b87929b,b8dbaa9e,b9032fb4,b954d353,b9843865,b990ad33,ba3c9a41,bad95cab,bc38cb4d,bc410711,bd95e8f9,bddb733d,be1d42ee,bf1535bd,c21ef223,c27719ff,c317dac7,c3435aad,c40312b7,c664dbc3,c695ead9,c7c3c79c,c7de30d3,c7ffe7da,c861512f,c89be7ea,c8e5ea3,c9252a4d,cd23df03,cd566835,cf30922f,d0118815,d022804f,d07e6ba6,d166311d,d1c578f7,d391609b,d4a4a3b8,d4da6f0e,d5c00e60,d746d85e,d88247c7,d8f23ca5,d8f6e65b,da2c0418,db3f60c9,db5ac68b,dc7b657f,dd7c0fbb,dd95faf1,ddd8a963,df3c7d70,e08f76cf,e1015c7f,e134493d,e2a3a21f,e2b8ed11,e3ca002b,e467ba13,e519ad53,e572b5bc,e7efd97c,e8a83db3,e935b23b,ea460ad9,eaee4fc5,ebe331e7,f015b58b,f04f095f,f0522cb,f0627c05,f0ae96af,f1421fa,f276c28b,f456b931,f55f0537,f5c5e3c5,f619d12f,f7511f30,f8769b59,f877729f,f92c7d91,f933a86f,f95f60e1,fb4ec93d,fb78b034,fc7db1c5,fca593c5,fd6eb04f,fe7d85e9'.split(','));
+const fnv=w=>{let h=0x811c9dc5;for(const ch of w){h^=ch.charCodeAt(0);h=Math.imul(h,0x01000193)>>>0}return h.toString(16)};
+const WFC={};
+function wordFlags(w){if(!w)return {};if(WFC[w])return WFC[w];let ds=false,mv=false;
+  for(const ch of w){const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>=11172)continue;const l=L[Math.floor(c/588)],v=V[Math.floor(c%588/28)],t=T[c%28];
+    if('ㄲㄸㅃㅆㅉ'.includes(l)||(t&&'ㄲㅆ'.includes(t)))ds=true;if('ㅐㅒㅔㅖㅘㅙㅚㅝㅞㅟㅢ'.includes(v))mv=true}
+  return WFC[w]={ds,mv,loan:LOANH.has(fnv(w))}}
+/* 기념일 (KST 날짜) — 설날·추석은 한국천문연구원 음양력 기준 양력 날짜 */
+const LUNAR={seol:['2027-02-07','2028-01-27','2029-02-13','2030-02-03','2031-01-23'],chu:['2027-09-15','2028-10-03','2029-09-22','2030-09-12','2031-10-01']};
+function annOf(d){const s=new Date(d*DAYMS).toISOString().slice(0,10),md=s.slice(5);const out=[];
+  ['01-01','04-01','05-05','10-09','10-31','11-11','11-28','12-25'].forEach(k=>{if(md===k)out.push(k)});
+  Object.keys(LUNAR).forEach(k=>{if(LUNAR[k].includes(s))out.push(k)});return out}
+
 /* 업적별 진행 상황 */
 function achState(a,S){const v=a.v(S);let tier=-1,gi=-1,next=null;
   a.steps.forEach(([th,t],i)=>{const ok=v!=null&&(a.lower?v<=th:v>=th);if(ok){tier=t;gi=i}else if(!next)next={th,t,i}});
@@ -121029,10 +121071,12 @@ function achAll(d){const S=achStats(d);return ACH.map(a=>({a,st:achState(a,S)}))
 function achBadge(a,st,size){const locked=st.tier<0;const t=locked?(st.next?st.next.t:a.steps[0][1]):st.tier;
   const icon=locked&&a.hidden?'q':a.icon,lab=locked&&a.hidden?'???':a.rib;return badgeSVG(t,icon,lab,{locked,num:achNum(a)})}
 function achGrid(id,mine){const d=(rankDocs||[]).find(x=>x.id===id)||{id,res:{}};const L=achAll(d);const got=L.filter(x=>x.st.tier>=0);
-  const order=L.slice().sort((p,q)=>(q.st.tier>=0)-(p.st.tier>=0)||(q.st.tier-p.st.tier));
-  const show=mine?order:order;
+  const order=L.filter(x=>!x.a.ann).sort((p,q)=>(q.st.tier>=0)-(p.st.tier>=0)||(q.st.tier-p.st.tier));
+  const show=order,ann=L.filter(x=>x.a.ann),annGot=ann.filter(x=>x.st.tier>=0).length;const btn=({a,st})=>`<button type="button" class="achb" data-ach="${a.id}" data-who="${esc(id)}" aria-label="${esc(a.hidden&&st.tier<0?'숨겨진 업적':a.name)}">${achBadge(a,st)}</button>`;
   return `<div class="ach-h"><span class="lb">업적</span><span class="ach-c"><b>${got.length}</b> / ${L.length}</span></div>
-  <div class="achg">${show.map(({a,st})=>`<button type="button" class="achb" data-ach="${a.id}" data-who="${esc(id)}" aria-label="${esc(a.hidden&&st.tier<0?'숨겨진 업적':a.name)}">${achBadge(a,st)}</button>`).join('')}</div>`}
+  <div class="achg">${show.map(btn).join('')}</div>
+  <div class="ach-h" style="margin-top:14px"><span class="lb">기념일</span><span class="ach-c"><b>${annGot}</b> / ${ann.length}</span></div>
+  <div class="achg">${ann.map(btn).join('')}</div>`}
 function fmtV(a,v){if(v==null)return '–';return a.lower?`${v}초`:`${v}${a.unit}`}
 function showAch(aid,who,back){const a=ACH.find(x=>x.id===aid);const d=(rankDocs||[]).find(x=>x.id===who)||{id:who,res:{}};const st=achState(a,achStats(d));
   const hid=a.hidden&&st.tier<0;const me=who===uid;
@@ -121074,6 +121118,14 @@ function showAchPending(){if(!achPending&&!patchPending)return;if(held||!$('logi
 
 /* 패치 내역 (맨 위가 최신) */
 const PATCHES=[
+ {v:'2.4',d:'2026-12-11',t:'새 업적 · 기념일',it:[
+  '새 업적: <b>스피드런 데이</b>, <b>해트트릭</b>, <b>된소리 장인</b>, <b>모음 합체 달인</b>, <b>글로벌 인재</b>',
+  '<b>기념일 업적 10개</b>: 새해, 설날, 크리스마스 같은 날 실전을 맞히면 받을 수 있어',
+  '어딘가에 <b>숨겨진 업적</b>이 몇 개 더 생겼어. 찾아봐!',
+  {s:'<b>번개 손</b> 기준 조정',d:'자모 5·6·7개 모두 1분 30초 · 1분 · 30초 · 20초 · 10초. 5개는 브론즈, 6개는 실버, 7개는 골드부터 시작해'},
+  {s:'<b>퍼펙트 데이</b> 기준 조정',d:'골드 등급부터 1·2·3·5·8일'},
+  {s:'<b>2트 성공 · 자모 7개</b> 기준 조정',d:'골드 등급부터 1·2·3·5·8번'},
+  {s:'<b>올클리어</b> 기준 조정',d:'5·10·20·30·50·80·120일'}]},
  {v:'2.3',d:'2026-12-11',t:'일일 접속 보상',it:[
   '하루에 한 번 사이트에 들어오면 <b>접속 보상 3골드</b>를 받아',
   '보유 골드 내역에 접속 보상이 따로 나와']},
