@@ -446,6 +446,8 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
       <div>
         <h3>사람별</h3>
         <div class="box scroll"><table class="stack" id="pt"><thead><tr><th>이름</th><th class="n">판수</th><th class="n">승률</th><th class="n">평균 시도</th><th class="n">최근</th><th class="n">삭제</th></tr></thead><tbody></tbody></table></div>
+        <h3>골드 현황</h3>
+        <div class="box scroll"><p class="note" id="gsum" style="margin:0 0 8px"></p><table class="stack" id="gtab"><thead><tr><th>이름</th><th class="n">보유</th><th class="n">업적</th><th class="n">실전 성공</th><th class="n">접속</th><th class="n">환영</th></tr></thead><tbody></tbody></table></div>
         <h3>시도 횟수 설정</h3>
         <div class="box">
           <form class="cfg" id="cfg">
@@ -120627,6 +120629,8 @@ const compose=arr=>composeAll(arr)[0]||null;
 const ANS=new Set([].concat(...Object.values(WORDS).map(x=>x.e.concat(x.h))));
 const DICT=new Set(document.getElementById('dict').textContent.split('\n'));
 const isWord=w=>DICT.has(w)||ANS.has(w);
+/* 같은 자모로 여러 단어가 되면 (악가/아까) 흔한 단어(정답 목록)를 먼저 */
+const pickWord=all=>all.find(w=>ANS.has(w))||all.find(isWord);
 const evalG=(g,a)=>{const r=g.map(()=> 'b'),left={};
   a.forEach((x,i)=>{if(g[i]===x)r[i]='g';else left[x]=(left[x]||0)+1});
   g.forEach((x,i)=>{if(r[i]!=='g'&&left[x]>0){r[i]='y';left[x]--}});return r};
@@ -120745,7 +120749,7 @@ function keyState(){const st={};const rank={b:1,y:2,g:3};S.gs.forEach(g=>g.j.for
 function renderKb(){const st=keyState();const k=j=>`<button type="button" class="k ${st[j]||''}" data-k="${j}" aria-label="${j}">${j}</button>`;
   $('kb').innerHTML=`<div class="kr">${[...KEYS[0]].map(k).join('')}</div><div class="kr">${[...KEYS[1]].map(k).join('')}</div><div class="kr"><button type="button" class="k w" data-k="enter">입력</button>${[...KEYS[2]].map(k).join('')}<button type="button" class="k w" data-k="back" aria-label="지우기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12z"/><path d="M17 9l-5 6M12 9l5 6"/></svg></button></div>`}
 function renderInfo(){const left=S.max-S.gs.length,D=S.mode==='d';const pre=D?`${dayLabel(S.day)} 실전 · `:'';$('info').innerHTML=S.over?(S.won?`${pre}<b>${S.gs.length}번</b> 만에 맞혔어!`:`${pre}정답은 <b>${esc(S.answer)}</b>`)+(D?` · 다음 문제까지 <span class="cd" data-cd></span>`:''):`${pre}자모 <b>${S.len}개</b> · 기회 <b>${left}번</b> 남음`;tick();
-  let pv='';if(!S.over&&S.cur.length){const all=composeAll(S.cur);const hit=all.find(isWord);
+  let pv='';if(!S.over&&S.cur.length){const all=composeAll(S.cur);const hit=pickWord(all);
     if(S.cur.length===S.len)pv=hit?`<b>${esc(hit)}</b>`:(all.length?`<b class="nw">${all.slice(0,3).map(esc).join(' / ')}</b> · 사전에 없는 단어`:'<span>글자로 조합이 안 돼</span>');
     else pv=all.length?`<b>${esc(hit||all[0])}</b>`:'<span>조합 중…</span>'}
   $('pv').innerHTML=pv}
@@ -120759,8 +120763,8 @@ function shake(){const el=$('board').querySelector(`.row[data-i="${S.gs.length}"
 function submit(){if(!S||S.over||busy)return;
   if(S.cur.length<S.len){toast(`자모 ${S.len}개를 다 채워 줘`);shake();return}
   const all=composeAll(S.cur);if(!all.length){toast('글자로 조합이 안 되는 배열이야');shake();return}
-  const w=all.find(isWord);if(!w){const c=all.slice(0,3).map(x=>`‘${x}’`);toast(c.length>1?`${c.join(', ')} 모두 사전에 없어`:`${c[0]}은 사전에 없는 단어야`);shake();return}
-  const r=evalG(S.cur,S.a);S.gs.push({j:S.cur.slice(),r,w});S.cur=[];const i=S.gs.length-1;
+  let w=pickWord(all);if(!w){const c=all.slice(0,3).map(x=>`‘${x}’`);toast(c.length>1?`${c.join(', ')} 모두 사전에 없어`:`${c[0]}은 사전에 없는 단어야`);shake();return}
+  const r=evalG(S.cur,S.a);if(r.every(x=>x==='g')&&S.answer)w=S.answer;S.gs.push({j:S.cur.slice(),r,w});S.cur=[];const i=S.gs.length-1;
   if(r.every(x=>x==='g')){S.over=true;S.won=true}else if(S.gs.length>=S.max){S.over=true}
   if(S.over)S.t1=Date.now();save();
   renderRow(i);busy=true;const tiles=[...$('board').querySelector(`.row[data-i="${i}"]`).querySelectorAll('.t')];
@@ -120857,7 +120861,7 @@ function showRank(opt={}){closeDlg();PV={v:'rank',pid:null};showScreen('people')
   PV.draw=draw;rankDraw=null;draw();
   startRanks()}
 let rankDraw=null,RKO=null;
-function onRanks(){try{checkNewAch()}catch(e){console.error(e)}if(!$('people').hidden&&!(document.activeElement&&document.activeElement.id==='sn'))renderPeople();if(!$('ov').hidden&&rankDraw&&($('dlg').querySelector('[data-rt]')||$('dlg').querySelector('[data-pt]')||$('dlg').querySelector('.pcard'))&&!(document.activeElement&&document.activeElement.id==='sn'))rankDraw();fillDstat()}
+function onRanks(){try{checkNewAch()}catch(e){console.error(e)}if(!$('admin').hidden)renderGold();if(!$('people').hidden&&!(document.activeElement&&document.activeElement.id==='sn'))renderPeople();if(!$('ov').hidden&&rankDraw&&($('dlg').querySelector('[data-rt]')||$('dlg').querySelector('[data-pt]')||$('dlg').querySelector('.pcard'))&&!(document.activeElement&&document.activeElement.id==='sn'))rankDraw();fillDstat()}
 function startRanks(){if(unsubRank||!window.FB)return;try{unsubRank=FB.listen('ranks',docs=>{rankDocs=docs;onRanks()},()=>{rankDocs=rankDocs||[];onRanks()})}catch(e){rankDocs=[]}}
 function fillDstat(){const el=$('dstat');if(!el||!S||S.mode!=='d')return;if(rankDocs===null){el.textContent='다른 사람들 결과 불러오는 중…';return}
   const rs=(rankDocs||[]).map(d=>(d.res||{})[S.day+'-'+S.len]).filter(Boolean);const w=rs.filter(r=>r.w);
@@ -121073,7 +121077,7 @@ function achBadge(a,st,size){const locked=st.tier<0;const t=locked?(st.next?st.n
 function achGrid(id,mine){const d=(rankDocs||[]).find(x=>x.id===id)||{id,res:{}};const L=achAll(d);const got=L.filter(x=>x.st.tier>=0);
   const order=L.filter(x=>!x.a.ann).sort((p,q)=>(q.st.tier>=0)-(p.st.tier>=0)||(q.st.tier-p.st.tier));
   const show=order,ann=L.filter(x=>x.a.ann),annGot=ann.filter(x=>x.st.tier>=0).length;const btn=({a,st})=>`<button type="button" class="achb" data-ach="${a.id}" data-who="${esc(id)}" aria-label="${esc(a.hidden&&st.tier<0?'숨겨진 업적':a.name)}">${achBadge(a,st)}</button>`;
-  return `<div class="ach-h"><span class="lb">업적</span><span class="ach-c"><b>${got.length}</b> / ${L.length}</span></div>
+  return `<div class="ach-h"><span class="lb">업적</span><span class="ach-c"><b>${got.filter(x=>!x.a.ann).length}</b> / ${order.length}</span></div>
   <div class="achg">${show.map(btn).join('')}</div>
   <div class="ach-h" style="margin-top:14px"><span class="lb">기념일</span><span class="ach-c"><b>${annGot}</b> / ${ann.length}</span></div>
   <div class="achg">${ann.map(btn).join('')}</div>`}
@@ -121324,7 +121328,11 @@ async function delGames(ids){const set=new Set(ids);const docs=allDocs.filter(d=
 function askDel(title,body,ids){openDlg(`<h2 class="disp"></h2><p class="db"></p><p class="note" style="margin-bottom:14px">지우면 되돌릴 수 없어.</p><div class="acts"><button class="btn sec" type="button" data-close>취소</button><button class="btn danger" type="button" id="dok">삭제</button></div>`);
   $('dlg').querySelector('h2').textContent=title;$('dlg').querySelector('.db').textContent=body;
   $('dok').onclick=async()=>{$('dok').disabled=true;$('dok').textContent='지우는 중…';try{await delGames(ids);closeDlg();toast(`${ids.length}판 삭제했어`)}catch(e){closeDlg();toast('삭제를 못 했어. 규칙이 업데이트됐는지 확인해 줘')}}}
-function renderAdmin(){const gs=allGames();
+function renderGold(){const tb=$('gtab')&&$('gtab').tBodies[0];if(!tb)return;if(rankDocs===null){tb.innerHTML='<tr><td colspan="6" class="empty">불러오는 중…</td></tr>';$('gsum').textContent='';return}
+  const L=rankDocs.map(d=>({name:d.name||'(이름 없음)',g:goldOf(d)})).filter(x=>x.g.total>0).sort((a,b)=>b.g.total-a.g.total);
+  const T=L.map(x=>x.g.total);$('gsum').innerHTML=L.length?`${L.length}명 · 평균 <b>${Math.round(T.reduce((a,b)=>a+b,0)/T.length)}</b>골드 · 중간값 <b>${Math.round(T.length%2?T[(T.length-1)/2]:(T[T.length/2-1]+T[T.length/2])/2)}</b>골드 · 최고 <b>${T[0]}</b>골드`:'';
+  tb.innerHTML=L.length?L.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td class="n"><b>${x.g.total}</b></td><td class="n">${x.g.ach}</td><td class="n">${x.g.daily}</td><td class="n">${x.g.login||0}</td><td class="n">${x.g.welcome}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">아직 골드가 있는 사람이 없어</td></tr>'}
+function renderAdmin(){renderGold();const gs=allGames();
   const ps=allDocs.map(d=>{const g=(d.games||[]).filter(x=>x&&x.answer&&modeOf(x)===aMode);const w=g.filter(x=>x.won);return {id:d.id,name:docName(d),email:d.email||'',n:g.length,w:w.length,tr:w.reduce((s,x)=>s+x.tries,0),last:Math.max(0,...g.map(x=>x.t1||0))}}).filter(p=>p.n).sort((a,b)=>b.last-a.last);
   const wins=gs.filter(g=>g.won);const today=new Date().toDateString();/* 판 오늘 */
   $('kp').innerHTML=[[ps.length,'명이 플레이'],[gs.length,'판 진행'],[gs.length?Math.round(wins.length/gs.length*100)+'%':'–','전체 승률'],[wins.length?(wins.reduce((s,g)=>s+g.tries,0)/wins.length).toFixed(1)+'번':'–','성공까지 평균'],[gs.filter(g=>new Date(g.t1).toDateString()===today).length,'판 오늘']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
