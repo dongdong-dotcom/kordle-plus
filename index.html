@@ -9,6 +9,8 @@
 <meta property="og:description" content="매일 자정 새 단어. 자모 5·6·7개 실전과 무제한 연습.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dongdong-dotcom.github.io/kordle-plus/">
+<meta name="google-site-verification" content="VXO7fQWcCS4NTu7TEutcx6UVr7wPHEuhyw0pUowCwjs">
+<link rel="canonical" href="https://dongdong-dotcom.github.io/kordle-plus/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
@@ -262,6 +264,7 @@ td small{display:block;color:var(--mut);font-size:12px;font-weight:400}
 .spv{height:72px;display:grid;place-items:center;max-width:100%;overflow:hidden}.sbtn{height:34px;min-height:34px;font-size:13px;padding:0 10px;width:100%}
 .buypv{display:grid;place-items:center;padding:6px 0 10px}
 .rk .sav,.pl .sav{margin-right:8px}.pc-h .sav{border-radius:50%}
+.rfl{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}.rfl li{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px}.rfn{display:grid;flex:1;min-width:0}.rfn small{color:var(--mut)}
 .pc-skins{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .skinchip{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 .bsvg{width:100%;height:auto;display:block}
@@ -482,7 +485,7 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
         <h3>사람별</h3>
         <div class="box scroll"><table class="stack" id="pt"><thead><tr><th>이름</th><th class="n">판수</th><th class="n">승률</th><th class="n">평균 시도</th><th class="n">최근</th><th class="n">삭제</th></tr></thead><tbody></tbody></table></div>
         <h3>골드 현황</h3>
-        <div class="box scroll"><p class="note" id="gsum" style="margin:0 0 8px"></p><table class="stack" id="gtab"><thead><tr><th>이름</th><th class="n">보유</th><th class="n">업적</th><th class="n">실전 성공</th><th class="n">접속</th><th class="n">환영</th></tr></thead><tbody></tbody></table></div>
+        <div class="box scroll"><p class="note" id="gsum" style="margin:0 0 8px"></p><table class="stack" id="gtab"><thead><tr><th>이름</th><th class="n">보유</th><th class="n">업적</th><th class="n">실전 성공</th><th class="n">접속</th><th class="n">환영</th><th class="n">스킨</th></tr></thead><tbody></tbody></table></div>
         <h3>시도 횟수 설정</h3>
         <div class="box">
           <form class="cfg" id="cfg">
@@ -121249,10 +121252,11 @@ function shopHTML(){const sh=myShop(),own=new Set(sh.own),d=docOf(uid);const g=g
 function bindShop(el){const sh=()=>myShop();
   el.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const s=SKALL[b.dataset.buy];const g=goldOf(docOf(uid)||{res:{}});
     if(g.total<s.price){toast(`골드가 ${s.price-g.total} 모자라`);return}
-    openDlg(`<h2 class="disp">${esc(s.name)} 살까?</h2><div class="buypv">${s.kind==='c'?`<span class="sav t${s.t}" style="--s:96px">${s.t===3?`<span class="in"><img alt="" src="${SKIMG[s.id]}"></span>`:`<img alt="" src="${SKIMG[s.id]}">`}</span>`:`<span class="pn nsk ${s.id}" style="font-size:30px">${esc(name)}</span>`}</div>
+    openDlg(`<h2 class="disp">${esc(s.name)} 정말 살까?</h2><div class="buypv">${s.kind==='c'?`<span class="sav t${s.t}" style="--s:96px">${s.t===3?`<span class="in"><img alt="" src="${SKIMG[s.id]}"></span>`:`<img alt="" src="${SKIMG[s.id]}">`}</span>`:`<span class="pn nsk ${s.id}" style="font-size:30px">${esc(name)}</span>`}</div>
       <p class="sub2">${SK_TIER[s.t]} ${s.kind==='c'?'캐릭터':'이름 색'} · ${coinTag(s.price)} → 남는 골드 ${coinTag(g.total-s.price)}</p>
-      <div class="acts"><button class="btn sec" type="button" data-close>취소</button><button class="btn" type="button" id="buyOk">사고 바로 장착</button></div>`);
-    $('buyOk').onclick=()=>{const x=sh();if(!x.own.includes(s.id))x.own.push(s.id);x.eq[s.kind]=s.id;saveShop(x);closeDlg();toast(`${s.name} 장착 완료!`);renderPeople()}});
+      <p class="note" style="text-align:center;margin:0 0 4px">한 번 사면 되돌릴 수 없어. 정말 살 거야?</p><div class="acts"><button class="btn sec" type="button" data-close>취소</button><button class="btn" type="button" id="buyOk" disabled style="opacity:.45">잠깐만…</button></div>`);
+    {const bo=$('buyOk');setTimeout(()=>{if(bo.isConnected){bo.disabled=false;bo.style.opacity='';bo.textContent='응, 살게'}},900)}
+    $('buyOk').onclick=()=>{if($('buyOk').disabled)return;const x=sh();if(!x.own.includes(s.id))x.own.push(s.id);x.eq[s.kind]=s.id;saveShop(x);closeDlg();toast(`${s.name} 장착 완료!`);renderPeople()}});
   el.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{const s=SKALL[b.dataset.eq],x=sh();x.eq[s.kind]=s.id;saveShop(x);renderPeople()});
   el.querySelectorAll('[data-uneq]').forEach(b=>b.onclick=()=>{const x=sh();x.eq[b.dataset.uneq]=null;saveShop(x);toast('기본으로 돌렸어');renderPeople()});
   const gb=el.querySelector('#goldBtn');if(gb)gb.onclick=showGold}
@@ -121405,9 +121409,20 @@ function askDel(title,body,ids){openDlg(`<h2 class="disp"></h2><p class="db"></p
   $('dlg').querySelector('h2').textContent=title;$('dlg').querySelector('.db').textContent=body;
   $('dok').onclick=async()=>{$('dok').disabled=true;$('dok').textContent='지우는 중…';try{await delGames(ids);closeDlg();toast(`${ids.length}판 삭제했어`)}catch(e){closeDlg();toast('삭제를 못 했어. 규칙이 업데이트됐는지 확인해 줘')}}}
 function renderGold(){const tb=$('gtab')&&$('gtab').tBodies[0];if(!tb)return;if(rankDocs===null){tb.innerHTML='<tr><td colspan="6" class="empty">불러오는 중…</td></tr>';$('gsum').textContent='';return}
-  const L=rankDocs.map(d=>({name:d.name||'(이름 없음)',g:goldOf(d)})).filter(x=>x.g.total>0).sort((a,b)=>b.g.total-a.g.total);
+  const L=rankDocs.map(d=>({id:d.id,name:d.name||'(이름 없음)',g:goldOf(d),own:(d.own||[]).filter(k=>SKALL[k])})).filter(x=>x.g.total>0||x.own.length).sort((a,b)=>b.g.total-a.g.total);
   const T=L.map(x=>x.g.total);$('gsum').innerHTML=L.length?`${L.length}명 · 평균 <b>${Math.round(T.reduce((a,b)=>a+b,0)/T.length)}</b>골드 · 중간값 <b>${Math.round(T.length%2?T[(T.length-1)/2]:(T[T.length/2-1]+T[T.length/2])/2)}</b>골드 · 최고 <b>${T[0]}</b>골드`:'';
-  tb.innerHTML=L.length?L.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td class="n"><b>${x.g.total}</b></td><td class="n">${x.g.ach}</td><td class="n">${x.g.daily}</td><td class="n">${x.g.login||0}</td><td class="n">${x.g.welcome}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">아직 골드가 있는 사람이 없어</td></tr>'}
+  tb.innerHTML=L.length?L.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td class="n"><b>${x.g.total}</b></td><td class="n">${x.g.ach}</td><td class="n">${x.g.daily}</td><td class="n">${x.g.login||0}</td><td class="n">${x.g.welcome}</td><td class="n">${x.own.length?`<button type="button" class="btn sec sbtn" style="width:auto" data-rf="${esc(x.id)}">${x.own.length}개 · 환불</button>`:'–'}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">아직 골드가 있는 사람이 없어</td></tr>';
+  tb.querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>showRefund(b.dataset.rf))}
+function showRefund(id){const d=docOf(id);if(!d)return;const own=(d.own||[]).filter(k=>SKALL[k]);const eq=d.eq||{};
+  openDlg(`<h2 class="disp">스킨 환불</h2><p class="sub2"><b>${esc(d.name||'')}</b>의 산 스킨이야. 환불하면 그 스킨이 빠지고 가격만큼 골드가 돌아가.</p>
+  ${own.length?`<ul class="rfl">${own.map(k=>{const s=SKALL[k];return `<li>${s.kind==='c'?avHTML2(k,40):`<span class="pn nsk ${k}" style="font-size:18px">${esc(d.name||'이름')}</span>`}<span class="rfn"><b>${esc(s.name)}</b><small>${SK_TIER[s.t]} ${s.kind==='c'?'캐릭터':'이름 색'} · ${s.price}골드${eq[s.kind]===k?' · 장착 중':''}</small></span><button type="button" class="btn sec sbtn" style="width:auto" data-rfk="${k}">환불</button></li>`}).join('')}</ul>`:'<p class="empty">산 스킨이 없어</p>'}
+  <div class="acts"><button class="btn" type="button" data-close>닫기</button></div>`);
+  $('dlg').querySelectorAll('[data-rfk]').forEach(b=>b.onclick=async()=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='정말 환불';b.classList.remove('sec');return}b.disabled=true;b.textContent='환불 중…';
+    const k=b.dataset.rfk,kind=SKALL[k].kind;const fix=o=>{const own=(o.own||[]).filter(x=>x!==k);const eq=Object.assign({c:null,n:null},o.eq||{});if(eq[kind]===k)eq[kind]=null;return {own,eq}};
+    try{const p=(await withTimeout(FB.get('plays/'+id)))||{};const sh=fix((p.shop)||{});await withTimeout(FB.set('plays/'+id,Object.assign({},p,{shop:sh})));
+      const r=(await withTimeout(FB.get('ranks/'+id)))||{};const rs=fix(r);await withTimeout(FB.set('ranks/'+id,Object.assign({},r,rs)));
+      d.own=rs.own;d.eq=rs.eq;if(id===uid&&myDoc)myDoc.shop=sh;toast(`${SKALL[k].name} 환불 완료 · ${SKALL[k].price}골드 돌려줬어`);renderGold();showRefund(id)}
+    catch(e){b.disabled=false;b.textContent='다시 시도';toast('환불을 못 했어. 잠시 뒤 다시 해 줘')}})}
 function renderAdmin(){renderGold();const gs=allGames();
   const ps=allDocs.map(d=>{const g=(d.games||[]).filter(x=>x&&x.answer&&modeOf(x)===aMode);const w=g.filter(x=>x.won);return {id:d.id,name:docName(d),email:d.email||'',n:g.length,w:w.length,tr:w.reduce((s,x)=>s+x.tries,0),last:Math.max(0,...g.map(x=>x.t1||0))}}).filter(p=>p.n).sort((a,b)=>b.last-a.last);
   const wins=gs.filter(g=>g.won);const today=new Date().toDateString();/* 판 오늘 */
