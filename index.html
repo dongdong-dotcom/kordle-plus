@@ -120833,7 +120833,7 @@ function push(){if(!window.FB||!uid)return;const me=uid;
 /* 실전 랭킹: ranks/{uid} 에 단어 없이 결과만 올림 */
 function rankRes(games){const r={};(games||[]).forEach(g=>{if(modeOf(g)==='d'&&g.day&&g.answer)r[g.day+'-'+g.len]={d:g.day,n:g.len,w:!!g.won,tr:g.tries,mx:g.max,s:Math.max(0,Math.round(((g.t1||0)-(g.t0||0))/1000)),t:g.t1||0,lv:diffOf(g.answer).lv,ny:!!g.won&&(g.gs||[]).every(x=>!String(x.r||'').includes('y')),ng:!!g.won&&(g.gs||[]).slice(0,-1).every(x=>!String(x.r||'').includes('g'))}});return r}
 function syncRank(){if(!window.FB||!uid||!name)return;const me=uid,res=rankRes(myGames());
-  writing=writing.then(()=>withTimeout(FB.set('ranks/'+me,{name,res,ld:(myDoc&&Array.isArray(myDoc.login))?myDoc.login:[],own:myShop().own,eq:myShop().eq,ak:(myDoc&&myDoc.ak)||{},updated:Date.now()}))).catch(()=>{})}
+  writing=writing.then(()=>withTimeout(FB.set('ranks/'+me,{name,res,ld:(myDoc&&Array.isArray(myDoc.login))?myDoc.login:[],own:myShop().own,eq:myShop().eq,ak2:(myDoc&&myDoc.ak2)||{},updated:Date.now()}))).catch(()=>{})}
 function stats(n,m=MODE){const gs=myGames().filter(g=>modeOf(g)===m&&(!n||g.len===n));const win=gs.filter(g=>g.won);let cur=0,best=0;gs.forEach(g=>{if(g.won){cur++;best=Math.max(best,cur)}else cur=0});
   return {gs,n:gs.length,rate:gs.length?Math.round(win.length/gs.length*100):0,cur,best,win}}
 function statsHTML(n,hl,m=MODE){const s=stats(n,m),mx=n?(+tries[n]||DEF[n]):Math.max(...s.gs.map(g=>g.max),7);const cnt=Array.from({length:mx},(_,i)=>s.win.filter(g=>g.tries===i+1).length);const fail=s.n-s.win.length;const top=Math.max(1,...cnt,fail);
@@ -121117,7 +121117,7 @@ const LOGIN_G=3;
 function goldOf(d){const rs=Object.values((d&&d.res)||{}).filter(r=>r&&r.d);const login=new Set(Array.isArray(d&&d.ld)?d.ld:[]).size*LOGIN_G;if(!rs.length){const sp=(Array.isArray(d&&d.own)?d.own:[]).reduce((s,k)=>s+((SKALL[k]&&SKALL[k].price)||0),0);return {total:login-sp,welcome:0,ach:0,daily:0,login,spent:sp}}
   const ach=achAll(d).reduce((s,x)=>s+(x.st.tier>=0?x.st.gold:0),0),daily=rs.reduce((s,r)=>s+(r.w?DAILY_G[r.lv!=null?r.lv:0]||3:0),0),spent=(Array.isArray(d.own)?d.own:[]).reduce((s,k)=>s+((SKALL[k]&&SKALL[k].price)||0),0);
   return {total:WELCOME_G+ach+daily+login-spent,welcome:WELCOME_G,ach,daily,login,spent}}
-function achAll(d){const S=achStats(d);return ACH.map(a=>({a,st:achState(a,S,d&&d.ak)}))}
+function achAll(d){const S=achStats(d);return ACH.map(a=>({a,st:achState(a,S,d&&d.ak2)}))}
 function achBadge(a,st,size){const locked=st.tier<0;const t=locked?(st.next?st.next.t:a.steps[0][1]):st.tier;
   const icon=locked&&a.hidden?'q':a.icon,lab=locked&&a.hidden?'???':a.rib;return badgeSVG(t,icon,lab,{locked,num:achNum(a)})}
 function achGrid(id,mine){const d=(rankDocs||[]).find(x=>x.id===id)||{id,res:{}};const L=achAll(d);const got=L.filter(x=>x.st.tier>=0);
@@ -121128,7 +121128,7 @@ function achGrid(id,mine){const d=(rankDocs||[]).find(x=>x.id===id)||{id,res:{}}
   <div class="ach-h" style="margin-top:14px"><span class="lb">기념일</span><span class="ach-c"><b>${annGot}</b> / ${ann.length}</span></div>
   <div class="achg">${ann.map(btn).join('')}</div>`}
 function fmtV(a,v){if(v==null)return '–';return a.lower?`${v}초`:`${v}${a.unit}`}
-function showAch(aid,who,back){const a=ACH.find(x=>x.id===aid);const d=(rankDocs||[]).find(x=>x.id===who)||{id:who,res:{}};const st=achState(a,achStats(d),d.ak);
+function showAch(aid,who,back){const a=ACH.find(x=>x.id===aid);const d=(rankDocs||[]).find(x=>x.id===who)||{id:who,res:{}};const st=achState(a,achStats(d),d.ak2);
   const hid=a.hidden&&st.tier<0;const me=who===uid;
   let prog='';if(!hid){if(st.next){const cur=a.cur?(st.cur||0):(st.v==null?0:st.v);const pct=a.lower?(st.v==null?0:Math.max(0,Math.min(100,Math.round(st.next.th/Math.max(st.next.th,cur)*100)))):Math.min(100,Math.round(cur/st.next.th*100));
       prog=`<div class="apg"><div class="apg-t"><span>다음 등급 <b>${TIERS[st.next.t][0]}</b></span><span>${a.lower?`최고 ${fmtV(a,st.v)} → 목표 ${st.next.th}초 이내`:a.cur?`지금 연속 <b>${cur}</b> / ${st.next.th}${a.unit}`:`<b>${cur}</b> / ${st.next.th}${a.unit}`}</span></div><div class="pg"><b style="width:${pct}%"></b></div></div>`}
@@ -121154,9 +121154,9 @@ function checkNewAch(){if(!uid||!rankDocs||!myDoc)return;const d=rankDocs.find(x
   let seen=null;if(lsSeen||svSeen){seen={};[lsSeen,svSeen].forEach(s=>{if(s)Object.keys(s).forEach(k=>{seen[k]=Math.max(seen[k]??-1,s[k])})})}
   const merged={...(seen||{})};Object.keys(now).forEach(k=>{merged[k]=Math.max(merged[k]??-1,now[k])});
   ls.set(achKey(),merged);if(JSON.stringify(svSeen||{})!==JSON.stringify(merged))saveMine({achSeen:merged});
-  {const ak={...((myDoc.ak&&typeof myDoc.ak==='object')?myDoc.ak:{}),...((d.ak&&typeof d.ak==='object')?d.ak:{})};let ch=false;
-    KEEP_ACH.forEach(k=>{let g=Math.max(ak[k]??-1,now[k]??-1);if(k!=='fb'&&seen&&seen[k]!=null)g=Math.max(g,seen[k]);if(g>=0&&g!==ak[k]){ak[k]=g;ch=true}});
-    if(ch){d.ak=ak;myDoc.ak=ak;ACX=null;saveMine({ak});syncRank()}}
+  {const ak={...((myDoc.ak2&&typeof myDoc.ak2==='object')?myDoc.ak2:{}),...((d.ak2&&typeof d.ak2==='object')?d.ak2:{})};let ch=false;
+    KEEP_ACH.forEach(k=>{let g=Math.max(ak[k]??-1,now[k]??-1);if(g>=0&&g!==ak[k]){ak[k]=g;ch=true}});
+    if(ch){d.ak2=ak;myDoc.ak2=ak;saveMine({ak2:ak});syncRank()}}
   if(achMuted())return;
   if(seen===null){const n=Object.keys(now).length;if(n){achPending={first:true,re:ls.get('kd_ach_'+uid,null)!==null,list:L.filter(x=>x.st.tier>=0)};showAchPending()}return}
   const nw=L.filter(({a,st})=>st.tier>=0&&(seen[a.id]==null||seen[a.id]<st.gi));if(nw.length){achPending={first:false,list:nw};showAchPending()}}
@@ -121417,7 +121417,7 @@ async function delGames(ids){const set=new Set(ids);const docs=allDocs.filter(d=
   for(const d of docs){const ref='plays/'+d.id;const m=(await withTimeout(FB.get(ref)))||{};const gs=Array.isArray(m.games)?m.games:[];
     const rm=gs.filter(g=>set.has(g.id)).map(g=>g.id);if(!rm.length)continue;const out={...m,games:gs.filter(g=>!set.has(g.id)),del:[...(Array.isArray(m.del)?m.del:[]),...rm].slice(-3000),updated:Date.now()};
     await withTimeout(FB.set(ref,out));d.games=out.games;if(d.id===uid)myDoc=out;
-    try{const rk=(await withTimeout(FB.get('ranks/'+d.id)))||{};await withTimeout(FB.set('ranks/'+d.id,{name:rk.name||docName(d),res:rankRes(out.games),ld:Array.isArray(out.login)?out.login:(rk.ld||[]),own:(out.shop&&out.shop.own)||rk.own||[],eq:(out.shop&&out.shop.eq)||rk.eq||{},ak:out.ak||rk.ak||{},updated:Date.now()}))}catch(e){}}
+    try{const rk=(await withTimeout(FB.get('ranks/'+d.id)))||{};await withTimeout(FB.set('ranks/'+d.id,{name:rk.name||docName(d),res:rankRes(out.games),ld:Array.isArray(out.login)?out.login:(rk.ld||[]),own:(out.shop&&out.shop.own)||rk.own||[],eq:(out.shop&&out.shop.eq)||rk.eq||{},ak2:out.ak2||rk.ak2||{},updated:Date.now()}))}catch(e){}}
   renderAdmin()}
 function askDel(title,body,ids){openDlg(`<h2 class="disp"></h2><p class="db"></p><p class="note" style="margin-bottom:14px">지우면 되돌릴 수 없어.</p><div class="acts"><button class="btn sec" type="button" data-close>취소</button><button class="btn danger" type="button" id="dok">삭제</button></div>`);
   $('dlg').querySelector('h2').textContent=title;$('dlg').querySelector('.db').textContent=body;
@@ -121473,7 +121473,7 @@ $('gt').addEventListener('click',e=>{const d=e.target.closest('[data-dg]');if(!d
 let backfilled=false;
 async function backfillRanks(){if(backfilled||!owner)return;backfilled=true;let k=0;
   for(const d of allDocs){const res=rankRes(d.games||[]);if(!Object.keys(res).length)continue;
-    try{await withTimeout(FB.set('ranks/'+d.id,{name:docName(d),res,ld:Array.isArray(d.login)?d.login:[],own:(d.shop&&d.shop.own)||[],eq:(d.shop&&d.shop.eq)||{},ak:d.ak||{},updated:Date.now()}));k++}catch(e){backfilled=false;toast('랭킹을 못 채웠어. 규칙을 게시했는지 확인해 줘');return}}
+    try{await withTimeout(FB.set('ranks/'+d.id,{name:docName(d),res,ld:Array.isArray(d.login)?d.login:[],own:(d.shop&&d.shop.own)||[],eq:(d.shop&&d.shop.eq)||{},ak2:d.ak2||{},updated:Date.now()}));k++}catch(e){backfilled=false;toast('랭킹을 못 채웠어. 규칙을 게시했는지 확인해 줘');return}}
   if(k)toast(`${k}명의 실전 기록을 랭킹에 올렸어`)}
 function openAdmin(){if(!owner||!window.FB){toast('관리자만 볼 수 있어');return}if($('admin').hidden)reveal=false;if($('admin').hidden&&NAV!=='none'){try{history.pushState({s:'admin',m:MODE,n:S?S.len:0},'')}catch(e){}}$('admin').hidden=false;$('aClose').focus();
   ['c5','c6','c7'].forEach((id,i)=>$(id).value=maxOf(5+i));
