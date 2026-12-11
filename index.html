@@ -9,6 +9,10 @@
 <meta property="og:description" content="매일 자정 새 단어. 자모 5·6·7개 실전과 무제한 연습.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dongdong-dotcom.github.io/kordle-plus/">
+<meta property="og:image" content="https://dongdong-dotcom.github.io/kordle-plus/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="google-site-verification" content="VXO7fQWcCS4NTu7TEutcx6UVr7wPHEuhyw0pUowCwjs">
 <link rel="canonical" href="https://dongdong-dotcom.github.io/kordle-plus/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -250,12 +254,14 @@ td small{display:block;color:var(--mut);font-size:12px;font-weight:400}
 .nsk.n_silver{background-image:linear-gradient(100deg,#3f4652 0%,#9aa3b2 30%,#e6ebf2 50%,#9aa3b2 70%,#3f4652 100%)}
 .nsk.n_rose{background-image:linear-gradient(100deg,#a85a5a 0%,#f2b8a8 30%,#fff0ea 50%,#f2b8a8 70%,#a85a5a 100%)}
 .nsk.n_emerald{background-image:linear-gradient(100deg,#0a6a50 0%,#4ad8a8 30%,#e8fff6 50%,#4ad8a8 70%,#0a6a50 100%)}
-.nsk.n_rainbow,.nsk.n_aurora,.nsk.n_fire,.nsk.n_galaxy{background-size:250% 100%,300% 100%;animation:skgs 2.6s linear infinite,skflow 12s linear infinite;filter:drop-shadow(0 0 5px var(--glw))}
+@property --sx{syntax:'<percentage>';inherits:false;initial-value:250%}@property --cx{syntax:'<percentage>';inherits:false;initial-value:0%}
+.nsk.n_rainbow,.nsk.n_aurora,.nsk.n_fire,.nsk.n_galaxy{background-size:250% 100%,200% 100%;background-position:var(--sx) 0,var(--cx) 0;animation:sksx 2.6s linear infinite,skcx 12s linear infinite;filter:drop-shadow(0 0 5px var(--glw))}
+@keyframes sksx{from{--sx:250%}to{--sx:-250%}}@keyframes skcx{from{--cx:0%}to{--cx:-200%}}
 .nsk.n_rainbow{--glw:rgba(255,120,200,.55);background-image:linear-gradient(100deg,transparent 45%,rgba(255,255,255,.9) 50%,transparent 55%),linear-gradient(90deg,#ff5f9e,#ffb020,#3fdc8f,#4dc3ff,#9a6bff,#ff5f9e)}
 .nsk.n_aurora{--glw:rgba(80,220,200,.55);background-image:linear-gradient(100deg,transparent 45%,rgba(255,255,255,.9) 50%,transparent 55%),linear-gradient(90deg,#3fdc8f,#4dc3ff,#9a6bff,#ff8ad0,#3fdc8f)}
 .nsk.n_fire{--glw:rgba(255,90,20,.6);background-image:linear-gradient(100deg,transparent 45%,rgba(255,250,200,.9) 50%,transparent 55%),linear-gradient(90deg,#c3121f,#ff5a14,#ffc23a,#ff5a14,#c3121f)}
 .nsk.n_galaxy{--glw:rgba(150,110,255,.6);background-image:linear-gradient(100deg,transparent 45%,rgba(255,255,255,.9) 50%,transparent 55%),linear-gradient(90deg,#3a2a9a,#9a6bff,#c9b8ff,#6ac8ff,#3a2a9a)}
-@keyframes skgs{from{background-position:250% 0}to{background-position:-250% 0}}@keyframes skflow{to{background-position:-250% 0,-300% 0}}
+@keyframes skgs{from{background-position:250% 0}to{background-position:-250% 0}}
 .shop-top .note{margin:8px 0 0}.stier{display:flex;align-items:center;gap:8px;margin:14px 0 8px}.stg{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
 .st0{background:light-dark(#F1EFE8,#3a3934);color:light-dark(#444441,#e3e1da)}.st1{background:light-dark(#E6F1FB,#16324f);color:light-dark(#0C447C,#b5d4f4)}.st2{background:light-dark(#FAEEDA,#4a3410);color:light-dark(#633806,#fac775)}.st3{background:light-dark(#EEEDFE,#2e2a5c);color:light-dark(#3C3489,#cecbf6)}
 .sgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.sgrid.sgn{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -120833,7 +120839,7 @@ function stats(n,m=MODE){const gs=myGames().filter(g=>modeOf(g)===m&&(!n||g.len=
 function statsHTML(n,hl,m=MODE){const s=stats(n,m),mx=n?(+tries[n]||DEF[n]):Math.max(...s.gs.map(g=>g.max),7);const cnt=Array.from({length:mx},(_,i)=>s.win.filter(g=>g.tries===i+1).length);const fail=s.n-s.win.length;const top=Math.max(1,...cnt,fail);
   return `<div class="nums"><div><b>${s.n}</b><span>판</span></div><div><b>${s.rate}%</b><span>승률</span></div><div><b>${s.cur}</b><span>연승</span></div><div><b>${s.best}</b><span>최고 연승</span></div></div>
   <div class="dist">${cnt.map((c,i)=>`<div class="dr${hl===i+1?' on':''}"><span>${i+1}번</span><i style="width:${Math.max(8,c/top*100)}%">${c}</i></div>`).join('')}<div class="dr"><span>실패</span><i class="fl" style="width:${Math.max(8,fail/top*100)}%">${fail}</i></div></div>`}
-function shareText(){return `꼬들 플러스 ${S.mode==='d'?dayLabel(S.day)+' 실전 ':''}자모${S.len} ${S.won?S.gs.length:'X'}/${S.max}\n`+S.gs.map(g=>g.r.map(x=>x==='g'?'🟩':x==='y'?'🟨':'⬜').join('')).join('\n')}
+function shareText(){return `꼬들 플러스 ${S.mode==='d'?dayLabel(S.day)+' 실전 ':''}자모${S.len} ${S.won?S.gs.length:'X'}/${S.max}\n`+S.gs.map(g=>g.r.map(x=>x==='g'?'🟩':x==='y'?'🟨':'⬜').join('')).join('\n')+'\nhttps://dongdong-dotcom.github.io/kordle-plus/'}
 let lastResultId=null;
 let gpT=null;
 function goldPop(){if(!S||S.mode!=='d'||!S.won)return;const lv=diffOf(S.answer).lv,g=DAILY_G[lv]||3;
@@ -121160,6 +121166,9 @@ function showAchPending(){if(!achPending&&!patchPending)return;if(held||!$('logi
 
 /* 패치 내역 (맨 위가 최신) */
 const PATCHES=[
+ {v:'3.1',d:'2026-12-12',t:'소소한 개선',it:[
+  '<b>전설 이름 색</b>이 천천히, 부드럽게 흘러가 (요청 반영)',
+  '<b>결과 복사</b>에 사이트 링크가 같이 붙어. 단톡에 올리면 바로 들어올 수 있어']},
  {v:'3.0',d:'2026-12-11',t:'스킨 상점',it:[
   '<b>상점</b>이 열렸어! 메뉴의 🛍 상점에서 모은 골드로 스킨을 살 수 있어',
   '<b>캐릭터 스킨 20종</b>: 일반·희귀·영웅·전설 4등급, 이름 왼쪽에 동그랗게 떠',
