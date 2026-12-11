@@ -120823,11 +120823,13 @@ function giveUpThen(fn){if(S&&S.mode==='d'){save();fn();return}if(S&&!S.over&&S.
 function record(gave){if(S.recorded)return;S.recorded=true;save();const rec={id:S.id,mode:S.mode==='d'?'d':'p',...(S.mode==='d'?{day:S.day}:{}),name,len:S.len,answer:S.answer,max:S.max,tries:S.gs.length,won:!!S.won,gave:!!gave,t0:S.t0,t1:S.t1||Date.now(),gs:S.gs.map(g=>({w:g.w,r:g.r.join('')}))};
   if(myDoc&&!myDoc.games.some(x=>x.id===rec.id))myDoc.games.push(rec);
   const pk='kd_pend_'+uid,p=ls.get(pk,[]);p.push(rec);ls.set(pk,p.slice(-50));push()}
+/* 실전 기록은 절대 안 자르고, 연습 기록만 최근 MAXREC판까지 */
+function capGames(g){const pr=g.filter(x=>modeOf(x)!=='d');if(pr.length<=MAXREC)return g;const cut=new Set(pr.slice(0,pr.length-MAXREC).map(x=>x.id));return g.filter(x=>!cut.has(x.id))}
 function push(){if(!window.FB||!uid)return;const me=uid;
   writing=writing.then(async()=>{const pk='kd_pend_'+me,pend=ls.get(pk,[]);const ref='plays/'+me;const m=(await withTimeout(FB.get(ref)))||{};
     const g=Array.isArray(m.games)?m.games:[];const del=Array.isArray(m.del)?m.del:[];const ds=new Set(del);
     for(const r of pend){if(!ds.has(r.id)&&!g.some(x=>x.id===r.id))g.push(r)}
-    g.sort((a,b)=>a.t1-b.t1);const out={...m,games:g.slice(-MAXREC),del,name:name||m.name||'',email:email||m.email||'',updated:Date.now()};
+    g.sort((a,b)=>a.t1-b.t1);const out={...m,games:capGames(g),del,name:name||m.name||'',email:email||m.email||'',updated:Date.now()};
     await withTimeout(FB.set(ref,out));ls.set(pk,[]);if(me===uid)myDoc=out}).catch(()=>toast('기록을 서버에 못 올렸어. 다음 접속 때 다시 올릴게'));syncRank()}
 
 /* 실전 랭킹: ranks/{uid} 에 단어 없이 결과만 올림 */
