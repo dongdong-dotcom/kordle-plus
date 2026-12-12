@@ -419,7 +419,7 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
     <h2 class="disp">모드 선택</h2>
     <div class="modes">
       <button type="button" class="mo" data-mode="d"><b class="disp">실전</b><span class="ds">매일 자정마다 모든 사람에게 같은 단어가 나와. 자모 5·6·7개 길이마다 하루 한 번씩.</span><span class="ds">다음 문제까지 <span class="cd" data-cd></span></span></button>
-      <button type="button" class="mo" data-mode="p"><b class="disp">연습</b><span class="ds">단어가 랜덤으로 나와. 몇 판이든 마음껏 해도 돼.</span></button>
+      <button type="button" class="mo" data-mode="p"><b class="disp">연습</b><span class="ds">단어가 랜덤으로 나와. 몇 판이든 마음껏 해도 돼. 연습 기록은 최근 100판까지만 보관돼.</span></button>
     </div>
   </div>
 </section>
@@ -120686,7 +120686,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 const KEYS=['ㅂㅈㄷㄱㅅㅛㅕㅑ','ㅁㄴㅇㄹㅎㅗㅓㅏㅣ','ㅋㅌㅊㅍㅠㅜㅡ'];
 const CODE={KeyQ:'ㅂㅃ',KeyW:'ㅈㅉ',KeyE:'ㄷㄸ',KeyR:'ㄱㄲ',KeyT:'ㅅㅆ',KeyY:'ㅛ',KeyU:'ㅕ',KeyI:'ㅑ',KeyO:'ㅐㅒ',KeyP:'ㅔㅖ',KeyA:'ㅁ',KeyS:'ㄴ',KeyD:'ㅇ',KeyF:'ㄹ',KeyG:'ㅎ',KeyH:'ㅗ',KeyJ:'ㅓ',KeyK:'ㅏ',KeyL:'ㅣ',KeyZ:'ㅋ',KeyX:'ㅌ',KeyC:'ㅊ',KeyV:'ㅍ',KeyB:'ㅠ',KeyN:'ㅜ',KeyM:'ㅡ'};
 const DEF={5:6,6:6,7:7};
-const MAXREC=250;
+const MAXREC=100;
 
 let tries={...DEF};
 let db=null,user=null,uid=null,owner=false;
@@ -121168,6 +121168,9 @@ function showAchPending(){if(!achPending&&!patchPending)return;if(held||!$('logi
 
 /* 패치 내역 (맨 위가 최신) */
 const PATCHES=[
+ {v:'3.3',d:'2026-12-13',t:'기록 보관 안내',it:[
+  '<b>연습 기록은 최근 100판까지만 보관돼.</b> 저장이 가벼워져서 인터넷이 불안할 때도 기록이 더 잘 올라가',
+  '실전 기록은 전부 그대로 남고, 업적이나 골드에는 영향이 없어']},
  {v:'3.2',d:'2026-12-12',t:'새 캐릭터 20종',it:[
   '<b>캐릭터 스킨 20종 추가</b>! 이제 등급마다 10종씩, 총 40종이야',
   {s:'<b>일반</b>',d:'고슴도치 · 다람쥐 · 오리 · 아기돼지 · 개구리'},
