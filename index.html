@@ -100,6 +100,9 @@ html,body,button,a,input,select,label{touch-action:manipulation}
 .k:active{filter:brightness(.9)}
 .k.g,.k.y,.k.b{color:#fff}.k.g{background:var(--tg,var(--g))}.k.y{background:var(--ty,var(--y))}
 .tk-on .t.y,.tk-on .k.y{color:var(--tyt)}
+.tkd{display:grid;gap:4px;justify-items:center;margin:4px 0}.tkr{display:flex;gap:4px;align-items:center}.tkr em{font-style:normal;font-size:12px;color:var(--mut,#6b7280);font-weight:700;width:30px;margin-left:4px}.tkr:first-child,.tkr:nth-child(2),.tkr:nth-child(3){margin-left:34px}
+.tkt{width:34px;height:34px;border-radius:7px;display:grid;place-items:center;font-weight:800;font-size:15px}
+.tkk{display:grid;gap:4px;margin-top:10px}.tkkr{display:flex;gap:3px;justify-content:center}.tkkey{min-width:24px;height:30px;padding:0 3px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700}.tkkey.w{min-width:36px}
 .tkpv{display:inline-flex;gap:3px}.tkpv i{width:var(--z);height:var(--z);border-radius:calc(var(--z)*.22);display:block}.k.b{background:var(--tb,var(--b))}
 .tk-on .t.b,.tk-on .k.b{color:var(--tbt,#fff)}.tk-on .t.b{border-color:var(--tbd,transparent)}.tk-on .k.b{box-shadow:inset 0 0 0 1.5px var(--tbd,transparent)}
 /* toast & dialog */
@@ -121293,6 +121296,14 @@ const SK_KP=100,SK_KLP=150;const SKK=[{id:'tk_cherry',name:'체리',t:1,kind:'k'
 const SKALL=Object.fromEntries([...SKC,...SKN,...SKK].map(s=>[s.id,s]));
 const kindName=k=>k==='c'?'캐릭터':k==='n'?'이름 색':'자판 색';
 const tkPv=(s,z)=>`<span class="tkpv" style="--z:${z}px"><i style="background:${s.g}"></i><i style="background:${s.y}"></i><i style="background:${s.b||'#8f949d'};${s.bd?`box-shadow:inset 0 0 0 1.5px ${s.bd}`:''}"></i></span>`;
+function tkDemo(s){const G=['ㅈ','ㄱ','ㅇ','ㅗ','ㅓ','ㅣ'],B=['ㅂ','ㅁ','ㄴ','ㄹ','ㅏ'];
+  const sty=c=>c==='g'?`background:${s.g};color:#fff`:c==='y'?`background:${s.y};color:${s.yt}`:c==='b'?`background:${s.b||'#8f949d'};color:${s.bt||'#fff'};${s.bd?`box-shadow:inset 0 0 0 2px ${s.bd}`:''}`:'background:#e9eaee;color:#222';
+  const rows=[[['ㅇ','y'],['ㅣ','y'],['ㄹ','b'],['ㄱ','g'],['ㅏ','b'],['ㄴ','b'],'일간'],[['ㅂ','b'],['ㅓ','g'],['ㅁ','b'],['ㅈ','y'],['ㅗ','g'],['ㅣ','y'],'범죄'],[['ㅈ','g'],['ㅓ','g'],['ㅣ','g'],['ㄱ','g'],['ㅗ','g'],['ㅇ','g'],'제공']];
+  const ks=k=>G.includes(k)?'g':B.includes(k)?'b':'';
+  const kb=[['ㅂ','ㅈ','ㄷ','ㄱ','ㅅ','ㅛ','ㅕ','ㅑ'],['ㅁ','ㄴ','ㅇ','ㄹ','ㅎ','ㅗ','ㅓ','ㅏ','ㅣ'],['입력','ㅋ','ㅌ','ㅊ','ㅍ','ㅠ','ㅜ','ㅡ','⌫']];
+  return `<div class="tkd">${rows.map(r=>`<div class="tkr">${r.slice(0,6).map(([j,c])=>`<span class="tkt" style="${sty(c)}">${j}</span>`).join('')}<em>${r[6]}</em></div>`).join('')}
+    <div class="tkk">${kb.map(r=>`<div class="tkkr">${r.map(k=>`<span class="tkkey${k.length>1?' w':''}" style="${sty(ks(k))}">${k}</span>`).join('')}</div>`).join('')}</div></div>`}
+function showTkDemo(id){const s=SKALL[id];openDlg(`<h2 class="disp">${esc(s.name)}</h2><p class="sub2">자판 색 미리보기</p>${tkDemo(s)}<div class="acts"><button class="btn" type="button" data-close>닫기</button></div>`)}
 function applyTK(){const r=document.documentElement,k=myShop().eq.k,s=k&&SKALL[k];['--tg','--ty','--tyt','--tb','--tbt','--tbd'].forEach(v=>r.style.removeProperty(v));r.classList.remove('tk-on');if(s){r.style.setProperty('--tg',s.g);r.style.setProperty('--ty',s.y);r.style.setProperty('--tyt',s.yt);if(s.b){r.style.setProperty('--tb',s.b);r.style.setProperty('--tbt',s.bt);if(s.bd)r.style.setProperty('--tbd',s.bd)}r.classList.add('tk-on')}}
 const docOf=id=>(rankDocs||[]).find(d=>d.id===id);
 const eqOf=id=>{const d=docOf(id);const e=(d&&d.eq)||{};const own=new Set((d&&d.own)||[]);return {c:own.has(e.c)?e.c:null,n:own.has(e.n)?e.n:null}};
@@ -121305,18 +121316,19 @@ function shopHTML(){const sh=myShop(),own=new Set(sh.own),d=docOf(uid);const g=g
   const card=s=>{const has=own.has(s.id),on=sh.eq[s.kind]===s.id,can=g.total>=s.price;
     const pv=s.kind==='k'?tkPv(s,22):s.kind==='c'?`<span class="sav t${s.t}" style="--s:64px">${s.t===3?`<span class="in"><img alt="" src="${SKIMG[s.id]}"></span>`:`<img alt="" src="${SKIMG[s.id]}">`}</span>`:`<span class="pn nsk ${s.id}" style="font-size:22px">${esc(name||'이름')}</span>`;
     const btn=on?`<button type="button" class="btn sec sbtn" data-uneq="${s.kind}">장착 중</button>`:has?`<button type="button" class="btn sbtn" data-eq="${s.id}">장착</button>`:`<button type="button" class="btn ${can?'':'sec'} sbtn" data-buy="${s.id}">${coinTag(s.price)}</button>`;
-    return `<div class="scard${on?' on':''}"><div class="spv">${pv}</div><b>${esc(s.name)}</b>${btn}</div>`};
+    return `<div class="scard${on?' on':''}"><div class="spv"${s.kind==='k'?` data-tkv="${s.id}" role="button" tabindex="0" title="미리보기" style="cursor:pointer"`:''}>${pv}</div>${s.kind==='k'?'<small class="note" style="margin:-4px 0 0">눌러서 미리보기</small>':''}<b>${esc(s.name)}</b>${btn}</div>`};
   const sec=(list,label)=>[0,1,2,3].map(t=>`<div class="stier"><span class="stg st${t}">${SK_TIER[t]}</span><span class="note">${label} ${list===SKC?SK_CP[t]:SK_NP[t]}골드</span></div><div class="sgrid${list===SKN?' sgn':''}">${list.filter(s=>s.t===t).map(card).join('')}</div>`).join('');
   return `<div class="shop-top">${goldBox(d)}<p class="note">산 스킨은 계속 내 거야. 언제든 바꿔 낄 수 있고, 랭킹·플레이어·프로필에 보여.</p></div>
   <h3 class="h3s">캐릭터</h3>${sec(SKC,'캐릭터')}<h3 class="h3s">이름 색</h3>${sec(SKN,'이름 색')}<h3 class="h3s">자판 색</h3><div class="stier"><span class="note">맞힌 칸·자리만 틀린 칸 색이 바뀌어. 내 화면에만 적용돼 · 하나에 ${SK_KP}골드</span></div><div class="sgrid">${SKK.filter(s=>!s.ltd).map(card).join('')}</div><div class="stier"><span class="stg st2">한정판</span><span class="note">하나에 ${SK_KLP}골드</span></div><div class="sgrid">${SKK.filter(s=>s.ltd).map(card).join('')}</div>`}
 function bindShop(el){const sh=()=>myShop();
   el.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const s=SKALL[b.dataset.buy];const g=goldOf(docOf(uid)||{res:{}});
     if(g.total<s.price){toast(`골드가 ${s.price-g.total} 모자라`);return}
-    openDlg(`<h2 class="disp">${esc(s.name)} 정말 살까?</h2><div class="buypv">${s.kind==='k'?tkPv(s,40):s.kind==='c'?`<span class="sav t${s.t}" style="--s:96px">${s.t===3?`<span class="in"><img alt="" src="${SKIMG[s.id]}"></span>`:`<img alt="" src="${SKIMG[s.id]}">`}</span>`:`<span class="pn nsk ${s.id}" style="font-size:30px">${esc(name)}</span>`}</div>
+    openDlg(`<h2 class="disp">${esc(s.name)} 정말 살까?</h2><div class="buypv">${s.kind==='k'?tkDemo(s):s.kind==='c'?`<span class="sav t${s.t}" style="--s:96px">${s.t===3?`<span class="in"><img alt="" src="${SKIMG[s.id]}"></span>`:`<img alt="" src="${SKIMG[s.id]}">`}</span>`:`<span class="pn nsk ${s.id}" style="font-size:30px">${esc(name)}</span>`}</div>
       <p class="sub2">${s.kind==='k'?'':SK_TIER[s.t]+' '}${kindName(s.kind)} · ${coinTag(s.price)} → 남는 골드 ${coinTag(g.total-s.price)}</p>
       <p class="note" style="text-align:center;margin:0 0 4px">한 번 사면 되돌릴 수 없어. 정말 살 거야?</p><div class="acts"><button class="btn sec" type="button" data-close>취소</button><button class="btn" type="button" id="buyOk" disabled style="opacity:.45">잠깐만…</button></div>`);
     {const bo=$('buyOk');setTimeout(()=>{if(bo.isConnected){bo.disabled=false;bo.style.opacity='';bo.textContent='응, 살게'}},900)}
     $('buyOk').onclick=()=>{if($('buyOk').disabled)return;const x=sh();if(!x.own.includes(s.id))x.own.push(s.id);x.eq[s.kind]=s.id;saveShop(x);closeDlg();toast(`${s.name} 장착 완료!`);renderPeople()}});
+  el.querySelectorAll('[data-tkv]').forEach(b=>b.onclick=()=>showTkDemo(b.dataset.tkv));
   el.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{const s=SKALL[b.dataset.eq],x=sh();x.eq[s.kind]=s.id;saveShop(x);renderPeople()});
   el.querySelectorAll('[data-uneq]').forEach(b=>b.onclick=()=>{const x=sh();x.eq[b.dataset.uneq]=null;saveShop(x);toast('기본으로 돌렸어');renderPeople()});
   const gb=el.querySelector('#goldBtn');if(gb)gb.onclick=showGold}
