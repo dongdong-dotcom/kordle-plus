@@ -279,7 +279,9 @@ td small{display:block;color:var(--mut);font-size:12px;font-weight:400}
 .gform{display:grid;gap:10px}.gform label{display:grid;gap:4px;font-size:14px;font-weight:600}.gform input,.gform select{height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;background:var(--bg,transparent);color:inherit}
 .cpb{margin-left:6px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:2px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .mo.dd{border-color:#d1a23f}.mo.ta{border-color:#4aa3ff}.ddon #mpill,.ddon #seg{visibility:hidden}.xt{font-variant-numeric:tabular-nums}.xt.hot{color:#e24b4a}
-.ddt{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}.ddt th,.ddt td{padding:4px 2px;text-align:center;border-bottom:1px solid var(--line)}.ddt th{color:var(--mut,#6b7280);font-weight:600;text-align:left}
+.ddt{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}.ddt th,.ddt td{padding:4px 2px;text-align:center;border-bottom:1px solid var(--line)}.ddt th{color:var(--mut,#6b7280);font-weight:600;text-align:left;width:4.6em}.ddt td{width:15%}
+.vch{display:flex;gap:4px;align-items:flex-end;height:150px}.vc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}.vc i{display:block;width:70%;max-width:26px;min-height:2px;background:var(--line);border-radius:4px 4px 0 0}.vc.on i{background:var(--g)}.vn{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:3px}.vd{font-size:10px;color:var(--mut,#6b7280);text-align:center;line-height:1.25;margin-top:4px;white-space:nowrap}
+.vw{display:flex;flex-wrap:wrap;gap:6px}.vp{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}.vp.nw{border-color:var(--g)}
 .rfl{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}.rfl li{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px}.rfn{display:grid;flex:1;min-width:0}.rfn small{color:var(--mut)}
 .pc-skins{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .skinchip{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
@@ -497,6 +499,7 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
       <button class="btn sec" type="button" id="aClose">게임으로 돌아가기</button>
     </div>
     <div class="kp" id="kp"></div>
+    <h3 style="margin:0 0 10px">방문자 통계</h3><div class="box" id="visitBox" style="margin-bottom:22px"></div>
     <div class="box" id="todayBox"><div class="tdh"><h3 style="margin:0">오늘의 정답 <span class="note" style="font-weight:400">· 다음 문제까지 <span class="cd" data-cd></span></span></h3><button type="button" class="btn sec" id="revealBtn" style="height:40px;font-size:14px">답 보이기</button></div><div class="today" id="todayW"></div></div>
     <div class="ag">
       <div>
@@ -120888,9 +120891,9 @@ function taProblem(tEnd,used){showScreen('game');let w=pickAnswer(5),g=0;while(u
 function taOpen(){if(!uid||!myDoc){toast('로그인하고 해줘');return}
   if(S&&S.mode==='t'&&!S.over){showScreen('game');renderAll();return}
   if(taToday()){toast('오늘 타임어택은 끝났어. 내일 다시 해!');return}
-  const g=goldOf(myRk()||{res:{}});const ex=[1,2,3,5,10].map(n=>`<td>${n}</td>`).join(''),ey=[1,2,3,5,10].map(n=>`<td>${taSumRew(n)}</td>`).join('');
+  const g=goldOf(myRk()||{res:{}});const tr2=L=>`<tr><th>맞힌 수</th>${L.map(n=>`<td>${n}</td>`).join('')}</tr><tr><th>총 보상</th>${L.map(n=>`<td>${taSumRew(n)}</td>`).join('')}</tr>`;
   openDlg(`<h2 class="disp">⏱ 타임어택</h2><p class="sub2"><b>${TA_SEC/60}분</b> 동안 자모 5개 단어를 계속 풀어. 맞힐 때마다 다음 문제가 바로 나오고, 문제당 보상이 <b>3 · 6 · 9 …</b>씩 올라가서 10번째부터는 문제당 30골드야. 시간이 다 되거나 한 문제를 못 맞히면 끝나고, 그때까지 번 골드는 다 받아.</p>
-    <table class="ddt"><tr><th>맞힌 수</th>${ex}</tr><tr><th>총 보상</th>${ey}</tr></table>
+    <table class="ddt">${tr2([1,2,3,4,5])}</table><table class="ddt" style="margin-top:2px">${tr2([6,7,8,9,10])}</table>
     <p class="note" style="text-align:center">하루 한 번 · 입장료 ${coinTag(TA_FEE)} · 보유 ${coinTag(g.total.toLocaleString())}</p>
     <div class="acts"><button class="btn sec" type="button" data-close>다음에</button><button class="btn" type="button" id="taGo">시작하기</button></div>`);
   $('taGo').onclick=()=>{if(goldOf(myRk()||{res:{}}).total<TA_FEE){toast('골드가 모자라');return}if(taToday()){closeDlg();toast('오늘 도전은 이미 했어');return}
@@ -121288,7 +121291,7 @@ function showAchPending(){if(!achPending&&!patchPending)return;if(held||!$('logi
 
 /* 패치 내역 (맨 위가 최신) */
 const PATCHES=[
- {v:'4.2',d:'2026-12-18',t:'타임어택',it:[
+ {v:'4.2',d:'2026-12-19',t:'타임어택',it:[
   '<b>⏱ 타임어택</b>이 열렸어! 모드 선택 화면에서 하루 한 번 할 수 있어',
   {s:'<b>규칙</b>',d:'입장료 10골드 · 2분 동안 자모 5개 단어를 최대한 많이 맞혀. 문제당 보상이 3 · 6 · 9 …씩 올라가고 10번째부터는 30골드씩이야. 시간이 다 되거나 한 문제를 못 맞히면 끝나고, 번 골드는 다 받아'},
   '<b>새 업적</b>: 타임어택 장인, 손이 눈보다 빠르다, 적자']},
@@ -121609,7 +121612,20 @@ function showRefund(id){const d=docOf(id);if(!d)return;const own=(d.own||[]).fil
       const r=(await withTimeout(FB.get('ranks/'+id)))||{};const rs=fix(r);await withTimeout(FB.set('ranks/'+id,Object.assign({},r,rs)));
       d.own=rs.own;d.eq=rs.eq;if(id===uid&&myDoc)myDoc.shop=sh;toast(`${SKALL[k].name} 환불 완료 · ${SKALL[k].price}골드 돌려줬어`);renderGold();showRefund(id)}
     catch(e){b.disabled=false;b.textContent='다시 시도';toast('환불을 못 했어. 잠시 뒤 다시 해 줘')}})}
-function renderAdmin(){renderGold();renderGrant();const gs=allGames();
+function renderVisit(){const td=dayNum(),docs=(allDocs||[]).filter(d=>d&&d.id!=='_meta');
+  const L=d=>Array.isArray(d.login)?d.login.filter(x=>typeof x==='number'):[];const cnt=day=>docs.filter(d=>L(d).includes(day)).length;
+  const first=d=>{const l=L(d);return l.length?Math.min(...l):null};const newOn=day=>docs.filter(d=>first(d)===day).length;
+  const md=(day,i)=>{const t=new Date(day*DAYMS);return (i===0||t.getUTCDate()===1)?`${t.getUTCMonth()+1}/${t.getUTCDate()}`:`${t.getUTCDate()}`},wk=day=>'일월화수목금토'[new Date(day*DAYMS).getUTCDay()];
+  const days=Array.from({length:14},(_,i)=>td-13+i),C=days.map(cnt),top=Math.max(1,...C);
+  const avg7=(C.slice(-7).reduce((a,b)=>a+b,0)/7).toFixed(1),act7=docs.filter(d=>L(d).some(x=>x>td-7)).length,all=docs.filter(d=>L(d).length).length;
+  const inT=(arr)=>docs.filter(d=>(Array.isArray(d[arr])?d[arr]:[]).some(x=>x&&x.d===td)).length;
+  const realT=docs.filter(d=>(d.games||[]).some(g=>g&&modeOf(g)==='d'&&g.day===td)).length;
+  const who=docs.filter(d=>L(d).includes(td)).map(d=>({n:docName(d),nw:first(d)===td}));
+  $('visitBox').innerHTML=`<div class="kp" style="margin-bottom:14px">${[[C[13],'명 오늘 방문'],[C[12],'명 어제'],[avg7,'명 최근 7일 평균'],[act7,'명 최근 7일 1번 이상'],[newOn(td),'명 오늘 처음 옴'],[all,'명 전체']].map(([b,t])=>`<div><b>${esc(String(b))}</b><span>${esc(t)}</span></div>`).join('')}</div>
+  <div class="vch" role="img" aria-label="최근 14일 방문자 수">${days.map((d,i)=>`<div class="vc${d===td?' on':''}"><span class="vn">${C[i]}</span><i style="height:${Math.round(C[i]/top*100)}%"></i><span class="vd">${md(d,i)}<br>${wk(d)}</span></div>`).join('')}</div>
+  <p class="note" style="margin:12px 0 6px">오늘 참여: 실전 <b>${realT}</b>명 · 묻고 더블로 <b>${inT('dd')}</b>명 · 타임어택 <b>${inT('ta')}</b>명</p>
+  <div class="vw">${who.length?who.map(w=>`<span class="vp${w.nw?' nw':''}">${esc(w.n)}${w.nw?' 🆕':''}</span>`).join(''):'<span class="note">아직 오늘 들어온 사람이 없어</span>'}</div>`}
+function renderAdmin(){renderGold();renderGrant();try{renderVisit()}catch(e){console.error(e)}const gs=allGames();
   const ps=allDocs.map(d=>{const g=(d.games||[]).filter(x=>x&&x.answer&&modeOf(x)===aMode);const w=g.filter(x=>x.won);return {id:d.id,name:docName(d),email:d.email||'',n:g.length,w:w.length,tr:w.reduce((s,x)=>s+x.tries,0),last:Math.max(0,...g.map(x=>x.t1||0))}}).filter(p=>p.n).sort((a,b)=>b.last-a.last);
   const wins=gs.filter(g=>g.won);const today=new Date().toDateString();/* 판 오늘 */
   $('kp').innerHTML=[[ps.length,'명이 플레이'],[gs.length,'판 진행'],[gs.length?Math.round(wins.length/gs.length*100)+'%':'–','전체 승률'],[wins.length?(wins.reduce((s,g)=>s+g.tries,0)/wins.length).toFixed(1)+'번':'–','성공까지 평균'],[gs.filter(g=>new Date(g.t1).toDateString()===today).length,'판 오늘']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
