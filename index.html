@@ -284,6 +284,7 @@ td small{display:block;color:var(--mut);font-size:12px;font-weight:400}
 .vw{display:flex;flex-wrap:wrap;gap:6px}.vp{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}.vp.nw{border-color:var(--g)}
 .rw{display:grid;gap:4px}.rw details summary{cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:baseline;list-style:none}.rw details summary::before{content:'▸';color:var(--mut,#888);font-size:11px}.rw details[open] summary::before{content:'▾'}.rw summary::-webkit-details-marker{display:none}.rw .rs{font-size:12px;color:var(--mut,#6b7280)}.rw details .gs{margin:4px 0 6px 14px}
 .et{white-space:nowrap;margin-left:4px}.et b{font-variant-numeric:tabular-nums}.row.wait{opacity:.55}
+.annq{width:20px;height:20px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;font-weight:700;line-height:20px;padding:0;margin-left:3px;vertical-align:1px;position:relative}.annq::after{content:'';position:absolute;inset:-10px}
 .rfl{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}.rfl li{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px}.rfn{display:grid;flex:1;min-width:0}.rfn small{color:var(--mut)}
 .pc-skins{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .skinchip{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
@@ -120966,8 +120967,10 @@ function push(){if(!window.FB||!uid)return;const me=uid;
 
 /* 실전 랭킹: ranks/{uid} 에 단어 없이 결과만 올림 */
 function rankRes(games){const r={};(games||[]).forEach(g=>{if(modeOf(g)==='d'&&g.day&&g.answer)r[g.day+'-'+g.len]={d:g.day,n:g.len,w:!!g.won,tr:g.tries,mx:g.max,s:Math.max(0,Math.round(((g.t1||0)-(g.t0||0))/1000)),t:g.t1||0,lv:diffOf(g.answer).lv,ny:!!g.won&&(g.gs||[]).every(x=>!String(x.r||'').includes('y')),ng:!!g.won&&(g.gs||[]).slice(0,-1).every(x=>!String(x.r||'').includes('g'))}});return r}
-function syncRank(){if(!window.FB||!uid||!name)return;const me=uid,res=rankRes(myGames());
-  writing=writing.then(()=>withTimeout(FB.set('ranks/'+me,{name,res,ld:(myDoc&&Array.isArray(myDoc.login))?myDoc.login:[],own:myShop().own,eq:myShop().eq,dd:myDD(),ta:myTA(),updated:Date.now()}))).catch(()=>{})}
+/* 기념일에 연습을 끝까지 한 날 (연습 기록은 100판까지만 남아서 날짜를 따로 저장) */
+function annDays(m){const S0=new Set(Array.isArray(m&&m.annD)?m.annD:[]);((m&&m.games)||[]).forEach(g=>{if(!g||modeOf(g)==='d'||g.gave||!g.t1)return;const d=Math.floor((g.t1+KST)/DAYMS);if(annOf(d).length)S0.add(d)});return [...S0].sort((a,b)=>a-b)}
+function syncRank(){if(!window.FB||!uid||!name)return;const me=uid,res=rankRes(myGames()),ad=annDays(myDoc);if(myDoc&&ad.length>(Array.isArray(myDoc.annD)?myDoc.annD.length:0))saveMine({annD:ad});
+  writing=writing.then(()=>withTimeout(FB.set('ranks/'+me,{name,res,ld:(myDoc&&Array.isArray(myDoc.login))?myDoc.login:[],own:myShop().own,eq:myShop().eq,dd:myDD(),ta:myTA(),ad,updated:Date.now()}))).catch(()=>{})}
 function stats(n,m=MODE){const gs=myGames().filter(g=>modeOf(g)===m&&(!n||g.len===n));const win=gs.filter(g=>g.won);let cur=0,best=0;gs.forEach(g=>{if(g.won){cur++;best=Math.max(best,cur)}else cur=0});
   return {gs,n:gs.length,rate:gs.length?Math.round(win.length/gs.length*100):0,cur,best,win}}
 function statsHTML(n,hl,m=MODE){const s=stats(n,m),mx=n?(+tries[n]||DEF[n]):Math.max(...s.gs.map(g=>g.max),7);const cnt=Array.from({length:mx},(_,i)=>s.win.filter(g=>g.tries===i+1).length);const fail=s.n-s.win.length;const top=Math.max(1,...cnt,fail);
@@ -121223,12 +121226,12 @@ const ACH=[
  {id:'a0101',name:'신년 다짐은 꼬들 1등',rib:'새해',icon:'emo:🎍',desc:'새해 첫날부터 꼬들',unit:'일',ann:'01-01',steps:[[1,4]],v:s=>s.ann['01-01']||0},
  {id:'aseol',name:'세배 대신 꼬들',rib:'설날',icon:'emo:🧧',desc:'꼬들 다 맞히면 세뱃돈이 세 배',unit:'일',ann:'seol',steps:[[1,4]],v:s=>s.ann['seol']||0},
  {id:'a0401',name:'꼬롬한 꼬들',rib:'만우절',icon:'emo:🤡',desc:'이 업적은 가짜입니다',unit:'일',ann:'04-01',steps:[[1,4]],v:s=>s.ann['04-01']||0},
- {id:'a0505',name:'어른이날',rib:'어린이날',icon:'emo:🎈',desc:'마음만은 어린이. 어린이날에 실전 성공',unit:'일',ann:'05-05',steps:[[1,4]],v:s=>s.ann['05-05']||0},
+ {id:'a0505',name:'어른이날',rib:'어린이날',icon:'emo:🎈',desc:'마음만은 어린이. 어린이날에도 꼬들',unit:'일',ann:'05-05',steps:[[1,4]],v:s=>s.ann['05-05']||0},
  {id:'a1009',name:'세종대왕님 보고 계신가요',rib:'한글날',icon:'emo:🖌️',desc:'꼬들이 애국이다',unit:'일',ann:'10-09',steps:[[1,4]],v:s=>s.ann['10-09']||0},
  {id:'achu',name:'송편보다 꼬들',rib:'추석',icon:'emo:🌕',desc:'온 식구가 모여서 꼬들하자',unit:'일',ann:'chu',steps:[[1,4]],v:s=>s.ann['chu']||0},
- {id:'a1031',name:'트릭 오어 꼬들',rib:'할로윈',icon:'emo:🎃',desc:'할로윈에 실전 성공',unit:'일',ann:'10-31',steps:[[1,4]],v:s=>s.ann['10-31']||0},
- {id:'a1111',name:'빼빼로 말고 꼬들로',rib:'빼빼로',icon:'emo:🍫',desc:'빼빼로데이에 실전 성공',unit:'일',ann:'11-11',steps:[[1,4]],v:s=>s.ann['11-11']||0},
- {id:'a1128',name:'생일 축하해 꼬들아',rib:'생일',icon:'emo:🎂',desc:'꼬들 플러스 생일에 실전 성공',unit:'일',ann:'11-28',steps:[[1,4]],v:s=>s.ann['11-28']||0},
+ {id:'a1031',name:'트릭 오어 꼬들',rib:'할로윈',icon:'emo:🎃',desc:'사탕 안 주면 꼬들한다',unit:'일',ann:'10-31',steps:[[1,4]],v:s=>s.ann['10-31']||0},
+ {id:'a1111',name:'빼빼로 말고 꼬들로',rib:'빼빼로',icon:'emo:🍫',desc:'빼빼로보다 꼬들이 맛있다',unit:'일',ann:'11-11',steps:[[1,4]],v:s=>s.ann['11-11']||0},
+ {id:'a1128',name:'생일 축하해 꼬들아',rib:'생일',icon:'emo:🎂',desc:'꼬들 플러스가 태어난 날',unit:'일',ann:'11-28',steps:[[1,4]],v:s=>s.ann['11-28']||0},
  {id:'a1225',name:'메리 꼬리스마스',rib:'크리스마스',icon:'emo:🎄',desc:'산타할아버지는 꼬들하는 아이에겐 선물을 잘 주신대',unit:'일',ann:'12-25',steps:[[1,4]],v:s=>s.ann['12-25']||0}];
 /* 날짜별 1등 · 퍼스트 블러드 (랭킹 점수판 전체로 계산, 1등은 지난 날만 확정) */
 let ACX=null,ACXsrc=null;
@@ -121244,9 +121247,11 @@ function achCtx(){if(ACXsrc===rankDocs&&ACX)return ACX;const td=dayNum(),best={}
 function achStats(d){const rs=Object.values((d&&d.res)||{}).filter(r=>r&&r.d),x=pstat(d||{res:{}}),C=achCtx();
   const sp={5:null,6:null,7:null},win1={5:0,6:0,7:0},win1s={5:0,6:0,7:0},sk={5:0,6:0,7:0},skc={5:0,6:0,7:0},win1c={5:0,6:0,7:0},lv={0:0,1:0,2:0,3:0};
   [5,6,7].forEach(n=>{let c=0;rs.filter(r=>r.n===n).sort((a,b)=>(a.d-b.d)||((a.t||0)-(b.t||0))).forEach(r=>{c=r.w?c+1:0;sk[n]=Math.max(sk[n],c)});skc[n]=c});const tr2={5:0,6:0,7:0},tr3={5:0,6:0,7:0};const owlD=new Set();let nocol=0,clutch=0,fb=0,one=0,noy=0,nog=0,dsC=0,mvC=0,loanC=0;const ann={};const earlyD=new Set(),turtD=new Set();const byDay={};
+  /* 기념일은 어떤 모드든 한 판 끝냈으면 인정 */
+  [...rs.map(r=>r.d),...['dd','ta'].flatMap(k=>(Array.isArray(d&&d[k])?d[k]:[]).filter(x=>x&&x.d&&x.st!=='play').map(x=>x.d)),...(Array.isArray(d&&d.ad)?d.ad:[])].forEach(v=>annOf(v).forEach(k=>ann[k]=1));
   rs.forEach(r=>{(byDay[r.d]=byDay[r.d]||{})[r.n]=r;if(!r.w)return;
     if(r.s>0&&(sp[r.n]===null||r.s<sp[r.n]))sp[r.n]=r.s;if(r.lv!=null&&lv[r.lv]!=null)lv[r.lv]++;
-    if(r.tr===r.mx&&r.mx>1)clutch++;if(r.tr===1)one++;if(r.tr===2)tr2[r.n]++;if(r.tr===3)tr3[r.n]++;{const wf=wordFlags(dailyAnswer(r.n,r.d));if(wf.ds)dsC++;if(wf.mv)mvC++;if(wf.loan)loanC++}annOf(r.d).forEach(k=>ann[k]=1);if(r.ny)noy++;if(r.ng)nog++;if(r.ny&&r.ng)nocol++;if(r.s>=600)turtD.add(r.d);
+    if(r.tr===r.mx&&r.mx>1)clutch++;if(r.tr===1)one++;if(r.tr===2)tr2[r.n]++;if(r.tr===3)tr3[r.n]++;{const wf=wordFlags(dailyAnswer(r.n,r.d));if(wf.ds)dsC++;if(wf.mv)mvC++;if(wf.loan)loanC++}if(r.ny)noy++;if(r.ng)nog++;if(r.ny&&r.ng)nocol++;if(r.s>=600)turtD.add(r.d);
     if(r.t){const h=new Date(r.t+KST).getUTCHours();if(h===0)owlD.add(r.d);if(h>=5&&h<8)earlyD.add(r.d)}
     const k=r.d+'-'+r.n;if(C.first[k]&&C.first[k].id===d.id)fb++});
   [5,6,7].forEach(n=>{const ds=Object.keys(C.best).filter(k=>k.endsWith('-'+n)&&C.best[k].id===d.id).map(k=>+k.split('-')[0]).sort((a,b)=>a-b);
@@ -121288,8 +121293,11 @@ function achGrid(id,mine){const d=(rankDocs||[]).find(x=>x.id===id)||{id,res:{}}
   const show=order,ann=L.filter(x=>x.a.ann),annGot=ann.filter(x=>x.st.tier>=0).length;const btn=({a,st})=>`<button type="button" class="achb" data-ach="${a.id}" data-who="${esc(id)}" aria-label="${esc(a.hidden&&st.tier<0?'숨겨진 업적':a.name)}">${achBadge(a,st)}</button>`;
   return `<div class="ach-h"><span class="lb">업적</span><span class="ach-c"><b>${got.filter(x=>!x.a.ann).length}</b> / ${order.length}</span></div>
   <div class="achg">${show.map(btn).join('')}</div>
-  <div class="ach-h" style="margin-top:14px"><span class="lb">기념일</span><span class="ach-c"><b>${annGot}</b> / ${ann.length}</span></div>
+  <div class="ach-h" style="margin-top:14px"><span class="lb">기념일 <button type="button" class="annq" data-annq aria-label="기념일 업적 설명" aria-expanded="${annQ}">?</button></span><span class="ach-c"><b>${annGot}</b> / ${ann.length}</span></div>
+  <p class="note" data-annp style="margin:0 0 10px"${annQ?'':' hidden'}>기념일 당일에 <b>아무 모드나 한 판</b> 끝까지 하면 달성돼. 못 맞혀도 괜찮아!</p>
   <div class="achg">${ann.map(btn).join('')}</div>`}
+let annQ=false;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-annq]');if(!b)return;annQ=!annQ;document.querySelectorAll('[data-annp]').forEach(x=>x.hidden=!annQ);document.querySelectorAll('[data-annq]').forEach(x=>x.setAttribute('aria-expanded',String(annQ)))});
 function fmtV(a,v){if(v==null)return '–';return a.lower?`${v}초`:`${v}${a.unit}`}
 function showAch(aid,who,back){const a=ACH.find(x=>x.id===aid);const d=(rankDocs||[]).find(x=>x.id===who)||{id:who,res:{}};const st=achState(a,achStats(d));
   const hid=a.hidden&&st.tier<0;const me=who===uid;
@@ -121319,9 +121327,10 @@ function checkNewAch(){if(!uid||!rankDocs||!myDoc||!ranksLive)return;const d=ran
   const lsSeen=ls.get(achKey(),null),svSeen=myDoc.achSeen&&typeof myDoc.achSeen==='object'?myDoc.achSeen:null;
   let seen=null;if(lsSeen||svSeen){seen={};[lsSeen,svSeen].forEach(s=>{if(s)Object.keys(s).forEach(k=>{seen[k]=Math.max(seen[k]??-1,s[k])})})}
   if(seen)RANKY.forEach(k=>{if(seen[k]!=null&&!(seen[k]<=(now[k]??-1)))seen[k]=now[k]??-1});
-  const merged={...(seen||{})};Object.keys(now).forEach(k=>{merged[k]=Math.max(merged[k]??-1,now[k])});RANKY.forEach(k=>{if(now[k]==null&&merged[k]!=null&&merged[k]<0)delete merged[k]});
-  ls.set(achKey(),merged);if(JSON.stringify(svSeen||{})!==JSON.stringify(merged))saveMine({achSeen:merged});
-  if(achMuted())return;
+  const mute=achMuted(),wait=k=>!mute&&(seen===null||seen[k]==null||seen[k]<now[k]);
+  const merged={...(seen||{})};Object.keys(now).forEach(k=>{if(!wait(k))merged[k]=Math.max(merged[k]??-1,now[k])});RANKY.forEach(k=>{if(now[k]==null&&merged[k]!=null&&merged[k]<0)delete merged[k]});
+  if(seen!==null||mute||!Object.keys(now).length){ls.set(achKey(),merged);if(JSON.stringify(svSeen||{})!==JSON.stringify(merged))saveMine({achSeen:merged})}
+  if(mute)return;
   if(seen===null){const n=Object.keys(now).length;if(n){achPending={first:true,re:ls.get('kd_ach_'+uid,null)!==null,list:L.filter(x=>x.st.tier>=0)};showAchPending()}return}
   const nw=L.filter(({a,st})=>st.tier>=0&&(seen[a.id]==null||seen[a.id]<st.gi));if(nw.length){addPending({first:false,list:nw})}}
 let achPending=null;
@@ -121330,7 +121339,8 @@ function inPlay(){if(!S||$('game').hidden)return false;if(!S.over)return true;co
 function addPending(p){if(achPending&&!achPending.first&&!p.first){const ids=new Set(p.list.map(x=>x.a.id));p={...p,list:[...achPending.list.filter(x=>!ids.has(x.a.id)),...p.list]}}achPending=p;showAchPending()}
 function showAchPending(){if((!achPending&&!patchPending)||inPlay())return;if(held||!$('login').hidden||!$('setname').hidden)return;if(S&&S.over&&!$('game').hidden&&lastResultId!==S.id&&Date.now()-(S.t1||0)<8000){setTimeout(showAchPending,600);return}if(!$('ov').hidden||!$('admin').hidden){return}if(showPatchPending())return;if(!achPending)return;const p=achPending;achPending=null;drawAchPop(p)}
 let achPopNow=null;
-function drawAchPop(p){achPopNow=p;
+function markSeen(L){const m={...(ls.get(achKey(),null)||{})},v=myDoc&&myDoc.achSeen&&typeof myDoc.achSeen==='object'?myDoc.achSeen:{};Object.keys(v).forEach(k=>{m[k]=Math.max(m[k]??-1,v[k])});L.forEach(({a,st})=>{m[a.id]=Math.max(m[a.id]??-1,st.gi)});ls.set(achKey(),m);saveMine({achSeen:m})}
+function drawAchPop(p){if(!p.seen){p.seen=true;markSeen(p.list)}achPopNow=p;
   openDlg(`<h2 class="disp">${p.re?'업적이 개편됐어!':p.first?'업적이 열렸어!':'새 업적 달성!'}</h2><p class="sub2">${p.first?`${p.re?'등급이 늘어나고 새 업적이 생겼어. ':''}지금까지 실전 기록으로 업적 <b>${p.list.length}개</b>를 땄어.`:'축하해! 이번에 딴 업적이야.'}</p>
   <div class="achg">${p.list.map(({a,st})=>`<button type="button" class="achb" data-ach="${a.id}" data-who="${esc(uid)}">${achBadge(a,st)}</button>`).join('')}</div>
   <label class="mute"><input type="checkbox" id="achMute"${p.mute?' checked':''}> 다음부터 업적 알림 안 보기</label>
@@ -121342,7 +121352,7 @@ function drawAchPop(p){achPopNow=p;
 const PATCHES=[
  {v:'4.4',d:'2026-12-28',t:'기능 개선 · 업적 조정',it:[
   '실전 이어하기, 시간 표시, 업적 창, 키보드 조작 등 <b>자잘한 불편을 고쳤어</b>',
-  {s:'<b>업적 조정</b>',d:'손이 눈보다 빠르다 2 · 4 · 6 · 8 · 10 · 12 · 15문제, 기념일 업적은 전부 다이아 등급. 히든 업적 하나도 바뀌었어. 골드는 바뀐 기준으로 다시 계산돼'}]},
+  {s:'<b>업적 조정</b>',d:'손이 눈보다 빠르다 2 · 4 · 6 · 8 · 10 · 12 · 15문제, 기념일 업적은 전부 다이아 등급이고, 당일에 아무 모드나 한 판 하면 달성돼. 히든 업적 하나도 바뀌었어. 골드는 바뀐 기준으로 다시 계산돼'}]},
  {v:'4.3',d:'2026-12-19',t:'밸런스 조정',it:[
   {s:'<b>🎲 묻고 더블로</b>',d:'제한시간이 60 · 50 · 40 · 30 · 20 · 10초로 넉넉해졌어. 입장료 10골드, 보상 20 · 40 · 80 · 160 · 320 · 640골드는 그대로야'},
   {s:'<b>⏱ 타임어택</b>',d:'시간이 3분으로 늘고, 한 문제 맞힐 때마다 15골드씩 받아. 1문제만 맞혀도 입장료는 건져'},
@@ -121640,7 +121650,7 @@ async function delGames(ids){const set=new Set(ids);const docs=allDocs.filter(d=
   for(const d of docs){const ref='plays/'+d.id;const m=(await withTimeout(FB.get(ref)))||{};const gs=Array.isArray(m.games)?m.games:[];
     const rm=gs.filter(g=>set.has(g.id)).map(g=>g.id);if(!rm.length)continue;const out={...m,games:gs.filter(g=>!set.has(g.id)),del:[...(Array.isArray(m.del)?m.del:[]),...rm].slice(-3000),updated:Date.now()};
     await withTimeout(FB.set(ref,out));d.games=out.games;if(d.id===uid)myDoc=out;
-    try{const rk=(await withTimeout(FB.get('ranks/'+d.id)))||{};await withTimeout(FB.set('ranks/'+d.id,{name:rk.name||docName(d),res:rankRes(out.games),ld:Array.isArray(out.login)?out.login:(rk.ld||[]),own:(out.shop&&out.shop.own)||rk.own||[],eq:(out.shop&&out.shop.eq)||rk.eq||{},dd:Array.isArray(out.dd)?out.dd:(rk.dd||[]),ta:Array.isArray(out.ta)?out.ta:(rk.ta||[]),updated:Date.now()}))}catch(e){}}
+    try{const rk=(await withTimeout(FB.get('ranks/'+d.id)))||{};await withTimeout(FB.set('ranks/'+d.id,{name:rk.name||docName(d),res:rankRes(out.games),ld:Array.isArray(out.login)?out.login:(rk.ld||[]),own:(out.shop&&out.shop.own)||rk.own||[],eq:(out.shop&&out.shop.eq)||rk.eq||{},dd:Array.isArray(out.dd)?out.dd:(rk.dd||[]),ta:Array.isArray(out.ta)?out.ta:(rk.ta||[]),ad:annDays(out),updated:Date.now()}))}catch(e){}}
   renderAdmin()}
 function askDel(title,body,ids){openDlg(`<h2 class="disp"></h2><p class="db"></p><p class="note" style="margin-bottom:14px">지우면 되돌릴 수 없어.</p><div class="acts"><button class="btn sec" type="button" data-close>취소</button><button class="btn danger" type="button" id="dok">삭제</button></div>`);
   $('dlg').querySelector('h2').textContent=title;$('dlg').querySelector('.db').textContent=body;
@@ -121750,7 +121760,7 @@ $('gt').addEventListener('click',e=>{const d=e.target.closest('[data-dg]');if(!d
 let backfilled=false;
 async function backfillRanks(){if(backfilled||!owner)return;backfilled=true;let k=0;
   for(const d of allDocs){const res=rankRes(d.games||[]);if(!Object.keys(res).length)continue;
-    try{await withTimeout(FB.set('ranks/'+d.id,{name:docName(d),res,ld:Array.isArray(d.login)?d.login:[],own:(d.shop&&d.shop.own)||[],eq:(d.shop&&d.shop.eq)||{},dd:Array.isArray(d.dd)?d.dd:[],ta:Array.isArray(d.ta)?d.ta:[],updated:Date.now()}));k++}catch(e){backfilled=false;toast('랭킹을 못 채웠어. 규칙을 게시했는지 확인해 줘');return}}
+    try{await withTimeout(FB.set('ranks/'+d.id,{name:docName(d),res,ld:Array.isArray(d.login)?d.login:[],own:(d.shop&&d.shop.own)||[],eq:(d.shop&&d.shop.eq)||{},dd:Array.isArray(d.dd)?d.dd:[],ta:Array.isArray(d.ta)?d.ta:[],ad:annDays(d),updated:Date.now()}));k++}catch(e){backfilled=false;toast('랭킹을 못 채웠어. 규칙을 게시했는지 확인해 줘');return}}
   if(k)toast(`${k}명의 실전 기록을 랭킹에 올렸어`)}
 function openAdmin(){if(!owner||!window.FB){toast('관리자만 볼 수 있어');return}if($('admin').hidden)reveal=false;if($('admin').hidden&&NAV!=='none'){try{history.pushState({s:'admin',m:MODE,n:S?S.len:0},'')}catch(e){}}$('admin').hidden=false;$('aClose').focus();
   ['c5','c6','c7'].forEach((id,i)=>$(id).value=maxOf(5+i));
