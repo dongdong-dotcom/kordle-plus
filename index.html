@@ -283,6 +283,7 @@ td small{display:block;color:var(--mut);font-size:12px;font-weight:400}
 .vch{display:flex;gap:4px;align-items:flex-end;height:150px}.vc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}.vc i{display:block;width:70%;max-width:26px;min-height:2px;background:var(--line);border-radius:4px 4px 0 0}.vc.on i{background:var(--g)}.vn{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:3px}.vd{font-size:10px;color:var(--mut,#6b7280);text-align:center;line-height:1.25;margin-top:4px;white-space:nowrap}
 .vw{display:flex;flex-wrap:wrap;gap:6px}.vp{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}.vp.nw{border-color:var(--g)}
 .rw{display:grid;gap:4px}.rw details summary{cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:baseline;list-style:none}.rw details summary::before{content:'▸';color:var(--mut,#888);font-size:11px}.rw details[open] summary::before{content:'▾'}.rw summary::-webkit-details-marker{display:none}.rw .rs{font-size:12px;color:var(--mut,#6b7280)}.rw details .gs{margin:4px 0 6px 14px}
+.et{white-space:nowrap;margin-left:4px}.et b{font-variant-numeric:tabular-nums}.row.wait{opacity:.55}
 .rfl{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}.rfl li{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px}.rfn{display:grid;flex:1;min-width:0}.rfn small{color:var(--mut)}
 .pc-skins{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .skinchip{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
@@ -464,7 +465,7 @@ table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
 
 <section id="game" class="scr" hidden>
   <div class="bar">
-    <button class="logo disp" type="button" id="logoBtn" aria-label="길이 고르기로"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="lt">꼬들 플러스</span></button>
+    <button class="logo disp" type="button" id="logoBtn" aria-label="모드 선택으로"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="lt">꼬들 플러스</span></button>
     <div class="mpill" id="mpill" role="group" aria-label="모드"><button type="button" data-sw="d" aria-pressed="false">실전</button><button type="button" data-sw="p" aria-pressed="false">연습</button></div>
     <div class="seg" role="group" aria-label="자모 개수" id="seg">
       <button type="button" data-n="5" aria-pressed="false">5</button>
@@ -120746,10 +120747,11 @@ const listOf=s=>{const arr=Array.isArray(s)?s:(s?.docs||s?.items||[]);return arr
 const withTimeout=(p,ms=10000)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
 
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)}
-function openDlg(html){$('dlg').innerHTML='<button class="ib x" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+html;$('ov').hidden=false;const f=$('dlg').querySelector('.btn');if(f)f.focus()}
-function closeDlg(){$('ov').hidden=true;if(ddAfter){const f=ddAfter;ddAfter=null;setTimeout(f,0)}setTimeout(()=>{if(typeof showAchPending==='function')showAchPending()},350)}
+let dlgBack=null;
+function openDlg(html){dlgBack=null;$('dlg').innerHTML='<button class="ib x" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+html;$('ov').hidden=false;const f=$('dlg').querySelector('.btn');if(f)f.focus()}
+function closeDlg(){if(dlgBack&&!$('ov').hidden){const f=dlgBack;dlgBack=null;f();return}$('ov').hidden=true;if(ddAfter){const f=ddAfter;ddAfter=null;setTimeout(f,0)}setTimeout(()=>{if(typeof showAchPending==='function')showAchPending()},350)}
 $('ov').addEventListener('click',e=>{if(e.target===$('ov')||e.target.closest('[data-close]')){closeDlg();return}
-  const ab=e.target.closest('[data-ach]');if(ab){const prev=rankDraw,inPend=!!$('achOk')||!$('people').hidden;rankDraw=null;showAch(ab.dataset.ach,ab.dataset.who,inPend?null:(prev?()=>{rankDraw=prev;prev()}:null))}});
+  const ab=e.target.closest('[data-ach]');if(ab){const prev=rankDraw,inPend=!$('people').hidden;rankDraw=null;if($('achOk')&&achPopNow){const p=achPopNow;p.mute=!!($('achMute')&&$('achMute').checked);const go=()=>drawAchPop(p);showAch(ab.dataset.ach,ab.dataset.who,go);dlgBack=go;return}showAch(ab.dataset.ach,ab.dataset.who,inPend?null:(prev?()=>{rankDraw=prev;prev()}:null))}});
 
 /* 로그인 화면 장면 */
 (function demo(){const a=decomp('꼬들');$('demo').innerHTML=['도라지','꼬막','꼬들'].map(w=>{const g=decomp(w),r=evalG(g,a);return '<div class="r">'+g.map((j,i)=>`<div class="t ${r[i]}">${j}</div>`).join('')+'</div>'}).join('')})();
@@ -120764,20 +120766,20 @@ function newGame(n){const w=pickAnswer(n);S={id:Date.now().toString(36)+Math.ran
 const dKey=(n,d)=>`kd_d_${uid}_${d}_${n}`;
 function save(){if(!S||S.mode==='x'||S.mode==='t')return;if(S.mode==='d')setSt(dKey(S.len,S.day),S);else setSt('kd_cur',S)}
 function dailyRec(n,d){return myGames().find(g=>modeOf(g)==='d'&&g.day===d&&g.len===n)}
-function dailyState(n,d=dayNum()){const r=dailyRec(n,d);if(r)return {done:true,won:r.won,tries:r.tries,max:r.max,rec:r};const c=getSt(dKey(n,d));if(c&&c.gs&&c.gs.length)return {done:!!c.over,won:c.won,tries:c.gs.length,max:c.max,going:!c.over};return {}}
+function dailyState(n,d=dayNum()){const r=dailyRec(n,d);if(r)return {done:true,won:r.won,tries:r.tries,max:r.max,rec:r};const c=getSt(dKey(n,d)),v=((myDoc&&myDoc.cur)||{})[d+'-'+n];if(v&&Array.isArray(v.gs)&&v.gs.length>((c&&c.gs&&c.gs.length)||0)&&!((myDoc.del||[]).includes(v.id))){const e=curEnd(v);return {done:e.over,won:e.won,tries:v.gs.length,max:v.max,going:!e.over}}if(c&&c.gs&&c.gs.length)return {done:!!c.over,won:c.won,tries:c.gs.length,max:c.max,going:!c.over};return {}}
 function startDaily(n){const d=dayNum(),r=dailyRec(n,d);
   if(r){const w=r.answer;S={id:r.id,mode:'d',day:d,len:n,answer:w,a:decomp(w),who:uid,max:r.max,gs:(r.gs||[]).map(x=>({w:x.w,r:[...x.r],j:decomp(x.w)||[]})),cur:[],over:true,won:r.won,t0:r.t0,t1:r.t1,recorded:true};renderAll();return}
   const c=getSt(dKey(n,d));
-  if(c&&c.a&&c.day===d&&c.who===uid){S=c;if(!S.gs.length)S.max=maxOf(n);if(S.over&&!S.recorded){record(false)}renderAll();return}
-  const w=dailyAnswer(n,d);S={id:'d'+d+'-'+n+'-'+Date.now().toString(36),mode:'d',day:d,len:n,answer:w,a:decomp(w),who:uid,max:maxOf(n),gs:[],cur:[],over:false,won:false,t0:Date.now()};save();renderAll()}
+  if(c&&c.a&&c.day===d&&c.who===uid){S=c;if(!S.gs.length)S.max=maxOf(n);if(S.over&&!S.recorded){record(false)}renderAll();syncDaily();return}
+  const w=dailyAnswer(n,d);S={id:'d'+d+'-'+n+'-'+Date.now().toString(36),mode:'d',day:d,len:n,answer:w,a:decomp(w),who:uid,max:maxOf(n),gs:[],cur:[],over:false,won:false,t0:Date.now()};save();renderAll();syncDaily()}
 function myGames(){return (myDoc&&myDoc.games)||[]}
 let NAV='push';
 function navMark(id){if(NAV==='none')return;const st={s:id,m:MODE,n:S?S.len:0},cur=history.state;if(id==='people'){st.v=PV.v;st.pid=PV.pid||null;if(PV.from)st.f=PV.from}
   const rep=NAV==='replace'||!cur||!cur.s||(cur.s===id&&cur.v===st.v&&(cur.pid||null)===(st.pid||null))||id==='login'||id==='setname'||cur.s==='login'||cur.s==='setname';
   if(id==='people')st.pd=cur&&cur.s==='people'?(cur.pd||1)+(rep?0:1):1;
   try{if(rep)history.replaceState(st,'');else history.pushState(st,'')}catch(e){}}
-function showScreen(id){closeMenu&&$('menu')&&closeMenu();updAv();['login','setname','mode','people','pick','game'].forEach(x=>$(x).hidden=x!==id);if(id!=='game')navMark(id);tick()}
-window.addEventListener('popstate',e=>{const st=e.state;if(!uid||held||!st||!st.s)return;closeDlg();NAV='none';
+function showScreen(id){closeMenu&&$('menu')&&closeMenu();updAv();['login','setname','mode','people','pick','game'].forEach(x=>$(x).hidden=x!==id);if(id!=='game'){navMark(id);setTimeout(()=>{showAchPending();grantPop()},700)}tick()}
+window.addEventListener('popstate',e=>{const st=e.state;if(!uid||held||!st||!st.s)return;dlgBack=null;closeDlg();NAV='none';
   try{if(st.s==='admin'){if(owner)openAdmin();return}$('admin').hidden=true;
     if(st.s==='mode'||st.s==='login'||st.s==='setname'){if(name)showMode()}
     else if(st.s==='people'){if(st.v==='rank')showRank(RKO||{});else if(st.v==='stats')showStats();else showPeople(st.v||'list',st.pid||null,st.f||null)}
@@ -120812,11 +120814,12 @@ function keyState(){const st={};const rank={b:1,y:2,g:3};S.gs.forEach(g=>g.j.for
 function renderKb(){const st=keyState();const k=j=>`<button type="button" class="k ${st[j]||''}" data-k="${j}" aria-label="${j}">${j}</button>`;
   $('kb').innerHTML=`<div class="kr">${[...KEYS[0]].map(k).join('')}</div><div class="kr">${[...KEYS[1]].map(k).join('')}</div><div class="kr"><button type="button" class="k w" data-k="enter">입력</button>${[...KEYS[2]].map(k).join('')}<button type="button" class="k w" data-k="back" aria-label="지우기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12z"/><path d="M17 9l-5 6M12 9l5 6"/></svg></button></div>`}
 document.addEventListener('click',async e=>{if(!e.target||e.target.id!=='cpInfo'||!S)return;try{await navigator.clipboard.writeText(shareText());toast('복사했어')}catch(x){toast('복사가 막혀 있어')}});
-function renderInfo(){if(S.mode==='t'){taInfo();return}if(S.mode==='x'){$('info').innerHTML=S.over?`🎲 ${S.stage}단계 ${S.won?'성공!':'실패'}`:`🎲 <b>${S.stage}단계</b> · 남은 시간 <b id="xt" class="xt">${S.lim}</b>초 · 성공하면 ${coinTag(ddRew(S.stage))}`;$('pv').innerHTML='';if(!S.over&&S.cur.length){const all=composeAll(S.cur),hit=pickWord(all);$('pv').innerHTML=S.cur.length===S.len?(hit?`<b>${esc(hit)}</b>`:(all.length?`<b class="nw">${all.slice(0,3).map(esc).join(' / ')}</b> · 사전에 없는 단어`:'<span>글자로 조합이 안 돼</span>')):(all.length?`<b>${esc(hit||all[0])}</b>`:'<span>조합 중…</span>')}ddTick();return}const left=S.max-S.gs.length,D=S.mode==='d';const pre=D?`${dayLabel(S.day)} 실전 · `:'';$('info').innerHTML=S.over?(S.won?`${pre}<b>${S.gs.length}번</b> 만에 맞혔어!`:`${pre}정답은 <b>${esc(S.answer)}</b>`)+(D?` · 다음 문제까지 <span class="cd" data-cd></span>`:'')+` <button type="button" class="cpb" id="cpInfo">📋 결과 복사</button>`:`${pre}자모 <b>${S.len}개</b> · 기회 <b>${left}번</b> 남음`;tick();
+function renderInfo(){if(S.mode==='t'){taInfo();return}if(S.mode==='x'){$('info').innerHTML=S.over?`🎲 ${S.stage}단계 ${S.won?'성공!':'실패'}`:`🎲 <b>${S.stage}단계</b> · 남은 시간 <b id="xt" class="xt">${S.lim}</b>초 · 성공하면 ${coinTag(ddRew(S.stage))}`;$('pv').innerHTML='';if(!S.over&&S.cur.length){const all=composeAll(S.cur),hit=pickWord(all);$('pv').innerHTML=S.cur.length===S.len?(hit?`<b>${esc(hit)}</b>`:(all.length?`<b class="nw">${all.slice(0,3).map(esc).join(' / ')}</b> · 사전에 없는 단어`:'<span>글자로 조합이 안 돼</span>')):(all.length?`<b>${esc(hit||all[0])}</b>`:'<span>조합 중…</span>')}ddTick();return}const left=S.max-S.gs.length,D=S.mode==='d';const pre=D?`${dayLabel(S.day)} 실전 · `:'';$('info').innerHTML=S.over?(S.won?`${pre}<b>${S.gs.length}번</b> 만에 맞혔어!`:`${pre}정답은 <b>${esc(S.answer)}</b>`)+(D?` · 다음 문제까지 <span class="cd" data-cd></span>`:'')+` <button type="button" class="cpb" id="cpInfo">📋 결과 복사</button>`:`${pre}자모 <b>${S.len}개</b> · 기회 <b>${left}번</b> 남음`;$('info').insertAdjacentHTML('beforeend',` <span class="et">⏱ <b id="et">${fmtEl()}</b></span>`);tick();
   let pv='';if(!S.over&&S.cur.length){const all=composeAll(S.cur);const hit=pickWord(all);
     if(S.cur.length===S.len)pv=hit?`<b>${esc(hit)}</b>`:(all.length?`<b class="nw">${all.slice(0,3).map(esc).join(' / ')}</b> · 사전에 없는 단어`:'<span>글자로 조합이 안 돼</span>');
     else pv=all.length?`<b>${esc(hit||all[0])}</b>`:'<span>조합 중…</span>'}
   $('pv').innerHTML=pv}
+function fmtEl(){const t=Math.max(0,Math.floor(((S.over?S.t1||Date.now():Date.now())-S.t0)/1000)),h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=String(t%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`}
 function renderMtag(){if(!S)return;$('mpill').querySelectorAll('[data-sw]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sw===(S.mode==='d'?'d':'p'))));navMark('game')}
 function renderSeg(){document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===S.len)))}
 function renderAll(){document.body.classList.toggle('ddon',!!(S&&(S.mode==='x'||S.mode==='t')));renderMtag();renderSeg();renderBoard();renderKb();renderInfo()}
@@ -120824,11 +120827,36 @@ function renderAll(){document.body.classList.toggle('ddon',!!(S&&(S.mode==='x'||
 function typeJ(j){if(!S||S.over||busy)return;for(const x of sp(j)){if(S.cur.length>=S.len)break;S.cur.push(x)}renderRow(S.gs.length);renderInfo();save()}
 function back(){if(!S||S.over||busy||!S.cur.length)return;S.cur.pop();renderRow(S.gs.length);renderInfo();save()}
 function shake(){const el=$('board').querySelector(`.row[data-i="${S.gs.length}"]`);if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}}
+/* 실전 진행 상황은 서버(plays.cur)에 저장. 시도할 때마다 서버를 먼저 확인해서 기기를 바꿔도 이어지고, 0번부터 다시 못 함 */
+const curEnd=c=>{const l=c.gs[c.gs.length-1],won=!!l&&/^g+$/.test(l.r);return {won,over:won||c.gs.length>=c.max}};
+async function dTx(s,guess){const me=uid,key=s.day+'-'+s.len,loc=s.gs.map(g=>({w:g.w,r:g.r.join(''),j:g.j.join('')})),now=Date.now();
+  const job=writing.catch(()=>{}).then(()=>withTimeout(FB.tx('plays/'+me,m=>{m=m||{};
+    const fin=(Array.isArray(m.games)?m.games:[]).find(g=>g&&modeOf(g)==='d'&&g.day===s.day&&g.len===s.len);if(fin)return {ret:{fin}};
+    const all=m.cur&&typeof m.cur==='object'?m.cur:{};let c=all[key];if(c&&(!Array.isArray(c.gs)||(Array.isArray(m.del)&&m.del.includes(c.id))))c=null;
+    if(c&&(c.gs.length>loc.length||c.gs.some((g,i)=>g.w!==loc[i].w)))return {ret:{c}};
+    if(c&&!guess&&c.gs.length===loc.length)return {ret:{c,same:true}};
+    const nc={id:c?c.id:s.id,d:s.day,n:s.len,t0:c?c.t0:s.t0,max:c?c.max:s.max,gs:guess?[...loc,guess]:loc,at:now};
+    const cur={};Object.keys(all).forEach(k=>{if(all[k]&&all[k].d>=s.day-1)cur[k]=all[k]});cur[key]=nc;
+    return {data:{...m,cur},ret:{c:nc,ok:true}}})));
+  writing=job.then(()=>{},()=>{});const r=await job;if(me===uid&&myDoc&&r.c)myDoc.cur={...(myDoc.cur||{}),[key]:r.c};return r}
+/* 서버 쪽이 더 앞서 있으면 그대로 이어받음 */
+function adoptDaily(r,quiet){if(r.fin){if(myDoc&&!myDoc.games.some(x=>x.id===r.fin.id))myDoc.games.push(r.fin);startDaily(S.len);if(!quiet)toast('다른 기기에서 이미 끝낸 판이야');return}
+  const c=r.c,e=curEnd(c),more=c.gs.length!==S.gs.length||c.gs.some((g,i)=>g.w!==S.gs[i].w),mx=S.max!==c.max;S.id=c.id;S.t0=c.t0;S.max=c.max;
+  if(more){S.gs=c.gs.map(g=>({w:g.w,r:[...g.r],j:[...g.j]}));S.cur=[];S.over=e.over;S.won=e.won;if(e.over)S.t1=c.at}
+  save();if(more||mx)renderAll();else renderInfo();if(more){toast('다른 기기에서 하던 판을 이어서 불러왔어');if(S.over)record(false)}}
+async function syncDaily(){const s=S;if(!s||s.mode!=='d'||s.over||!window.FB)return;try{const r=await dTx(s,null);if(S!==s||s.over||busy)return;adoptDaily(r)}catch(e){}}
+async function commitDaily(r,w){const s=S;busy=true;const row=$('board').querySelector(`.row[data-i="${s.gs.length}"]`);if(row)row.classList.add('wait');let x;
+  try{x=await dTx(s,{w,r:r.join(''),j:s.cur.join('')})}catch(e){busy=false;if(row)row.classList.remove('wait');toast('서버에 연결을 못 했어. 인터넷 확인하고 다시 눌러 줘');return}
+  busy=false;if(row)row.classList.remove('wait');
+  if(S!==s){if(x.ok){const e=curEnd(x.c),keep=S;S=s;s.gs.push({j:s.cur.slice(),r,w});s.cur=[];s.id=x.c.id;s.t0=x.c.t0;s.max=x.c.max;s.over=e.over;s.won=e.won;if(e.over)s.t1=x.c.at;save();if(e.over)record(false);S=keep}return}
+  if(!x.ok){adoptDaily(x);return}
+  s.id=x.c.id;s.t0=x.c.t0;s.max=x.c.max;commitGuess(r,w)}
 function submit(){if(!S||S.over||busy)return;
   if(S.cur.length<S.len){toast(`자모 ${S.len}개를 다 채워 줘`);shake();return}
   const all=composeAll(S.cur);if(!all.length){toast('글자로 조합이 안 되는 배열이야');shake();return}
   let w=pickWord(all);if(!w){const c=all.slice(0,3).map(x=>`‘${x}’`);toast(c.length>1?`${c.join(', ')} 모두 사전에 없어`:`${c[0]}은 사전에 없는 단어야`);shake();return}
-  const r=evalG(S.cur,S.a);if(r.every(x=>x==='g')&&S.answer)w=S.answer;S.gs.push({j:S.cur.slice(),r,w});S.cur=[];const i=S.gs.length-1;
+  const r=evalG(S.cur,S.a);if(r.every(x=>x==='g')&&S.answer)w=S.answer;if(S.mode==='d'){commitDaily(r,w);return}commitGuess(r,w)}
+function commitGuess(r,w){S.gs.push({j:S.cur.slice(),r,w});S.cur=[];const i=S.gs.length-1;
   if(r.every(x=>x==='g')){S.over=true;S.won=true}else if(S.gs.length>=S.max){S.over=true}
   if(S.over)S.t1=Date.now();save();
   renderRow(i);busy=true;const tiles=[...$('board').querySelector(`.row[data-i="${i}"]`).querySelectorAll('.t')];
@@ -120845,7 +120873,12 @@ function myDD(){return Array.isArray(myDoc&&myDoc.dd)?myDoc.dd:[]}
 function ddToday(){return myDD().find(x=>x.d===dayNum())}
 function ddNet(L){return (Array.isArray(L)?L:[]).reduce((s,x)=>s-ddFeeE(x)+(x&&x.c?ddRewE(x,x.s):0),0)}
 function ddSave(e){const L=myDD().filter(x=>x.d!==e.d);L.push(e);L.sort((a,b)=>a.d-b.d);myDoc.dd=L.slice(-400);const dd=myRk();if(dd)dd.dd=myDoc.dd;saveMine({dd:myDoc.dd});syncRank();ACX=null;try{onRanks()}catch(x){}}
-let ddIv=null,ddAfter=null;
+let ddIv=null,ddAfter=null,pulling=false;
+async function pullRun(){if(pulling||!window.FB)return false;pulling=true;const me=uid;
+  try{const job=writing.catch(()=>{}).then(()=>withTimeout(FB.tx('plays/'+me,m=>({ret:{dd:(m&&m.dd)||[],ta:(m&&m.ta)||[]}}))));writing=job.then(()=>{},()=>{});const r=await job;if(me!==uid||!myDoc)return false;
+    const td=dayNum();['dd','ta'].forEach(k=>{const L=Array.isArray(r[k])?r[k]:[],mine=(Array.isArray(myDoc[k])?myDoc[k]:[]).find(x=>x.d===td),sv=L.find(x=>x.d===td);
+      const ahead=mine&&(!sv||(sv.t===mine.t&&sv.st==='play'&&(+sv.s||0)<(+mine.s||0)));myDoc[k]=ahead?[...L.filter(x=>x.d!==td),mine]:L});return true}
+  catch(e){toast('서버에 연결을 못 했어. 인터넷 확인하고 다시 해 줘');return false}finally{pulling=false}}
 function ddTick(){const el=$('xt');if(!S||S.mode!=='x'||S.over||busy){if(!S||S.mode!=='x'||S.over){clearInterval(ddIv);ddIv=null}return}
   const left=S.lim-(Date.now()-S.t0)/1000;if(el)el.textContent=Math.max(0,left).toFixed(1);if(el)el.classList.toggle('hot',left<=5);
   if(left<=0){S.over=true;S.won=false;S.t1=Date.now();renderInfo();ddEnd()}}
@@ -120859,14 +120892,14 @@ function ddOpen(){if(!uid||!myDoc){toast('로그인하고 해줘');return}
     <table class="ddt"><tr><th>단계</th>${DD_T.map((_,i)=>`<td>${i+1}</td>`).join('')}</tr><tr><th>시간</th>${DD_T.map(x=>`<td>${x}초</td>`).join('')}</tr><tr><th>보상</th>${DD_T.map((_,i)=>`<td>${ddRew(i+1)}</td>`).join('')}</tr></table>
     <p class="note" style="text-align:center">하루 한 번 · 입장료 ${coinTag(DD_FEE)} · 보유 ${coinTag(g.total.toLocaleString())}</p>
     <div class="acts"><button class="btn sec" type="button" data-close>다음에</button><button class="btn" type="button" id="ddGo">입장하기</button></div>`);
-  $('ddGo').onclick=()=>{if(goldOf(myRk()||{res:{}}).total<DD_FEE){toast('골드가 모자라');return}if(ddToday()){closeDlg();toast('오늘 도전은 이미 했어');return}
+  $('ddGo').onclick=async()=>{if(!await pullRun()||!$('ddGo'))return;if(goldOf(myRk()||{res:{}}).total<DD_FEE){toast('골드가 모자라');return}if(ddToday()){closeDlg();toast('오늘 도전은 이미 했어');return}
     ddSave({d:dayNum(),s:0,c:0,st:'play',t:Date.now(),v:2});closeDlg();ddStage(1)}}
 function ddChoice(){const e=ddToday();if(!e)return;const k=e.s;
   openDlg(`<h2 class="disp">${k}단계 성공!</h2><p class="gbig">${coinTag(ddRew(k))}</p><p class="sub2">지금 받고 끝낼까, 전부 걸고 다음 단계로 갈까?</p>
     <p class="note" style="text-align:center">다음: <b>${DD_T[k]}초</b> 안에 맞히면 ${coinTag(ddRew(k+1))} · 실패하면 0</p>
     <div class="acts"><button class="btn sec" type="button" id="ddCash">받고 끝내기</button><button class="btn" type="button" id="ddMore">더블! 🎲</button></div>`);ddAfter=()=>showMode();
-  $('ddCash').onclick=()=>{const x=ddToday();x.c=1;x.st='done';ddSave(x);closeDlg();toast(`${ddRewE(x,x.s)}골드 받았어!`)};
-  $('ddMore').onclick=()=>{const x=ddToday();x.st='play';ddSave(x);ddAfter=null;closeDlg();ddStage(x.s+1)}}
+  $('ddCash').onclick=async()=>{if(!await pullRun()||!$('ddCash'))return;const x=ddToday();if(!x||x.st!=='choice'||x.s!==k){closeDlg();toast('다른 기기에서 이미 진행한 판이야');return}x.c=1;x.st='done';ddSave(x);closeDlg();toast(`${ddRewE(x,x.s)}골드 받았어!`)};
+  $('ddMore').onclick=async()=>{if(!await pullRun()||!$('ddMore'))return;const x=ddToday();if(!x||x.st!=='choice'||x.s!==k){closeDlg();toast('다른 기기에서 이미 진행한 판이야');return}x.st='play';ddSave(x);ddAfter=null;closeDlg();ddStage(x.s+1)}}
 function ddEnd(quit){clearInterval(ddIv);ddIv=null;const e=ddToday();if(!e||!S||S.mode!=='x')return;const k=S.stage;if(!S.t1)S.t1=Date.now();runLog(e);
   if(S.won){e.s=k;if(k>=DD_T.length){e.c=1;e.st='done';ddSave(e);setTimeout(()=>{openDlg(`<h2 class="disp">🎉 인생 역전!</h2><p class="sub2">마지막 10초 단계까지 전부 성공했어</p><p class="gbig">${coinTag(ddRew(k))}</p><div class="acts"><button class="btn" type="button" id="ddBye">대박</button></div>`);ddAfter=()=>showMode();$('ddBye').onclick=()=>closeDlg()},300);return}
     e.st='choice';ddSave(e);setTimeout(ddChoice,300);return}
@@ -120906,7 +120939,7 @@ function taOpen(){if(!uid||!myDoc){toast('로그인하고 해줘');return}
     <table class="ddt eq">${tr2([1,2,3,4,5])}</table><table class="ddt eq" style="margin-top:2px">${tr2([6,7,8,9,10])}</table>
     <p class="note" style="text-align:center">하루 한 번 · 입장료 ${coinTag(TA_FEE)} · 보유 ${coinTag(g.total.toLocaleString())}</p>
     <div class="acts"><button class="btn sec" type="button" data-close>다음에</button><button class="btn" type="button" id="taGo">시작하기</button></div>`);
-  $('taGo').onclick=()=>{if(goldOf(myRk()||{res:{}}).total<TA_FEE){toast('골드가 모자라');return}if(taToday()){closeDlg();toast('오늘 도전은 이미 했어');return}
+  $('taGo').onclick=async()=>{if(!await pullRun()||!$('taGo'))return;if(goldOf(myRk()||{res:{}}).total<TA_FEE){toast('골드가 모자라');return}if(taToday()){closeDlg();toast('오늘 도전은 이미 했어');return}
     taSave({d:dayNum(),n:0,st:'play',t:Date.now(),v:2});closeDlg();taProblem(Date.now()+TA_SEC*1000,[])}}
 function taEnd(){const e=taToday();if(!e||!S||S.mode!=='t')return;if(!S.t1)S.t1=Date.now();runLog(e);
   if(S.won){e.n=(+e.n||0)+1;taSave(e);toast(`${e.n}문제째! +${taRew(e.n)}골드`);
@@ -120927,7 +120960,7 @@ function capGames(g){const pr=g.filter(x=>modeOf(x)!=='d');if(pr.length<=MAXREC)
 function push(){if(!window.FB||!uid)return;const me=uid;
   writing=writing.then(async()=>{const pk='kd_pend_'+me,pend=ls.get(pk,[]);const ref='plays/'+me;const m=(await withTimeout(FB.get(ref)))||{};
     const g=Array.isArray(m.games)?m.games:[];const del=Array.isArray(m.del)?m.del:[];const ds=new Set(del);
-    for(const r of pend){if(!ds.has(r.id)&&!g.some(x=>x.id===r.id))g.push(r)}
+    for(const r of pend){if(!ds.has(r.id)&&!g.some(x=>x.id===r.id||(r.mode==='d'&&modeOf(x)==='d'&&x.day===r.day&&x.len===r.len)))g.push(r)}
     g.sort((a,b)=>a.t1-b.t1);const out={...m,games:capGames(g),del,name:name||m.name||'',email:email||m.email||'',updated:Date.now()};
     await withTimeout(FB.set(ref,out));ls.set(pk,[]);if(me===uid)myDoc=out}).catch(()=>toast('기록을 서버에 못 올렸어. 다음 접속 때 다시 올릴게'));syncRank()}
 
@@ -120947,7 +120980,7 @@ function goldPop(){if(!S||S.mode!=='d'||!S.won)return;const lv=diffOf(S.answer).
   const first=!(myDoc&&(myDoc.games||[]).some(x=>x&&x.mode==='d'&&x.id!==S.id));const tot=g+(first?WELCOME_G:0);
   showGoldPop(tot,`${LVNAME[lv]} 단어 성공 보상 <b>${g}골드</b>${first?`<br>첫 실전 환영 보너스 <b>${WELCOME_G}골드</b>`:''}`)}
 let GRANTS=[],unsubGr=null;
-function grantPop(){if(!uid||!myDoc||held||!$('login').hidden||!$('setname').hidden||!$('ov').hidden)return;const seen=new Set([...(Array.isArray(myDoc.grantSeen)?myDoc.grantSeen:[]),...(ls.get('kd_gs_'+uid)||[])]);
+function grantPop(){if(inPlay()||!uid||!myDoc||held||!$('login').hidden||!$('setname').hidden||!$('ov').hidden)return;const seen=new Set([...(Array.isArray(myDoc.grantSeen)?myDoc.grantSeen:[]),...(ls.get('kd_gs_'+uid)||[])]);
   const nw=grantsOf(uid).filter(g=>!seen.has(g.id));if(!nw.length)return;const ids=[...seen,...nw.map(g=>g.id)];ls.set('kd_gs_'+uid,ids);myDoc.grantSeen=ids;saveMine({grantSeen:ids});
   const tot=nw.reduce((s,g)=>s+(+g.amt||0),0);
   openDlg(`<h2 class="disp">🎁 선물 도착!</h2><p class="gbig">${coinTag('+'+tot.toLocaleString())}</p><ul class="gl2">${nw.map(g=>`<li><span>${esc(g.why||'특별 지급')}</span>${coinTag(g.amt)}</li>`).join('')}</ul><div class="acts"><button class="btn" type="button" data-close>고마워!</button></div>`)}
@@ -121178,25 +121211,25 @@ const ACH=[
  {id:'ddlast',name:'도박사의 최후',rib:'도박사의 최후',icon:'broke',desc:'묻고 더블로에서 한 번 이상 더 걸었다가 실패한 횟수',unit:'번',steps:[[3,0],[5,1],[10,2],[15,3],[25,4],[40,5],[60,6]],v:s=>s.ddlast},
  {id:'ddjack',name:'인생 역전',rib:'인생 역전',icon:'jackpot',desc:'묻고 더블로 마지막 6단계까지 성공한 횟수',unit:'번',hidden:true,steps:[[1,2],[2,3],[4,4],[6,5],[10,6]],v:s=>s.ddjack},
  {id:'taSum',name:'타임어택 장인',rib:'타임어택 장인',icon:'tawatch',desc:'타임어택에서 맞힌 문제 수 누적',unit:'문제',steps:[[10,0],[20,1],[40,2],[60,3],[100,4],[160,5],[240,6]],v:s=>s.taSum},
- {id:'taBest',name:'손이 눈보다 빠르다',rib:'손이 눈보다 빠르다',icon:'fasthand',desc:'타임어택 한 판에서 맞힌 최고 문제 수',unit:'문제',steps:[[1,0],[2,1],[4,2],[6,3],[8,4],[10,5],[12,6]],v:s=>s.taBest},
+ {id:'taBest',name:'손이 눈보다 빠르다',rib:'손이 눈보다 빠르다',icon:'fasthand',desc:'타임어택 한 판에서 맞힌 최고 문제 수',unit:'문제',steps:[[2,0],[4,1],[6,2],[8,3],[10,4],[12,5],[15,6]],v:s=>s.taBest},
  {id:'taLoss',name:'적자',rib:'적자',icon:'loss',desc:'타임어택에서 입장료보다 적게 벌고 끝난 횟수',unit:'번',steps:[[1,0],[2,1],[4,2],[6,3],[10,4],[16,5],[24,6]],v:s=>s.taLoss},
  {id:'owl',name:'올빼미',rib:'올빼미',icon:'moon',desc:'자정~새벽 1시 사이에 실전을 맞힌 날 수 (하루에 1번만 세)',unit:'일',hidden:true,steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.owl},
  {id:'early',name:'일찍 일어난 새',rib:'얼리버드',icon:'sun',desc:'새벽 5~8시 사이에 실전을 맞힌 날 수 (하루에 1번만 세)',unit:'일',hidden:true,steps:[[5,0],[10,1],[20,2],[30,3],[50,4],[80,5],[120,6]],v:s=>s.early},
  {id:'turtle',name:'느긋한 거북이',rib:'거북이',icon:'turtle',desc:'10분 넘게 걸려서 실전을 맞힌 날 수 (하루에 1번만 세)',unit:'일',hidden:true,steps:[[1,0],[3,1],[7,2],[10,3],[15,4],[25,5],[40,6]],v:s=>s.turtle},
  {id:'triple',name:'트리플',rib:'트리플',icon:'eq3',desc:'하루에 자모 5·6·7개를 전부 같은 시도 횟수로 맞힌 날 수',unit:'일',hidden:true,steps:[[1,0],[2,1],[4,2],[6,3],[10,4],[16,5],[24,6]],v:s=>s.triple},
  {id:'noy',name:'노란색은 사치',rib:'노랑 금지',icon:'eye',desc:'노란 칸을 한 번도 안 띄우고 맞힌 횟수',unit:'번',hidden:true,steps:[[1,0],[2,1],[4,2],[6,3],[10,4],[16,5],[24,6]],v:s=>s.noy},
- {id:'nog',name:'초록색은 사치',rib:'초록 금지',icon:'eyey',desc:'정답을 맞히기 전까지 초록 칸을 한 번도 안 띄우고 맞힌 횟수',unit:'번',hidden:true,steps:[[1,2],[2,3],[3,4],[5,5],[8,6]],v:s=>s.nog},
+ {id:'nog',name:'초록색은 사치',rib:'초록 금지',icon:'eyey',desc:'정답을 맞히기 전까지 초록 칸을 한 번도 안 띄우고 맞힌 횟수',unit:'번',hidden:true,steps:[[1,0],[2,1],[4,2],[6,3],[10,4],[16,5],[24,6]],v:s=>s.nog},
  {id:'nocol',name:'색깔은 사치',rib:'색깔 금지',icon:'gray',desc:'정답을 맞히기 전까지 회색 칸만 띄우고 맞힌 횟수 (원샷도 인정)',unit:'번',hidden:true,steps:[[1,4],[2,5],[3,6]],v:s=>s.nocol},
- {id:'a0101',name:'신년 다짐은 꼬들 1등',rib:'새해',icon:'emo:🎍',desc:'새해 첫날부터 꼬들',unit:'일',ann:'01-01',steps:[[1,2]],v:s=>s.ann['01-01']||0},
- {id:'aseol',name:'세배 대신 꼬들',rib:'설날',icon:'emo:🧧',desc:'꼬들 다 맞히면 세뱃돈이 세 배',unit:'일',ann:'seol',steps:[[1,2]],v:s=>s.ann['seol']||0},
- {id:'a0401',name:'꼬롬한 꼬들',rib:'만우절',icon:'emo:🤡',desc:'이 업적은 가짜입니다',unit:'일',ann:'04-01',steps:[[1,2]],v:s=>s.ann['04-01']||0},
- {id:'a0505',name:'어른이날',rib:'어린이날',icon:'emo:🎈',desc:'마음만은 어린이. 어린이날에 실전 성공',unit:'일',ann:'05-05',steps:[[1,2]],v:s=>s.ann['05-05']||0},
- {id:'a1009',name:'세종대왕님 보고 계신가요',rib:'한글날',icon:'emo:🖌️',desc:'꼬들이 애국이다',unit:'일',ann:'10-09',steps:[[1,2]],v:s=>s.ann['10-09']||0},
- {id:'achu',name:'송편보다 꼬들',rib:'추석',icon:'emo:🌕',desc:'온 식구가 모여서 꼬들하자',unit:'일',ann:'chu',steps:[[1,2]],v:s=>s.ann['chu']||0},
- {id:'a1031',name:'트릭 오어 꼬들',rib:'할로윈',icon:'emo:🎃',desc:'할로윈에 실전 성공',unit:'일',ann:'10-31',steps:[[1,2]],v:s=>s.ann['10-31']||0},
- {id:'a1111',name:'빼빼로 말고 꼬들로',rib:'빼빼로',icon:'emo:🍫',desc:'빼빼로데이에 실전 성공',unit:'일',ann:'11-11',steps:[[1,2]],v:s=>s.ann['11-11']||0},
- {id:'a1128',name:'생일 축하해 꼬들아',rib:'생일',icon:'emo:🎂',desc:'꼬들 플러스 생일에 실전 성공',unit:'일',ann:'11-28',steps:[[1,2]],v:s=>s.ann['11-28']||0},
- {id:'a1225',name:'메리 꼬리스마스',rib:'크리스마스',icon:'emo:🎄',desc:'산타할아버지는 꼬들하는 아이에겐 선물을 잘 주신대',unit:'일',ann:'12-25',steps:[[1,2]],v:s=>s.ann['12-25']||0}];
+ {id:'a0101',name:'신년 다짐은 꼬들 1등',rib:'새해',icon:'emo:🎍',desc:'새해 첫날부터 꼬들',unit:'일',ann:'01-01',steps:[[1,4]],v:s=>s.ann['01-01']||0},
+ {id:'aseol',name:'세배 대신 꼬들',rib:'설날',icon:'emo:🧧',desc:'꼬들 다 맞히면 세뱃돈이 세 배',unit:'일',ann:'seol',steps:[[1,4]],v:s=>s.ann['seol']||0},
+ {id:'a0401',name:'꼬롬한 꼬들',rib:'만우절',icon:'emo:🤡',desc:'이 업적은 가짜입니다',unit:'일',ann:'04-01',steps:[[1,4]],v:s=>s.ann['04-01']||0},
+ {id:'a0505',name:'어른이날',rib:'어린이날',icon:'emo:🎈',desc:'마음만은 어린이. 어린이날에 실전 성공',unit:'일',ann:'05-05',steps:[[1,4]],v:s=>s.ann['05-05']||0},
+ {id:'a1009',name:'세종대왕님 보고 계신가요',rib:'한글날',icon:'emo:🖌️',desc:'꼬들이 애국이다',unit:'일',ann:'10-09',steps:[[1,4]],v:s=>s.ann['10-09']||0},
+ {id:'achu',name:'송편보다 꼬들',rib:'추석',icon:'emo:🌕',desc:'온 식구가 모여서 꼬들하자',unit:'일',ann:'chu',steps:[[1,4]],v:s=>s.ann['chu']||0},
+ {id:'a1031',name:'트릭 오어 꼬들',rib:'할로윈',icon:'emo:🎃',desc:'할로윈에 실전 성공',unit:'일',ann:'10-31',steps:[[1,4]],v:s=>s.ann['10-31']||0},
+ {id:'a1111',name:'빼빼로 말고 꼬들로',rib:'빼빼로',icon:'emo:🍫',desc:'빼빼로데이에 실전 성공',unit:'일',ann:'11-11',steps:[[1,4]],v:s=>s.ann['11-11']||0},
+ {id:'a1128',name:'생일 축하해 꼬들아',rib:'생일',icon:'emo:🎂',desc:'꼬들 플러스 생일에 실전 성공',unit:'일',ann:'11-28',steps:[[1,4]],v:s=>s.ann['11-28']||0},
+ {id:'a1225',name:'메리 꼬리스마스',rib:'크리스마스',icon:'emo:🎄',desc:'산타할아버지는 꼬들하는 아이에겐 선물을 잘 주신대',unit:'일',ann:'12-25',steps:[[1,4]],v:s=>s.ann['12-25']||0}];
 /* 날짜별 1등 · 퍼스트 블러드 (랭킹 점수판 전체로 계산, 1등은 지난 날만 확정) */
 let ACX=null,ACXsrc=null;
 function achCtx(){if(ACXsrc===rankDocs&&ACX)return ACX;const td=dayNum(),best={},first={};
@@ -121269,7 +121302,7 @@ function showAch(aid,who,back){const a=ACH.find(x=>x.id===aid);const d=(rankDocs
   <p class="ad-s">${st.tier>=0?`현재 <b>${TIERS[st.tier][0]}</b> 등급`:'아직 못 땄어'}${hid?'':a.cur?` · 최고 기록 <b>${fmtV(a,st.v)}</b> · 지금 연속 <b>${fmtV(a,st.cur)}</b>`:` · 기록 <b>${fmtV(a,st.v)}</b>`}</p></div></div>
   ${prog}${a.cur&&!hid?'<p class="note" style="margin:0 0 6px">연속이 끊기면 진행도는 0부터 다시 쌓여. 이미 딴 등급은 그대로야.</p>':''}
   ${hid?'':`<ol class="atl">${a.steps.map(([th,t],i)=>`<li class="${i<=st.gi?'ok':''}"><span class="atl-b">${badgeSVG(t,a.icon,TIERS[t][0],{locked:i>st.gi,num:achNum(a)})}</span><span class="atl-c">${a.lower?`${th}초 이내`:`${th}${a.unit}`}</span><span class="atl-g">${coinTag(TGOLD[t])}</span><span class="atl-k">${i<=st.gi?'✓':''}</span></li>`).join('')}</ol>`}
-  <p class="note">${me?'골드는 다음 업데이트(상점)부터 쓸 수 있어. 지금까지 딴 업적 골드도 그때 한꺼번에 들어와.':'실전 기록 기준이야.'}</p>`);
+`);
   const b=$('aBack');if(b)b.onclick=back}
 /* 새로 딴 업적 알림 */
 function achKey(){return 'kd_ach2_'+uid}
@@ -121279,7 +121312,8 @@ function saveMine(patch){if(!window.FB||!uid)return;const me=uid;if(myDoc)Object
   writing=writing.then(async()=>{const ref='plays/'+me;const m=(await withTimeout(FB.get(ref)))||{};const out={...m,...patch};await withTimeout(FB.set(ref,out));if(me===uid&&myDoc)Object.assign(myDoc,patch,{games:out.games||myDoc.games})}).catch(()=>{})}
 function setAchMute(v){ls.set('kd_achmute_'+uid,!!v);saveMine({achMute:!!v})}
 /* 1등류 업적은 다른 사람 기록에 따라 오르내려서, 본 기록도 지금 값으로 맞춤 */
-const RANKY=['w5','w6','w7','ws5','ws6','ws7','hat','fb','kong','loser'];
+/* nog·taBest 는 v4.4에서 단계가 바뀌어서 같이 맞춤 (안 그러면 새로 딴 단계 알림이 안 뜸) */
+const RANKY=['w5','w6','w7','ws5','ws6','ws7','hat','fb','kong','loser','nog','taBest'];
 function checkNewAch(){if(!uid||!rankDocs||!myDoc||!ranksLive)return;const d=rankDocs.find(x=>x.id===uid);if(!d)return;const L=achAll(d);
   const now={};L.forEach(({a,st})=>{if(st.tier>=0)now[a.id]=st.gi});
   const lsSeen=ls.get(achKey(),null),svSeen=myDoc.achSeen&&typeof myDoc.achSeen==='object'?myDoc.achSeen:null;
@@ -121289,18 +121323,26 @@ function checkNewAch(){if(!uid||!rankDocs||!myDoc||!ranksLive)return;const d=ran
   ls.set(achKey(),merged);if(JSON.stringify(svSeen||{})!==JSON.stringify(merged))saveMine({achSeen:merged});
   if(achMuted())return;
   if(seen===null){const n=Object.keys(now).length;if(n){achPending={first:true,re:ls.get('kd_ach_'+uid,null)!==null,list:L.filter(x=>x.st.tier>=0)};showAchPending()}return}
-  const nw=L.filter(({a,st})=>st.tier>=0&&(seen[a.id]==null||seen[a.id]<st.gi));if(nw.length){achPending={first:false,list:nw};showAchPending()}}
+  const nw=L.filter(({a,st})=>st.tier>=0&&(seen[a.id]==null||seen[a.id]<st.gi));if(nw.length){addPending({first:false,list:nw})}}
 let achPending=null;
-function showAchPending(){if(!achPending&&!patchPending)return;if(held||!$('login').hidden||!$('setname').hidden)return;if(S&&S.over&&!$('game').hidden&&lastResultId!==S.id&&Date.now()-(S.t1||0)<8000){setTimeout(showAchPending,600);return}if(!$('ov').hidden||!$('admin').hidden){return}if(showPatchPending())return;if(!achPending)return;const p=achPending;achPending=null;
+/* 판이 진행 중이면 팝업을 미룸 (타임어택·묻고 더블로는 도전 전체가 끝날 때까지) */
+function inPlay(){if(!S||$('game').hidden)return false;if(!S.over)return true;const e=S.mode==='x'?ddToday():S.mode==='t'?taToday():null;return !!(e&&e.st!=='done')}
+function addPending(p){if(achPending&&!achPending.first&&!p.first){const ids=new Set(p.list.map(x=>x.a.id));p={...p,list:[...achPending.list.filter(x=>!ids.has(x.a.id)),...p.list]}}achPending=p;showAchPending()}
+function showAchPending(){if((!achPending&&!patchPending)||inPlay())return;if(held||!$('login').hidden||!$('setname').hidden)return;if(S&&S.over&&!$('game').hidden&&lastResultId!==S.id&&Date.now()-(S.t1||0)<8000){setTimeout(showAchPending,600);return}if(!$('ov').hidden||!$('admin').hidden){return}if(showPatchPending())return;if(!achPending)return;const p=achPending;achPending=null;drawAchPop(p)}
+let achPopNow=null;
+function drawAchPop(p){achPopNow=p;
   openDlg(`<h2 class="disp">${p.re?'업적이 개편됐어!':p.first?'업적이 열렸어!':'새 업적 달성!'}</h2><p class="sub2">${p.first?`${p.re?'등급이 늘어나고 새 업적이 생겼어. ':''}지금까지 실전 기록으로 업적 <b>${p.list.length}개</b>를 땄어.`:'축하해! 이번에 딴 업적이야.'}</p>
   <div class="achg">${p.list.map(({a,st})=>`<button type="button" class="achb" data-ach="${a.id}" data-who="${esc(uid)}">${achBadge(a,st)}</button>`).join('')}</div>
-  <label class="mute"><input type="checkbox" id="achMute"> 다음부터 업적 알림 안 보기</label>
+  <label class="mute"><input type="checkbox" id="achMute"${p.mute?' checked':''}> 다음부터 업적 알림 안 보기</label>
   <div class="acts"><button class="btn" type="button" id="achOk">좋아!</button></div>`);
   const fin=()=>{if($('achMute')&&$('achMute').checked){setAchMute(true);setTimeout(()=>toast('업적 알림을 껐어. 내 프로필에서 다시 켤 수 있어'),50)}};
   $('achOk').onclick=()=>{fin();closeDlg()};$('dlg').querySelector('[data-close]').addEventListener('click',fin,{capture:true})}
 
 /* 패치 내역 (맨 위가 최신) */
 const PATCHES=[
+ {v:'4.4',d:'2026-12-28',t:'기능 개선 · 업적 조정',it:[
+  '실전 이어하기, 시간 표시, 업적 창, 키보드 조작 등 <b>자잘한 불편을 고쳤어</b>',
+  {s:'<b>업적 조정</b>',d:'손이 눈보다 빠르다 2 · 4 · 6 · 8 · 10 · 12 · 15문제, 기념일 업적은 전부 다이아 등급. 히든 업적 하나도 바뀌었어. 골드는 바뀐 기준으로 다시 계산돼'}]},
  {v:'4.3',d:'2026-12-19',t:'밸런스 조정',it:[
   {s:'<b>🎲 묻고 더블로</b>',d:'제한시간이 60 · 50 · 40 · 30 · 20 · 10초로 넉넉해졌어. 입장료 10골드, 보상 20 · 40 · 80 · 160 · 320 · 640골드는 그대로야'},
   {s:'<b>⏱ 타임어택</b>',d:'시간이 3분으로 늘고, 한 문제 맞힐 때마다 15골드씩 받아. 1문제만 맞혀도 입장료는 건져'},
@@ -121549,11 +121591,18 @@ document.addEventListener('keydown',e=>{if($('game').hidden||!$('ov').hidden||!$
   const m=CODE[e.code];if(m){e.preventDefault();typeJ(e.shiftKey&&m.length>1?m[1]:m[0]);return}
   if(/^[ㄱ-ㅣ]$/.test(e.key)){e.preventDefault();typeJ(e.key)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)closeDlg()});
+/* 방향키로 버튼 고르기 (창·모드 선택·길이 선택) */
+document.addEventListener('keydown',e=>{const k=e.key;if(!/^Arrow(Left|Right|Up|Down)$/.test(k)||e.ctrlKey||e.metaKey||e.altKey)return;const T=e.target;if(T.closest&&T.closest('select,textarea,input:not([type=checkbox])'))return;
+  const ov=!$('ov').hidden,ud=k==='ArrowUp'||k==='ArrowDown';let q;
+  if(ov){const d=$('dlg');if(ud&&(d.scrollHeight>d.clientHeight+4||$('ov').scrollHeight>$('ov').clientHeight+4))return;q=d.querySelectorAll('#aBack,.achg [data-ach],.acts button')}
+  else if(!$('admin').hidden||!$('menu').hidden)return;else if(!$('mode').hidden)q=$('mode').querySelectorAll('.modes button');else if(!$('pick').hidden)q=$('pick').querySelectorAll('[data-pick],#resume');else return;
+  const L=[...q].filter(b=>!b.disabled&&b.offsetParent);if(!L.length)return;e.preventDefault();const i=L.indexOf(document.activeElement),f=k==='ArrowRight'||k==='ArrowDown';
+  L[i<0?0:(i+(f?1:-1)+L.length)%L.length].focus()});
 $('seg').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=+b.dataset.n;if(S&&n===S.len&&!S.over)return;giveUpThen(()=>S&&S.mode==='d'?startDaily(n):newGame(n))});
 
 $('opts').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)startLen(+b.dataset.pick)});
 $('resume').onclick=()=>{const c=getSt('kd_cur');if(c)startLen(c.len)};
-$('logoBtn').onclick=()=>giveUpThen(()=>showMode());$('logoBtn2').onclick=()=>showPick();
+$('logoBtn').onclick=()=>{if(S&&S.mode==='p'){save();showMode();return}giveUpThen(()=>showMode())};$('logoBtn2').onclick=()=>showMode();
 $('logoBtn3').onclick=()=>{};
 $('toMode').onclick=()=>showMode();
 $('mpill').addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(!b||!S)return;const m=b.dataset.sw;if((S.mode==='d'?'d':'p')===m)return;
@@ -121564,7 +121613,7 @@ $('ddMo').onclick=()=>ddOpen();$('taMo').onclick=()=>taOpen();
 $('mode').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;setMode(b.dataset.mode);showPick()});
 /* 남은 시간 표시 & 자정 넘김 */
 let lastDay=dayNum();
-function tick(){const t=fmtCD(msLeft());document.querySelectorAll('[data-cd]').forEach(e=>{if(e.textContent!==t)e.textContent=t});
+function tick(){const et=$('et');if(et&&S&&!S.over&&S.mode!=='x'&&S.mode!=='t')et.textContent=fmtEl();const t=fmtCD(msLeft());document.querySelectorAll('[data-cd]').forEach(e=>{if(e.textContent!==t)e.textContent=t});
   const d=dayNum();if(d!==lastDay){lastDay=d;if(!$('mode').hidden)renderMode();if(!$('pick').hidden)renderPick();
     if(!$('game').hidden&&S&&S.mode==='d'&&S.day!==d){closeDlg();toast('새 문제가 나왔어!');showPick()}
     if(!$('admin').hidden)renderAdmin()}}
@@ -121755,7 +121804,7 @@ try{
 const V='10.12.2',B=`https://www.gstatic.com/firebasejs/${V}/`;
 const {initializeApp}=await import(B+'firebase-app.js');
 const {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut}=await import(B+'firebase-auth.js');
-const {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,onSnapshot}=await import(B+'firebase-firestore.js');
+const {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,onSnapshot,runTransaction}=await import(B+'firebase-firestore.js');
 const app=initializeApp(FIREBASE_CONFIG),auth=getAuth(app),fs=getFirestore(app);
 const prov=new GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
 window.FB={
@@ -121764,6 +121813,7 @@ window.FB={
   signOut:()=>signOut(auth),
   get:async p=>{const s=await getDoc(doc(fs,p));return s.exists()?s.data():null},
   set:(p,d)=>setDoc(doc(fs,p),d),
+  tx:(p,fn)=>runTransaction(fs,async t=>{const r=doc(fs,p),s=await t.get(r),o=fn(s.exists()?s.data():null);if(o.data)t.set(r,o.data);return o.ret}),
   del:p=>deleteDoc(doc(fs,p)),
   listen:(p,ok,bad)=>onSnapshot(collection(fs,p),s=>ok(s.docs.map(d=>({id:d.id,...d.data()})),!!(s.metadata&&s.metadata.fromCache)),bad),
   listenDoc:(p,ok)=>onSnapshot(doc(fs,p),s=>ok(s.exists()?s.data():null),()=>{})
